@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import Card from '@ui/Card.vue';
 import MandatePillars from './MandatePillars.vue';
 import { livePillarRows } from './mandatePillars';
 
@@ -19,9 +20,7 @@ const goal = computed(() => props.career.win_mode === 'seasons'
 
 <template>
     <!-- Variante compacte : empilée verticalement, pensée pour la colonne visuelle de gauche -->
-    <div v-if="compact"
-         class="px-3 py-3 rounded-xl border bg-white shadow-card"
-         :class="career.alert ? 'border-rose-300 ring-1 ring-rose-100' : 'border-slate-200'">
+    <Card v-if="compact" :tone="career.alert ? 'danger' : 'white'" padding="none" as="div" class="px-3 py-3">
         <div class="flex items-center gap-1.5 min-w-0">
             <span class="text-base shrink-0">🎯</span>
             <p class="text-xs font-bold text-slate-700 truncate">{{ career.mandate.label }}</p>
@@ -47,12 +46,10 @@ const goal = computed(() => props.career.win_mode === 'seasons'
                 {{ career.confidence }}
             </span>
         </div>
-    </div>
+    </Card>
 
     <!-- Variante large : bandeau horizontal, utilisée sur mobile (pas de colonne visuelle) -->
-    <div v-else
-         class="px-4 py-3 rounded-xl border bg-white shadow-card"
-         :class="career.alert ? 'border-rose-300 ring-1 ring-rose-100' : 'border-slate-200'">
+    <Card v-else :tone="career.alert ? 'danger' : 'white'" padding="none" as="div" class="px-4 py-3">
         <div class="flex items-center justify-between gap-4 flex-wrap">
             <div class="flex items-center gap-2 min-w-0">
                 <span class="text-lg shrink-0">🎯</span>
@@ -84,5 +81,5 @@ const goal = computed(() => props.career.win_mode === 'seasons'
             </div>
         </div>
         <MandatePillars v-if="rows.length" :rows="rows" class="mt-3 pt-3 border-t border-slate-100" />
-    </div>
+    </Card>
 </template>

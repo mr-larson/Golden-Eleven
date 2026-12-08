@@ -493,7 +493,7 @@ onMounted(() => {
                         <!-- ══════ COL CENTRALE + DROITE : Joueurs ══════ -->
                         <div class="col-span-1 flex min-w-0 flex-col lg:col-span-9">
 
-                            <div class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-card">
+                            <Card tone="white" padding="none" as="div" class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
                                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                                     <h1 class="text-sm font-bold text-slate-700">
                                         Tour {{ draft?.round ?? 1 }} — Pick {{ (draft?.current_pick_index ?? 0) + 1 }} / {{ draft?.order?.length ?? 0 }}
@@ -524,7 +524,7 @@ onMounted(() => {
                                         <span v-else>C'est ton tour ! Choisis un joueur.</span>
                                     </div>
                                 </div>
-                            </div>
+                            </Card>
                             <!-- Bouton terminer le draft (à partir de 14 joueurs, ou plus rien d'abordable) -->
                             <div v-if="isMyTurn && canFinishDraft" class="mb-4 text-center">
                                 <p v-if="myRosterCount < MIN_SQUAD" class="mb-2 text-sm text-teal-700">

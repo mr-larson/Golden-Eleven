@@ -87,18 +87,24 @@
                             </div>
                             <div>
                                 <InputLabel for="salary" value="Salaire (billets / match)" />
-                                <InputText id="salary" type="number" min="0" v-model.number="form.salary" class="mt-1" />
+                                <InlineEdit v-if="!editor.creating.value" v-model="form.salary" type="number" :min="0"
+                                            label="Salaire (billets / match)" class="mt-1 block w-full rounded-md border border-transparent px-3 py-2 text-sm hover:border-slate-300 hover:bg-white" @commit="submit" />
+                                <InputText v-else id="salary" type="number" min="0" v-model.number="form.salary" class="mt-1" />
                                 <InputError class="mt-1" :message="form.errors.salary" />
                             </div>
                             <div>
                                 <InputLabel for="matches_total" value="Durée (matchs)" />
-                                <InputText id="matches_total" type="number" min="1" v-model.number="form.matches_total" class="mt-1" />
+                                <InlineEdit v-if="!editor.creating.value" v-model="form.matches_total" type="number" :min="1"
+                                            label="Durée (matchs)" class="mt-1 block w-full rounded-md border border-transparent px-3 py-2 text-sm hover:border-slate-300 hover:bg-white" @commit="submit" />
+                                <InputText v-else id="matches_total" type="number" min="1" v-model.number="form.matches_total" class="mt-1" />
                                 <InputError class="mt-1" :message="form.errors.matches_total" />
                             </div>
                             <div>
                                 <InputLabel for="matches_played" value="Matchs joués" />
+                                <InlineEdit v-if="!editor.creating.value" v-model="form.matches_played" type="number" :min="0"
+                                            label="Matchs joués" class="mt-1 block w-full rounded-md border border-transparent px-3 py-2 text-sm hover:border-slate-300 hover:bg-white" @commit="submit" />
                                 <!-- Un nouveau contrat démarre toujours à 0 match joué (forcé côté serveur). -->
-                                <InputText id="matches_played" type="number" min="0" v-model.number="form.matches_played"
+                                <InputText v-else id="matches_played" type="number" min="0" v-model.number="form.matches_played"
                                        :disabled="editor.creating.value" class="mt-1" />
                                 <InputError class="mt-1" :message="form.errors.matches_played" />
                             </div>
@@ -126,6 +132,7 @@
 
 <script setup>
 import Card from '@ui/Card.vue';
+import InlineEdit from '@ui/InlineEdit.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import { confirmDialog } from '@ui/useDialog.js';

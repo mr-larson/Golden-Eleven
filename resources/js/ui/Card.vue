@@ -4,7 +4,7 @@ import { computed, useSlots } from 'vue';
 /**
  * Carte de contenu standard : bordure arrondie, fond, marge interne, titre optionnel.
  *
- * - `tone`    : muted | white | amber (fond et bordure).
+ * - `tone`    : muted | white | amber | teal | danger (fond et bordure).
  * - `padding` : none | sm | md.
  * - `scroll`  : le corps de la carte défile (la carte doit avoir une hauteur contrainte,
  *               par ex. `class="h-full"` dans un `SplitLayout`) ; l'en-tête reste visible.
@@ -28,6 +28,9 @@ const TONES = {
     muted: 'border-slate-200 bg-slate-50',
     white: 'border-slate-200 bg-white',
     amber: 'border-amber-200 bg-amber-50',
+    teal: 'border-teal-200 bg-teal-50',
+    // Alerte : bordure rose et léger halo (ex. jauge de confiance du board en alerte).
+    danger: 'border-rose-300 bg-white ring-1 ring-rose-100',
 };
 const PADDINGS = { none: '', sm: 'p-3', md: 'p-4' };
 

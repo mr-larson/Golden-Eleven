@@ -1,4 +1,5 @@
 <script setup>
+import Card from '@ui/Card.vue';
 import { contractPlayer } from '@/Pages/GameSaves/Play/teamRoster.js';
 import TabBar from '@ui/TabBar.vue';
 import ContentTransition from '@ui/ContentTransition.vue';
@@ -602,7 +603,7 @@ const saveGame = () => {
 
             <!-- Hot-seat multi-manager : indicateur de tour -->
             <div v-if="hotSeat" class="max-w-3xl w-full mx-auto mb-4 shrink-0">
-                <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl border border-teal-200 bg-teal-50 shadow-card">
+                <Card tone="teal" padding="none" as="div" class="flex items-center gap-3 px-4 py-2.5">
                     <span class="text-xs font-bold text-teal-600 uppercase tracking-wider shrink-0">Hot-seat</span>
                     <div class="flex items-center gap-2 flex-wrap">
                         <span v-for="p in hotSeat.players" :key="p.game_team_id"
@@ -618,7 +619,7 @@ const saveGame = () => {
                             <span v-if="p.is_active" class="text-2xs font-bold uppercase">• à toi de jouer</span>
                         </span>
                     </div>
-                </div>
+                </Card>
             </div>
 
             <div class="flex flex-row flex-1 min-h-0">
