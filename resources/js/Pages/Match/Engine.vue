@@ -489,6 +489,11 @@ function initializeMatch() {
         onMatchEnd: ({ matchId, gameSaveId, scoresByTeamId, playerActions, match_stats, foulEvents, onFailed }) => {
             // Pas de `router.visit` en onSuccess : le serveur choisit la suite
             // (Play, fin de saison, game over) via sa redirection.
+            // Match de démonstration : on ne touche pas à la partie, retour à la liste.
+            if (props.engineConfig.isDemo) {
+                router.visit(route('game-saves.index'));
+                return;
+            }
             submittingResult.value = true;
             router.post(
                 route('game-saves.matches.finish', { gameSave: gameSaveId, match: matchId }),

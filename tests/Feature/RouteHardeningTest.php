@@ -28,6 +28,13 @@ class RouteHardeningTest extends TestCase
         $this->actingAs(User::factory()->create())->get('/match/demo')->assertForbidden();
     }
 
+    public function test_match_demo_without_playable_save_redirects_to_saves(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)->get('/match/demo')->assertRedirect(route('game-saves.index'));
+    }
+
     public function test_welcome_reference_data_is_cached(): void
     {
         Cache::forget('welcome:reference');

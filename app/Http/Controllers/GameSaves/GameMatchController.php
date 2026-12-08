@@ -87,6 +87,32 @@ class GameMatchController extends Controller
     }
 
     /**
+     * Écran de match de démonstration (outil de dev, admins) : rejoue le prochain match de la
+     * partie la plus récente de l'utilisateur, SANS rien écrire en base (ni relances remises à
+     * zéro, ni composition IA ajustée). À la fin du match le résultat n'est pas enregistré
+     * (`isDemo`, géré par Match/Engine). Sans partie jouable, retour à la liste des parties.
+     */
+    public function matchDemo(Request $request, MatchScreenBuilder $screen): Response|RedirectResponse
+    {
+        $saves = GameSave::where('user_id', $request->user()->id)->latest('updated_at')->get();
+
+        foreach ($saves as $gameSave) {
+            try {
+                $team  = $screen->activeTeam($gameSave);
+                $match = $screen->nextMatch($gameSave, $team, (int) ($gameSave->week ?? 1));
+            } catch (\Illuminate\Database\Eloquent\ModelNotFoundException) {
+                continue; // cette partie n'a plus de match à jouer : on essaie la suivante
+            }
+
+            return Inertia::render('Match/Engine', [
+                'engineConfig' => $screen->engineConfig($gameSave, $match, $team, 'single') + ['isDemo' => true],
+            ]);
+        }
+
+        return redirect()->route('game-saves.index')->with('error', 'Aucune partie avec un match à jouer pour la démo.');
+    }
+
+    /**
      * Détail d'un match déjà joué (statistiques, déroulé, effectifs, cartons et
      * blessures), en JSON. Chargé À LA DEMANDE par le calendrier : la page de jeu ne
      * reçoit pas ces données (trop lourdes). C'est le seul endroit où le déroulé du

@@ -321,8 +321,8 @@ Route::middleware('auth')->group(function () {
             ->name('bonus-cards.activate');
     });
 
-    // Match démo (moteur de rendu sans sauvegarde) : outil de dev, réservé aux admins.
-    Route::get('/match/demo', fn() => Inertia::render('Match/Engine'))->middleware('admin')->name('match.demo');
+    // Match démo (prochain match de la partie la plus récente, résultat non enregistré) : outil de dev, admins.
+    Route::get('/match/demo', [GameMatchController::class, 'matchDemo'])->middleware('admin')->name('match.demo');
 });
 
 require __DIR__.'/auth.php';
