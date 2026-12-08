@@ -19,7 +19,7 @@ const submit = () => {
     <GuestLayout>
         <Head title="Confirmer le mot de passe" />
 
-        <div class="mb-4 text-sm text-slate-600">
+        <div class="mb-4 text-sm text-ink-soft">
             Zone sécurisée : confirme ton mot de passe pour continuer.
         </div>
 

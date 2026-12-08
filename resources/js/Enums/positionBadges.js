@@ -1,10 +1,10 @@
 // Couleurs de poste : source unique pour tout le jeu (BDD, draft, effectif, banc, choix d'équipe).
 // Gardien ambre · Défenseur bleu · Milieu émeraude · Attaquant rose.
 export const POSITION_GROUP_COLORS = {
-    GK:  'bg-amber-100 text-amber-700',
+    GK:  'bg-warning-100 text-warning-700',
     DEF: 'bg-blue-100 text-blue-700',
-    MID: 'bg-emerald-100 text-emerald-700',
-    ATT: 'bg-rose-100 text-rose-700',
+    MID: 'bg-positive-100 text-positive-700',
+    ATT: 'bg-danger-100 text-danger-700',
 };
 
 // Familles de postes, dans l'ordre d'affichage (filtres, compteurs, listes groupées).
@@ -50,7 +50,7 @@ const POSITION_SHORT = {
 };
 
 // Classe d'une pastille à partir d'un groupe déjà calculé (GK / DEF / MID / ATT).
-export const positionGroupClass = (group) => POSITION_GROUP_COLORS[group] ?? 'bg-slate-100 text-slate-600';
+export const positionGroupClass = (group) => POSITION_GROUP_COLORS[group] ?? 'bg-surface-sunken text-ink-soft';
 
 // Classe d'une pastille à partir du poste complet (Goalkeeper, Defender…).
 export const positionBadgeClass = (position) => positionGroupClass(POSITION_TO_GROUP[position] ?? positionGroup(position));

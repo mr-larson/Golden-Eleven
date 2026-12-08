@@ -49,11 +49,11 @@ const selectedPlayerAffinity = computed(() => Number(props.player?.coach_affinit
 
 const affinityDisplay = computed(() => {
     const a = selectedPlayerAffinity.value;
-    if (a <= -50) return { label: 'Rupture',    text: 'text-rose-600',    bar: 'bg-rose-500' };
+    if (a <= -50) return { label: 'Rupture',    text: 'text-danger-600',    bar: 'bg-danger-500' };
     if (a <= -30) return { label: 'Tendue',     text: 'text-orange-500',  bar: 'bg-orange-400' };
-    if (a <   30) return { label: 'Neutre',     text: 'text-slate-500',   bar: 'bg-slate-400' };
-    if (a <   50) return { label: 'Bonne',      text: 'text-teal-600',    bar: 'bg-teal-400' };
-    return         { label: 'Excellente', text: 'text-emerald-600', bar: 'bg-emerald-500' };
+    if (a <   30) return { label: 'Neutre',     text: 'text-ink-muted',   bar: 'bg-slate-400' };
+    if (a <   50) return { label: 'Bonne',      text: 'text-accent-600',    bar: 'bg-accent-400' };
+    return         { label: 'Excellente', text: 'text-positive-600', bar: 'bg-positive-500' };
 });
 
 const selectedPlayerPromises = computed(() =>
@@ -114,7 +114,7 @@ const lastDeclarationSummary = computed(() => {
             </span>
         </template>
 
-        <div class="h-2 bg-slate-200 rounded-full overflow-hidden mb-2">
+        <div class="h-2 bg-surface-strong rounded-full overflow-hidden mb-2">
             <div class="h-full rounded-full"
                  :class="selectedPlayerMorale.bar"
                  :style="{ width: animatedWidth('morale') }"></div>
@@ -124,7 +124,7 @@ const lastDeclarationSummary = computed(() => {
         <div class="flex flex-wrap items-center gap-1.5 mb-3">
             <span v-if="selectedPlayerMoraleEffect"
                   class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-bold"
-                  :class="selectedPlayerMoraleEffect.positive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'"
+                  :class="selectedPlayerMoraleEffect.positive ? 'bg-positive-100 text-positive-700' : 'bg-danger-100 text-danger-700'"
                   title="Appliqué à toutes les actions en match (duels, tirs, arrêts)">
                 ⚔️ Effet en match : {{ selectedPlayerMoraleEffect.pct }}
             </span>
@@ -132,14 +132,14 @@ const lastDeclarationSummary = computed(() => {
                 ⚔️ Aucun effet en match
             </Badge>
             <span v-if="selectedPlayerIsHeroic"
-                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-bold bg-amber-100 text-amber-700"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-bold bg-warning-100 text-warning-700"
                   title="5 % de chance de relancer gratuitement un duel perdu (une fois par match)">
                 🔥 Dépassement de soi
             </span>
         </div>
 
         <!-- Relation coach -->
-        <div class="border-t border-slate-200 pt-3 mb-3">
+        <div class="border-t border-line pt-3 mb-3">
             <div class="flex items-center justify-between mb-1.5">
                 <SectionTitle as="h5">Relation coach</SectionTitle>
                 <span class="text-[11px] font-bold" :class="affinityDisplay.text">
@@ -147,7 +147,7 @@ const lastDeclarationSummary = computed(() => {
                     <span class="opacity-60">{{ selectedPlayerAffinity > 0 ? '+' : '' }}{{ selectedPlayerAffinity }}</span>
                 </span>
             </div>
-            <div class="relative h-1.5 bg-slate-200 rounded-full overflow-hidden mb-2">
+            <div class="relative h-1.5 bg-surface-strong rounded-full overflow-hidden mb-2">
                 <div class="absolute top-0 bottom-0 w-px bg-slate-400/60 left-1/2"></div>
                 <div class="h-full rounded-full"
                      :class="affinityDisplay.bar"
@@ -182,7 +182,7 @@ const lastDeclarationSummary = computed(() => {
                 </template>
                 <span v-if="lastResolvedPromise"
                       class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-semibold"
-                      :class="lastResolvedPromise.status === 'kept' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'">
+                      :class="lastResolvedPromise.status === 'kept' ? 'bg-positive-100 text-positive-700' : 'bg-danger-100 text-danger-700'">
                     {{ lastResolvedPromise.status === 'kept' ? '✓ Promesse tenue' : '✗ Promesse rompue' }}
                     <template v-if="lastResolvedPromise.type === 'playing_time'">
                         ({{ lastResolvedPromise.played_turns ?? 0 }}/{{ lastResolvedPromise.target_turns }} tours)
@@ -201,24 +201,24 @@ const lastDeclarationSummary = computed(() => {
                 <template v-if="editable && !declarationOnCooldown">
                     <button type="button"
                             @click="emit('make-declaration', player, 'praise')"
-                            class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-2xs font-bold border border-emerald-300 bg-white text-emerald-600 hover:bg-emerald-50 transition-all"
+                            class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-2xs font-bold border border-positive-300 bg-white text-positive-600 hover:bg-positive-50 transition-all"
                             title="Après un match avec plus de duels gagnés que perdus, +8 relation, +4 moral et +2 en attaque, défense et vitesse au prochain match. Avec plus de duels perdus que gagnés, 25 % de risque de relâchement (−2 en attaque, défense et vitesse au prochain match). Dans les autres cas, +4 relation.">
                         📣 Féliciter
                     </button>
                     <button type="button"
                             @click="emit('make-declaration', player, 'criticize')"
-                            class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-2xs font-bold border border-rose-300 bg-white text-rose-600 hover:bg-rose-50 transition-all"
+                            class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-2xs font-bold border border-danger-300 bg-white text-danger-600 hover:bg-danger-50 transition-all"
                             title="En méforme, 60 % de chances de gagner +3 en attaque, défense et vitesse pour le prochain match (−3 moral). Sinon, −5 moral. En forme, −8 moral et aucun bonus.">
                         📢 Critiquer
                     </button>
                 </template>
-                <span v-else-if="editable" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-semibold bg-slate-100 text-slate-400"
+                <span v-else-if="editable" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-semibold bg-surface-sunken text-ink-faint"
                       :title="`Prochaine déclaration possible en semaine ${lastDeclaration.week + 3}`">
                     ⏳ Déjà exprimé récemment
                 </span>
                 <span v-if="lastDeclarationSummary"
                       class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-semibold"
-                      :class="lastDeclarationSummary.positive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'">
+                      :class="lastDeclarationSummary.positive ? 'bg-positive-100 text-positive-700' : 'bg-danger-100 text-danger-700'">
                     {{ lastDeclarationSummary.text }} (S{{ lastDeclaration.week }})
                 </span>
             </div>
@@ -227,29 +227,29 @@ const lastDeclarationSummary = computed(() => {
         <section class="space-y-2">
             <SectionTitle as="h5">Derniers changements</SectionTitle>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                <div class="min-w-0 rounded-xl border border-slate-200 bg-white/60 p-3 space-y-2">
-                    <h6 class="text-xs font-bold text-slate-600">🙂 Moral et relation coach</h6>
+                <div class="min-w-0 rounded-xl border border-line bg-white/60 p-3 space-y-2">
+                    <h6 class="text-xs font-bold text-ink-soft">🙂 Moral et relation coach</h6>
                     <div v-for="(log, i) in selectedPlayerMoraleLogs" :key="i" class="flex items-start gap-2 text-xs">
-                        <span class="w-7 text-right font-black shrink-0" :class="log.value > 0 ? 'text-emerald-600' : 'text-rose-500'">{{ log.value > 0 ? '+' : '' }}{{ log.value }}</span>
+                        <span class="w-7 text-right font-black shrink-0" :class="log.value > 0 ? 'text-positive-600' : 'text-danger-500'">{{ log.value > 0 ? '+' : '' }}{{ log.value }}</span>
                         <div class="min-w-0 flex-1">
-                            <p class="text-slate-600 break-words">{{ log.label }}</p>
-                            <p class="text-2xs text-slate-400">{{ log.metric ?? 'Moral' }} · {{ log.source_label ?? moraleSourceLabel(log.source) }}</p>
+                            <p class="text-ink-soft break-words">{{ log.label }}</p>
+                            <p class="text-2xs text-ink-faint">{{ log.metric ?? 'Moral' }} · {{ log.source_label ?? moraleSourceLabel(log.source) }}</p>
                         </div>
-                        <span class="text-2xs text-slate-400 shrink-0" :title="`Saison ${log.season}, semaine ${log.week}`">S{{ log.week }}</span>
+                        <span class="text-2xs text-ink-faint shrink-0" :title="`Saison ${log.season}, semaine ${log.week}`">S{{ log.week }}</span>
                     </div>
-                    <p v-if="!selectedPlayerMoraleLogs.length" class="text-xs text-slate-500 italic">Aucun changement récent de moral ou de relation.</p>
+                    <p v-if="!selectedPlayerMoraleLogs.length" class="text-xs text-ink-muted italic">Aucun changement récent de moral ou de relation.</p>
                 </div>
-                <div class="min-w-0 rounded-xl border border-slate-200 bg-white/60 p-3 space-y-2">
-                    <h6 class="text-xs font-bold text-slate-600">📈 Progression des statistiques</h6>
+                <div class="min-w-0 rounded-xl border border-line bg-white/60 p-3 space-y-2">
+                    <h6 class="text-xs font-bold text-ink-soft">📈 Progression des statistiques</h6>
                     <div v-for="(log, i) in statChanges" :key="i" class="flex items-start gap-2 text-xs">
-                        <span class="w-7 text-right font-black shrink-0" :class="log.value > 0 ? 'text-emerald-600' : 'text-rose-500'">{{ log.value > 0 ? '+' : '' }}{{ log.value }}</span>
+                        <span class="w-7 text-right font-black shrink-0" :class="log.value > 0 ? 'text-positive-600' : 'text-danger-500'">{{ log.value > 0 ? '+' : '' }}{{ log.value }}</span>
                         <div class="min-w-0 flex-1">
-                            <p class="font-semibold text-slate-600">{{ statLabel(log.stat) }} <span v-if="log.old != null && log.new != null" class="font-normal text-slate-400">{{ log.old }} → {{ log.new }}</span></p>
-                            <p class="text-2xs text-slate-400">{{ log.source === 'training' ? '🏋️' : '⚽' }} {{ log.source_label }}</p>
+                            <p class="font-semibold text-ink-soft">{{ statLabel(log.stat) }} <span v-if="log.old != null && log.new != null" class="font-normal text-ink-faint">{{ log.old }} → {{ log.new }}</span></p>
+                            <p class="text-2xs text-ink-faint">{{ log.source === 'training' ? '🏋️' : '⚽' }} {{ log.source_label }}</p>
                         </div>
-                        <span class="text-2xs text-slate-400 shrink-0" :title="`Saison ${log.season}, semaine ${log.week}`">S{{ log.week }}</span>
+                        <span class="text-2xs text-ink-faint shrink-0" :title="`Saison ${log.season}, semaine ${log.week}`">S{{ log.week }}</span>
                     </div>
-                    <p v-if="!statChanges.length" class="text-xs text-slate-500 italic">Aucun gain de statistique enregistré récemment.</p>
+                    <p v-if="!statChanges.length" class="text-xs text-ink-muted italic">Aucun gain de statistique enregistré récemment.</p>
                 </div>
             </div>
         </section>

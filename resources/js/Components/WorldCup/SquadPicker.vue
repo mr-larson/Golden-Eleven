@@ -197,18 +197,18 @@ export function isValidSquad(squad, ids) {
         <aside class="min-w-0 space-y-4 lg:col-span-4">
             <Card tone="white">
                 <div class="flex items-center gap-3">
-                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-2xl">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-2xl">
                         <NationFlag :flag="squad.flag" :url="squad.flag_url" :name="squad.name" />
                     </div>
                     <div class="min-w-0">
-                        <h1 class="text-sm font-bold text-teal-700">{{ squad.name }}</h1>
-                        <p class="text-xs text-slate-500">{{ selected.size }} / {{ squad.maxPlayers }} joueurs convoqués</p>
+                        <h1 class="text-sm font-bold text-accent-700">{{ squad.name }}</h1>
+                        <p class="text-xs text-ink-muted">{{ selected.size }} / {{ squad.maxPlayers }} joueurs convoqués</p>
                     </div>
                 </div>
                 <PositionCounts :players="selectedPlayers" size="sm" class="mt-3" />
-                <p class="mt-3 text-xs text-slate-500">De {{ squad.minPlayers }} à {{ squad.maxPlayers }} joueurs, dont au moins un gardien.</p>
-                <p v-if="!hasKeeper" class="mt-2 text-xs text-rose-600" role="status">Ajoute un gardien à ta sélection.</p>
-                <p v-else-if="isFull" class="mt-2 text-xs text-slate-500" role="status">Effectif complet. Retire un joueur pour en convoquer un autre.</p>
+                <p class="mt-3 text-xs text-ink-muted">De {{ squad.minPlayers }} à {{ squad.maxPlayers }} joueurs, dont au moins un gardien.</p>
+                <p v-if="!hasKeeper" class="mt-2 text-xs text-danger-600" role="status">Ajoute un gardien à ta sélection.</p>
+                <p v-else-if="isFull" class="mt-2 text-xs text-ink-muted" role="status">Effectif complet. Retire un joueur pour en convoquer un autre.</p>
             </Card>
 
             <ButtonSecondary class="lg:hidden" :aria-expanded="showOverview" @click="showOverview = !showOverview">
@@ -228,7 +228,7 @@ export function isValidSquad(squad, ids) {
                            @player-click="pickPlayer" @drag-start="dragStart" @drag-over="event => event.preventDefault()"
                            @drop-on="dropOn" @drag-end="pickedId = null" @fill-slot="placeAt"
                            @drop-on-slot="(slot, event) => { event.preventDefault(); placeAt(slot); }" @cancel-pickup="pickedId = null" />
-                <p class="mt-3 text-2xs text-slate-500" aria-live="polite">{{ lineupHint }}</p>
+                <p class="mt-3 text-2xs text-ink-muted" aria-live="polite">{{ lineupHint }}</p>
                 <div class="mt-3 flex flex-wrap gap-2">
                     <ButtonSecondary size="sm" @click="showPitch = true">Agrandir le terrain</ButtonSecondary>
                     <ButtonSecondary v-if="lineupError" size="sm" @click="refreshLineup">Réessayer</ButtonSecondary>
@@ -239,12 +239,12 @@ export function isValidSquad(squad, ids) {
                 <ul class="max-h-64 space-y-1 overflow-y-auto">
                     <li v-for="player in benchPlayers" :key="player.id" class="flex items-center gap-1">
                         <button type="button" class="flex min-w-0 flex-1 items-center gap-2 rounded-lg p-1.5 text-left hover:bg-white"
-                                :class="pickedId === player.id ? 'bg-amber-50 text-amber-700' : inspectedId === player.id ? 'bg-teal-50 text-teal-700' : 'text-slate-700'" :disabled="disabled || loadingLineup" :draggable="!disabled && !loadingLineup" @dragstart="dragStart(player, $event)" @dragend="pickedId = null" @click="pickPlayer(player)">
+                                :class="pickedId === player.id ? 'bg-warning-50 text-warning-700' : inspectedId === player.id ? 'bg-accent-50 text-accent-700' : 'text-ink'" :disabled="disabled || loadingLineup" :draggable="!disabled && !loadingLineup" @dragstart="dragStart(player, $event)" @dragend="pickedId = null" @click="pickPlayer(player)">
                             <PlayerAvatar :player="player" size="xs" :zoomable="false" />
                             <span class="min-w-0 flex-1 truncate text-xs">{{ player.name }}</span>
                             <PositionBadge :position="player.position" />
                         </button>
-                        <button type="button" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-base text-slate-400 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 disabled:cursor-not-allowed disabled:opacity-40"
+                        <button type="button" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-base text-ink-faint hover:bg-danger-50 hover:text-danger-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-300 disabled:cursor-not-allowed disabled:opacity-40"
                                 :disabled="disabled || loadingLineup" :aria-label="`Retirer ${player.name} de la convocation`"
                                 title="Retirer de la convocation" @click.stop="toggle(player.id)">
                             <span aria-hidden="true">×</span>
@@ -258,20 +258,20 @@ export function isValidSquad(squad, ids) {
         <section class="min-w-0 lg:col-span-8">
             <Card tone="white" padding="sm" class="mb-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span class="font-semibold text-slate-700">Compose ta sélection <span class="ml-2 font-normal text-slate-500">{{ players.length }} joueurs disponibles</span></span>
-                    <span class="text-teal-700">Consulte une fiche, compare puis convoque tes joueurs.</span>
+                    <span class="font-semibold text-ink">Compose ta sélection <span class="ml-2 font-normal text-ink-muted">{{ players.length }} joueurs disponibles</span></span>
+                    <span class="text-accent-700">Consulte une fiche, compare puis convoque tes joueurs.</span>
                 </div>
             </Card>
             <div class="mb-4 flex flex-wrap items-end gap-2">
-                <label class="min-w-[160px] flex-1 text-xs text-slate-500">Rechercher un joueur
+                <label class="min-w-[160px] flex-1 text-xs text-ink-muted">Rechercher un joueur
                     <input v-model="search" type="search" placeholder="Nom ou prénom" class="mt-1 block w-full px-3 py-2" :class="field">
                 </label>
-                <label class="text-xs text-slate-500">Poste
+                <label class="text-xs text-ink-muted">Poste
                     <select v-model="position" class="mt-1 block w-full py-2 pl-3 pr-8" :class="field">
                         <option v-for="o in positionOptions" :key="o.key" :value="o.key">{{ o.label }} ({{ o.count }})</option>
                     </select>
                 </label>
-                <label class="text-xs text-slate-500">Trier par
+                <label class="text-xs text-ink-muted">Trier par
                     <select v-model="sort" class="mt-1 block w-full py-2 pl-3 pr-8" :class="field">
                         <option value="overall">Note globale</option><option value="profile">Meilleur profil au poste</option>
                         <option value="name">Nom (A → Z)</option><option value="position">Poste</option>
@@ -282,26 +282,26 @@ export function isValidSquad(squad, ids) {
                 <Card tone="white" padding="sm" class="min-w-0 self-start">
                     <template #title>Joueurs disponibles · {{ visiblePlayers.length }}</template>
                     <template #header-actions>
-                        <label class="flex items-center gap-1.5 text-slate-500">
-                            <input v-model="showOnlySelected" type="checkbox" class="rounded border-slate-300 text-teal-500 focus:ring-teal-400"> Convoqués
+                        <label class="flex items-center gap-1.5 text-ink-muted">
+                            <input v-model="showOnlySelected" type="checkbox" class="rounded border-line-strong text-accent-500 focus:ring-accent-400"> Convoqués
                         </label>
                     </template>
                     <div class="max-h-[70vh] space-y-1.5 overflow-y-auto pr-1">
                         <RecruitRow v-for="player in visiblePlayers" :key="player.id" :player="player" :overall="player.overall"
                                     :selected="inspectedId === player.id" @select="inspect">
                             <template #name-suffix>
-                                <span v-if="selected.has(player.id)" class="ml-1 text-2xs font-semibold text-teal-700">✓ <span class="sr-only">Convoqué</span></span>
+                                <span v-if="selected.has(player.id)" class="ml-1 text-2xs font-semibold text-accent-700">✓ <span class="sr-only">Convoqué</span></span>
                             </template>
                             <template #action>
                                 <PlayerCompareButton v-model="comparison" :player="player" />
                                 <button type="button" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-sm disabled:opacity-40"
-                                        :class="selected.has(player.id) ? 'border-teal-300 bg-teal-50 text-teal-700' : 'border-slate-300 bg-white text-slate-500 hover:border-teal-400'"
+                                        :class="selected.has(player.id) ? 'border-accent-300 bg-accent-50 text-accent-700' : 'border-line-strong bg-white text-ink-muted hover:border-accent-400'"
                                         :aria-pressed="selected.has(player.id)" :aria-label="`${selected.has(player.id) ? 'Retirer' : 'Convoquer'} ${player.name}`"
                                         :title="selected.has(player.id) ? 'Retirer de la sélection' : 'Convoquer'"
                                         :disabled="disabled || (!selected.has(player.id) && isFull)" @click="toggle(player.id)">{{ selected.has(player.id) ? '✓' : '+' }}</button>
                             </template>
                         </RecruitRow>
-                        <p v-if="!visiblePlayers.length" class="p-4 text-center text-xs text-slate-500">Aucun joueur ne correspond aux filtres.</p>
+                        <p v-if="!visiblePlayers.length" class="p-4 text-center text-xs text-ink-muted">Aucun joueur ne correspond aux filtres.</p>
                     </div>
                 </Card>
                 <div ref="detail" class="min-w-0 space-y-3">
@@ -316,7 +316,7 @@ export function isValidSquad(squad, ids) {
                         </PlayerIdentityCard>
                         <Card tone="white" padding="sm">
                             <div class="flex flex-wrap items-center justify-between gap-3">
-                                <span class="text-xs" :class="selected.has(inspectedPlayer.id) ? 'font-semibold text-teal-700' : 'text-slate-500'">
+                                <span class="text-xs" :class="selected.has(inspectedPlayer.id) ? 'font-semibold text-accent-700' : 'text-ink-muted'">
                                     {{ selected.has(inspectedPlayer.id) ? (starterIds.has(inspectedPlayer.id) ? '✓ Convoqué · Onze projeté' : '✓ Convoqué') : 'Non convoqué' }}
                                 </span>
                                 <ButtonSecondary v-if="selected.has(inspectedPlayer.id)" size="sm" :disabled="disabled" @click="toggle(inspectedPlayer.id)">Retirer de la sélection</ButtonSecondary>
@@ -331,14 +331,14 @@ export function isValidSquad(squad, ids) {
             </div>
         </section>
         <Modal :show="showPitch" title="Onze de départ projeté" max-width="3xl" @close="showPitch = false">
-            <div class="mb-3 flex items-center justify-between text-sm text-slate-700"><strong>{{ squad.name }}</strong><span>{{ formationKey }}</span></div>
+            <div class="mb-3 flex items-center justify-between text-sm text-ink"><strong>{{ squad.name }}</strong><span>{{ formationKey }}</span></div>
             <PitchView whiteboard :formation-data="formationData" :players="pitchPlayers" :selected-slot="selectedSlot" :is-picked-up="p => p.id === pickedId"
                        :player-position="slot => pitchPosition(formationData, slot)" :player-for-slot="playerForSlot"
                        :slot-mastery="(slot, def) => masteryFor(playerForSlot(slot), def)" :mastery-for="masteryFor" :slot-candidates="slotCandidates"
                        @player-click="pickPlayer" @drag-start="dragStart" @drag-over="event => event.preventDefault()"
                        @drop-on="dropOn" @drag-end="pickedId = null" @fill-slot="placeAt"
                        @drop-on-slot="(slot, event) => { event.preventDefault(); placeAt(slot); }" @cancel-pickup="pickedId = null" />
-            <p class="mt-3 text-xs text-slate-500">{{ lineupHint }}</p>
+            <p class="mt-3 text-xs text-ink-muted">{{ lineupHint }}</p>
         </Modal>
     </div>
 </template>

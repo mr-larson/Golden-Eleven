@@ -64,8 +64,8 @@ const POSITION_LABELS = { Goalkeeper: 'Gardien', Defender: 'Défenseur', Midfiel
 const positionLabel = (position) => POSITION_LABELS[position] ?? position;
 
 // Boutons réutilisés sur la page. Zones tactiles d'au moins 44 px de haut.
-const btnPrimary   = 'inline-flex min-h-[44px] items-center justify-center rounded-full bg-teal-500 px-6 text-sm font-bold text-slate-700 transition-colors hover:bg-teal-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 neon-btn';
-const btnSecondary = 'inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 text-sm font-medium text-slate-100 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 neon-btn neon-btn--ghost';
+const btnPrimary   = 'inline-flex min-h-[44px] items-center justify-center rounded-full bg-accent-500 px-6 text-sm font-bold text-slate-700 transition-colors hover:bg-accent-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 neon-btn';
+const btnSecondary = 'inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 text-sm font-medium text-slate-100 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 neon-btn neon-btn--ghost';
 
 const steps = [
     { n: 1, title: 'Prépare ton équipe',      desc: "Recrute, entraîne et compose ton effectif en tenant compte du budget et de l'endurance de tes joueurs." },
@@ -108,7 +108,7 @@ const faq = [
         <StardustCursor />
 
         <!-- Lien d'évitement : visible seulement au focus clavier -->
-        <a href="#contenu" class="sr-only z-[60] rounded-full bg-teal-500 px-4 py-2 text-sm font-bold text-slate-900 focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-200">
+        <a href="#contenu" class="sr-only z-[60] rounded-full bg-accent-500 px-4 py-2 text-sm font-bold text-slate-900 focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-200">
             Aller au contenu
         </a>
 
@@ -116,12 +116,12 @@ const faq = [
         <nav class="welcome-nav sticky top-0 z-50 flex items-center justify-between gap-3 bg-slate-900/90 px-4 py-3 backdrop-blur md:px-10 md:py-4">
             <Link :href="route('welcome')" class="flex items-baseline gap-1.5 text-[17px]">
                 <span class="font-bold text-slate-100">Golden</span>
-                <span class="neon-text text-teal-300">Eleven</span>
+                <span class="neon-text text-accent-300">Eleven</span>
             </Link>
             <div class="flex items-center gap-2 sm:gap-4" v-if="canLogin">
                 <Link v-if="$page.props.auth?.user" :href="route('mainMenu')" :class="btnPrimary">Menu principal</Link>
                 <template v-else>
-                    <Link :href="route('login')" class="inline-flex min-h-[44px] items-center px-2 text-sm text-slate-300 transition-colors hover:text-teal-300">Connexion</Link>
+                    <Link :href="route('login')" class="inline-flex min-h-[44px] items-center px-2 text-sm text-slate-300 transition-colors hover:text-accent-300">Connexion</Link>
                     <Link v-if="canRegister" :href="route('register')" :class="btnPrimary" class="whitespace-nowrap !px-4">
                         <span class="sm:hidden">S'inscrire</span><span class="hidden sm:inline">Créer mon compte</span>
                     </Link>
@@ -138,12 +138,12 @@ const faq = [
             <PixelDust />
 
             <div>
-                <div v-pixel-reveal class="mb-5 inline-flex items-center rounded-full border border-teal-300/25 bg-teal-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-teal-300">
+                <div v-pixel-reveal class="mb-5 inline-flex items-center rounded-full border border-accent-300/25 bg-accent-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-accent-300">
                     Version en développement
                 </div>
                 <h1 v-pixel-reveal class="mb-5 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-tight text-slate-50">
                     Ton équipe. Tes décisions.<br>
-                    <span class="neon-text text-teal-300">Un jeu de gestion de football au tour par tour.</span>
+                    <span class="neon-text text-accent-300">Un jeu de gestion de football au tour par tour.</span>
                 </h1>
                 <p v-pixel-reveal class="mb-6 max-w-[560px] text-base leading-7 text-slate-300">
                     Golden Eleven est un jeu sur navigateur inspiré de l'univers Captain Tsubasa.
@@ -201,7 +201,7 @@ const faq = [
 
             <p v-pixel-reveal class="mt-6 max-w-[720px] text-sm leading-6 text-slate-400">
                 Les stats, l'endurance et le dé décident de chaque duel. Plus de détails dans le
-                <Link :href="route('guide')" class="text-teal-300 underline hover:text-teal-200">guide « Comment jouer »</Link>.
+                <Link :href="route('guide')" class="text-accent-300 underline hover:text-accent-200">guide « Comment jouer »</Link>.
             </p>
             <div v-if="canRegister && !$page.props.auth?.user" v-pixel-reveal class="mt-6">
                 <Link :href="route('register')" :class="[btnPrimary, 'neon-breathe']">Créer mon compte et jouer mon premier match</Link>
@@ -214,7 +214,7 @@ const faq = [
             <p v-pixel-reveal class="mb-8 max-w-[640px] text-slate-300">Chaque semaine de jeu suit la même boucle : préparer, jouer, s'adapter.</p>
             <ol class="grid gap-4 md:grid-cols-3">
                 <li v-for="(s, i) in steps" :key="s.n" v-pixel-reveal v-parallax="STEP_DEPTH[i % 3]" class="neon-card rounded-xl border border-white/10 bg-white/5 p-6">
-                    <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-teal-500 text-sm font-black text-slate-700 neon-dot">{{ s.n }}</div>
+                    <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-accent-500 text-sm font-black text-slate-700 neon-dot">{{ s.n }}</div>
                     <h3 class="mb-1.5 text-base font-semibold text-slate-50">{{ s.title }}</h3>
                     <p class="text-sm leading-6 text-slate-300">{{ s.desc }}</p>
                 </li>
@@ -237,7 +237,7 @@ const faq = [
             <h2 v-pixel-reveal class="neon-title mb-8 text-2xl font-bold text-slate-50">Deux compétitions</h2>
             <div class="grid gap-4 md:grid-cols-2">
                 <div v-for="(m, i) in modes" :key="m.title" v-pixel-reveal v-parallax="MODE_DEPTH[i % 2]" class="neon-card rounded-xl border border-white/10 bg-white/5 p-6">
-                    <h3 class="mb-1.5 text-lg font-semibold text-teal-300">{{ m.title }}</h3>
+                    <h3 class="mb-1.5 text-lg font-semibold text-accent-300">{{ m.title }}</h3>
                     <p class="text-sm leading-6 text-slate-300">{{ m.desc }}</p>
                 </div>
             </div>
@@ -274,7 +274,7 @@ const faq = [
                     <PlayerPhoto :src="`/storage/${p.photo_path}`" :alt="`${p.firstname} ${p.lastname}`" class="block aspect-square w-full object-cover object-top" />
                     <div class="px-3 py-2">
                         <div class="text-sm font-semibold text-slate-100">{{ p.firstname }} {{ p.lastname }}</div>
-                        <div class="text-xs text-teal-300">{{ positionLabel(p.position) }}</div>
+                        <div class="text-xs text-accent-300">{{ positionLabel(p.position) }}</div>
                     </div>
                 </li>
             </ul>
@@ -284,13 +284,13 @@ const faq = [
         <section class="mx-auto max-w-[1200px] led-divider px-4 py-12 md:px-10 md:py-16">
             <h2 v-pixel-reveal class="neon-title mb-2 text-2xl font-bold text-slate-50">Questions fréquentes</h2>
             <p v-pixel-reveal class="mb-8 text-slate-300">
-                Pour le détail des règles, lis le <Link :href="route('guide')" class="text-teal-300 underline hover:text-teal-200">guide « Comment jouer »</Link>.
+                Pour le détail des règles, lis le <Link :href="route('guide')" class="text-accent-300 underline hover:text-accent-200">guide « Comment jouer »</Link>.
             </p>
             <div class="grid gap-3 md:grid-cols-2">
                 <details v-for="item in faq" :key="item.q" v-pixel-reveal class="neon-card group rounded-xl border border-white/10 bg-white/5 px-5 py-4">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-slate-100 [&::-webkit-details-marker]:hidden">
                         {{ item.q }}
-                        <span class="text-teal-300 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                        <span class="text-accent-300 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                     </summary>
                     <p class="mt-3 text-sm leading-6 text-slate-300">{{ item.a }}</p>
                 </details>
@@ -300,7 +300,7 @@ const faq = [
         <!-- 6. INVITATION FINALE : un peu plus de poussière pour finir comme on a commencé -->
         <section class="relative isolate mx-auto max-w-[1200px] led-divider px-4 py-12 md:px-10 md:py-16">
             <PixelDust :count="12" :intensity="0.8" :seed="5" />
-            <div v-pixel-reveal v-parallax="0.025" class="neon-card neon-card--lit rounded-2xl border border-teal-300/20 bg-gradient-to-br from-teal-500/10 to-slate-900/80 px-6 py-8 text-center md:p-12">
+            <div v-pixel-reveal v-parallax="0.025" class="neon-card neon-card--lit rounded-2xl border border-accent-300/20 bg-gradient-to-br from-accent-500/10 to-slate-900/80 px-6 py-8 text-center md:p-12">
                 <h2 class="neon-title mb-3 text-[26px] font-bold text-slate-50">Prêt à commencer ?</h2>
                 <p class="mb-8 text-[15px] text-slate-300">Crée ton compte, puis lance ta première partie depuis le menu principal.</p>
                 <div class="flex flex-wrap justify-center gap-3">
@@ -317,13 +317,13 @@ const faq = [
         <footer class="flex flex-col gap-3 border-t border-white/5 px-4 py-6 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between md:px-10">
             <span>Golden Eleven · Projet indépendant et open source, inspiré de l'œuvre de Yōichi Takahashi</span>
             <nav class="flex flex-wrap gap-4" aria-label="Liens du projet">
-                <Link :href="route('guide')" class="hover:text-teal-300">Comment jouer</Link>
-                <Link :href="route('privacy')" class="hover:text-teal-300">Confidentialité</Link>
-                <Link :href="route('photo-credits')" class="hover:text-teal-300">Crédits des photos</Link>
+                <Link :href="route('guide')" class="hover:text-accent-300">Comment jouer</Link>
+                <Link :href="route('privacy')" class="hover:text-accent-300">Confidentialité</Link>
+                <Link :href="route('photo-credits')" class="hover:text-accent-300">Crédits des photos</Link>
                 <a href="https://gautd8.notion.site/Captain-Tsubasa-Management-28c47313c8ca4fb5b0e3652491118849"
-                   target="_blank" rel="noopener" class="hover:text-teal-300">Documentation du projet</a>
+                   target="_blank" rel="noopener" class="hover:text-accent-300">Documentation du projet</a>
                 <a href="https://github.com/mr-larson/CaptainTsubasa-Management" target="_blank" rel="noopener"
-                   class="inline-flex items-center gap-1 hover:text-teal-300">
+                   class="inline-flex items-center gap-1 hover:text-accent-300">
                     <i class="ti ti-brand-github" aria-hidden="true"></i> GitHub
                 </a>
             </nav>

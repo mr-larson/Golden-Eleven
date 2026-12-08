@@ -29,7 +29,7 @@ const signedPct = (v) => `${v > 0 ? '+' : ''}${v.toLocaleString('fr-FR')} %`;
     <Card as="div" tone="white">
         <div class="flex items-center justify-between gap-2">
             <SectionTitle>Forces</SectionTitle>
-            <button type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-teal-500"
+            <button type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-muted hover:bg-surface-sunken focus-visible:ring-2 focus-visible:ring-accent-500"
                     :aria-expanded="expanded" aria-controls="team-selection-stats"
                     :aria-label="expanded ? 'Masquer les statistiques' : 'Afficher les statistiques'"
                     :title="expanded ? 'Masquer les statistiques' : 'Afficher les statistiques'"
@@ -43,25 +43,25 @@ const signedPct = (v) => `${v > 0 ? '+' : ''}${v.toLocaleString('fr-FR')} %`;
         <div v-show="expanded" id="team-selection-stats" class="mt-2">
             <div class="space-y-2">
                 <div v-for="stat in stats" :key="stat.key" class="flex items-center gap-2 text-xs">
-                    <span class="w-16 text-slate-500 shrink-0">{{ stat.label }}</span>
-                    <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <span class="w-16 text-ink-muted shrink-0">{{ stat.label }}</span>
+                    <div class="flex-1 h-1.5 bg-surface-sunken rounded-full overflow-hidden">
                         <div class="h-full rounded-full" :class="stat.color" :style="{ width: Math.min(stat.value ?? 0, 100) + '%' }"></div>
                     </div>
-                    <span class="w-9 shrink-0 whitespace-nowrap text-right font-black" :class="stat.text ?? 'text-slate-600'">
+                    <span class="w-9 shrink-0 whitespace-nowrap text-right font-black" :class="stat.text ?? 'text-ink-soft'">
                         {{ stat.value ?? (stat.key === 'luck' && hasRoster ? 'À tirer' : '—') }}
                     </span>
                 </div>
             </div>
-            <p v-if="hasRoster" class="mt-3 text-2xs text-slate-500">
+            <p v-if="hasRoster" class="mt-3 text-2xs text-ink-muted">
                 Arrêt main et Poings sont calculés sur les gardiens.
                 La vitesse, le moral, l’endurance et la chance affichés sont ceux du début de partie.
             </p>
         </div>
-        <div v-if="rating" class="mt-3 flex items-center justify-between gap-2 border-t border-slate-200 pt-3"
+        <div v-if="rating" class="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3"
              :title="`Niveau du onze probable ${rating.level} · moral ${signedPct(rating.morale)} · endurance ${signedPct(rating.stamina)}`">
             <div>
-                <div class="text-xs font-semibold text-slate-700">Note globale</div>
-                <div class="mt-0.5 text-2xs text-slate-500">
+                <div class="text-xs font-semibold text-ink">Note globale</div>
+                <div class="mt-0.5 text-2xs text-ink-muted">
                     Niveau {{ rating.level }} · moral {{ signedPct(rating.morale) }} · endur. {{ signedPct(rating.stamina) }}
                 </div>
             </div>

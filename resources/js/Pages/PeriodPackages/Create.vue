@@ -43,54 +43,54 @@ function submit() {
 
         <div class="p-4">
             <div class="flex justify-center">
-                <h1 class="text-2xl font-bold text-slate-600 mb-6">Nouvelle période (bibliothèque)</h1>
+                <h1 class="text-2xl font-bold text-ink-soft mb-6">Nouvelle période (bibliothèque)</h1>
             </div>
 
-            <div class="max-w-2xl mx-auto p-6 border border-slate-200 rounded-2xl bg-white shadow-card">
+            <div class="max-w-2xl mx-auto p-6 border border-line rounded-2xl bg-white shadow-card">
                 <form @submit.prevent="submit" class="flex flex-col gap-4">
 
                     <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wide">Nom</label>
+                        <label class="text-xs font-bold text-ink-muted uppercase tracking-wide">Nom</label>
                         <input v-model="form.name" type="text"
                                class="mt-1 w-full px-3 py-2" :class="fieldClass()" />
                         <InputError class="mt-1" :message="form.errors.name" />
                     </div>
 
                     <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wide">Description</label>
+                        <label class="text-xs font-bold text-ink-muted uppercase tracking-wide">Description</label>
                         <textarea v-model="form.description" rows="3"
                                   class="mt-1 w-full px-3 py-2" :class="TEXTAREA_CLASS"></textarea>
                         <InputError class="mt-1" :message="form.errors.description" />
                     </div>
 
                     <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wide">Fichier de période (.zip)</label>
+                        <label class="text-xs font-bold text-ink-muted uppercase tracking-wide">Fichier de période (.zip)</label>
                         <div class="mt-1 flex items-center gap-3">
                             <input ref="zipInput" type="file" accept=".zip" class="hidden" @change="onZipChange" />
                             <button type="button"
-                                    class="shrink-0 px-3 py-1.5 rounded-l-full border border-slate-300 bg-white text-sm text-slate-700 hover:bg-white"
+                                    class="shrink-0 px-3 py-1.5 rounded-l-full border border-line-strong bg-white text-sm text-ink hover:bg-white"
                                     @click="openZipPicker">
                                 Choisir
                             </button>
-                            <div class="flex-1 px-3 py-1.5 rounded-r-full border border-l-0 border-slate-200 bg-white text-sm text-slate-600 truncate">
+                            <div class="flex-1 px-3 py-1.5 rounded-r-full border border-l-0 border-line bg-white text-sm text-ink-soft truncate">
                                 {{ selectedZipName || 'Aucun fichier choisi' }}
                             </div>
                         </div>
                         <InputError class="mt-1" :message="form.errors.zip" />
-                        <p class="text-xs text-slate-400 mt-2">
+                        <p class="text-xs text-ink-faint mt-2">
                             Structure attendue : manifest.json, teams.json, players.json, contracts.json,
                             et un dossier images/players / images/teams. Taille max : 20 Mo.
                         </p>
                     </div>
 
-                    <label class="flex items-center gap-2 text-sm text-slate-600">
-                        <input v-model="form.is_shared" type="checkbox" class="rounded border-slate-300" />
+                    <label class="flex items-center gap-2 text-sm text-ink-soft">
+                        <input v-model="form.is_shared" type="checkbox" class="rounded border-line-strong" />
                         Partager cette période (visible par les autres utilisateurs)
                     </label>
 
                     <div class="flex items-center justify-between pt-4">
                         <Link :href="route('period-packages.index')"
-                              class="inline-flex min-h-10 items-center justify-center rounded-full border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50">
+                              class="inline-flex min-h-10 items-center justify-center rounded-full border border-line bg-white px-5 text-sm font-semibold text-ink-soft transition-colors hover:bg-surface-muted">
                             ← Annuler
                         </Link>
                         <ButtonPrimary :disabled="form.processing">

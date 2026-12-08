@@ -41,19 +41,19 @@ const others   = computed(() => hasMain.value && !isMain.value);
 
 <template>
     <button type="button" class="w-full min-h-11 px-4 rounded-full font-bold text-sm transition-colors text-white"
-            :class="isMain ? 'bg-teal-700' : 'bg-teal-500 hover:bg-teal-600 shadow-md'"
+            :class="isMain ? 'bg-accent-700' : 'bg-accent-500 hover:bg-accent-600 shadow-md'"
             @click="$emit('main')">
         {{ isMain ? ownedLabel : `Jouer avec ${name}` }}
     </button>
     <button v-if="others && canAddHuman" type="button"
             class="w-full min-h-11 px-4 rounded-full font-bold text-sm border transition-colors"
-            :class="isHuman ? 'bg-white text-rose-600 border-rose-300 hover:bg-rose-50' : 'bg-[oklch(64.5%_0.246_16.439)] hover:bg-[oklch(58.6%_0.253_17.585)] text-white border-transparent shadow-md'"
+            :class="isHuman ? 'bg-white text-danger-600 border-danger-300 hover:bg-danger-50' : 'bg-[oklch(64.5%_0.246_16.439)] hover:bg-[oklch(58.6%_0.253_17.585)] text-white border-transparent shadow-md'"
             @click="$emit('toggle-human')">
         {{ isHuman ? `Retirer le joueur ${seat}` : `Ajouter en joueur ${humanCount + 1} (hot-seat)` }}
     </button>
     <button v-if="others && canImpose && !isHuman" type="button"
             class="w-full min-h-11 px-4 rounded-full font-bold text-sm border transition-colors"
-            :class="imposed ? 'bg-amber-500 text-white border-amber-600' : 'bg-white text-amber-700 border-amber-300 hover:bg-amber-50'"
+            :class="imposed ? 'bg-warning-500 text-white border-warning-600' : 'bg-white text-warning-700 border-warning-300 hover:bg-warning-50'"
             @click="$emit('toggle-imposed')">
         {{ imposed ? '✓ Adversaire imposé' : 'Imposer comme adversaire' }}
     </button>

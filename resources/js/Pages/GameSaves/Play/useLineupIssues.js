@@ -9,9 +9,9 @@ const ZONE_SHORT = ['gardien', 'défense', 'milieu déf.', 'milieu off.', 'attaq
 const POS_SHORT  = { GK: 'GK', DF: 'DEF', MF: 'MIL', FW: 'ATT' };
 
 export const ISSUE_CHIP = {
-    error: 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100',
-    warn:  'bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100',
-    info:  'bg-white border-slate-200 text-slate-500 hover:bg-slate-100',
+    error: 'bg-danger-50 border-danger-200 text-danger-700 hover:bg-danger-100',
+    warn:  'bg-warning-50 border-warning-200 text-warning-700 hover:bg-warning-100',
+    info:  'bg-white border-line text-ink-muted hover:bg-surface-sunken',
 };
 
 export function useLineupIssues({ roster, formationData, playerForSlot, isPlayerInjured, isPlayerSuspended, isPlayerBenched, positionTraining = null }) {

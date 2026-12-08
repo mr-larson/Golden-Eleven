@@ -234,16 +234,16 @@ function submit() {
                 <div class="hidden md:block basis-1/4 p-4 bg-contain bg-center bg-no-repeat bg-[url('/images/Hyuga2.webp')]"></div>
 
                 <!-- Carte formulaire / config -->
-                <div class="basis-full md:basis-3/4 p-4 sm:p-6 border border-slate-200 rounded-2xl mx-0 md:mx-6 bg-white h-[calc(100vh-6rem)] md:h-[800px] flex flex-col overflow-hidden shadow-card">
+                <div class="basis-full md:basis-3/4 p-4 sm:p-6 border border-line rounded-2xl mx-0 md:mx-6 bg-white h-[calc(100vh-6rem)] md:h-[800px] flex flex-col overflow-hidden shadow-card">
 
                     <!-- Header -->
                     <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div>
-                            <div class="text-xs font-bold text-teal-500 uppercase tracking-widest mb-1">Nouvelle sauvegarde</div>
-                            <h1 class="text-lg sm:text-xl font-bold text-slate-700">
+                            <div class="text-xs font-bold text-accent-500 uppercase tracking-widest mb-1">Nouvelle sauvegarde</div>
+                            <h1 class="text-lg sm:text-xl font-bold text-ink">
                                 {{ showConfig ? 'Configuration avancée' : showRules ? 'Règles du jeu' : 'Création d\'une partie' }}
                             </h1>
-                            <p class="text-xs text-slate-400 mt-1">
+                            <p class="text-xs text-ink-faint mt-1">
                                 {{ showConfig ? 'Paramètres appliqués à cette sauvegarde.'
                                     : showRules ? 'Comment fonctionne le jeu, les matchs, la draft et les objectifs.'
                                     : 'Configure ta nouvelle saison et choisis ton niveau de jeu.' }}
@@ -253,16 +253,16 @@ function submit() {
                             <button type="button" @click="showRules = !showRules; showConfig = false"
                                     class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full border transition-all"
                                     :class="showRules
-                                        ? 'border-teal-300 bg-teal-50 text-teal-700 hover:bg-teal-100'
-                                        : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'">
+                                        ? 'border-accent-300 bg-accent-50 text-accent-700 hover:bg-accent-100'
+                                        : 'border-line-strong bg-white text-ink-soft hover:bg-surface-muted'">
                                 <span>{{ showRules ? '← Retour' : '📖 Règles' }}</span>
                             </button>
                             <button type="button" @click="showConfig = !showConfig; showRules = false; showConfigHint = false"
                                     @animationend.self="showConfigHint = false"
                                     class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full border transition-all"
                                     :class="[showConfig
-                                        ? 'border-teal-300 bg-teal-50 text-teal-700 hover:bg-teal-100'
-                                        : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50',
+                                        ? 'border-accent-300 bg-accent-50 text-accent-700 hover:bg-accent-100'
+                                        : 'border-line-strong bg-white text-ink-soft hover:bg-surface-muted',
                                         { 'configuration-wizz': showConfigHint && !showConfig && !showRules }]">
                                 <span>{{ showConfig ? '← Retour' : '⚙ Configuration' }}</span>
                             </button>
@@ -277,12 +277,12 @@ function submit() {
                     <!-- ====== FORMULAIRE CREATION ====== -->
                     <form v-show="!showConfig && !showRules" @submit.prevent="submit" class="flex flex-col flex-1 gap-6 overflow-y-auto">
 
-                        <div class="flex flex-col gap-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                        <div class="flex flex-col gap-6 rounded-xl border border-line bg-surface-muted p-4">
                             <!-- Nom de la partie + période, côte à côte -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
                                 <!-- Nom de la partie -->
                                 <div class="flex flex-col gap-1.5">
-                                    <label for="label" class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    <label for="label" class="text-xs font-bold text-ink-muted uppercase tracking-wider">
                                         Nom de la partie
                                     </label>
                                     <input
@@ -292,23 +292,23 @@ function submit() {
                                         placeholder="ex: Saison Nankatsu 1"
                                         class="w-full px-4 py-2.5" :class="fieldClass()"
                                     />
-                                    <p v-if="form.errors.label" class="text-xs text-rose-500">{{ form.errors.label }}</p>
+                                    <p v-if="form.errors.label" class="text-xs text-danger-500">{{ form.errors.label }}</p>
                                 </div>
 
                                 <!-- Période : effectif standard, ou une période importée qui le remplace entièrement -->
                                 <div class="flex flex-col gap-1.5">
                                     <div class="flex items-center justify-between flex-wrap gap-1">
-                                        <label for="period_package" class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                        <label for="period_package" class="text-xs font-bold text-ink-muted uppercase tracking-wider">
                                             Période
                                         </label>
                                         <div v-if="!isTournament" class="flex items-center gap-2 text-[11px] font-semibold">
                                             <a :href="exportHref" download
-                                               class="text-teal-600 hover:text-teal-700 hover:underline">
+                                               class="text-accent-600 hover:text-accent-700 hover:underline">
                                                 📤 Exporter{{ form.period_package_id ? ' cette période' : ' un modèle' }}
                                             </a>
-                                            <span class="text-slate-300">·</span>
+                                            <span class="text-ink-ghost">·</span>
                                             <button type="button" @click="showImportModal = true"
-                                                    class="text-teal-600 hover:text-teal-700 hover:underline">
+                                                    class="text-accent-600 hover:text-accent-700 hover:underline">
                                                 📥 Importer une période
                                             </button>
                                         </div>
@@ -323,19 +323,19 @@ function submit() {
                                             📦 {{ pkg.name }} ({{ pkg.teamCount }} équipes, {{ pkg.playerCount }} joueurs)
                                         </option>
                                     </select>
-                                    <p v-if="form.period_package_id" class="text-xs text-slate-400">
+                                    <p v-if="form.period_package_id" class="text-xs text-ink-faint">
                                         Remplace entièrement l'effectif standard pour cette partie.
                                     </p>
-                                    <p v-else-if="form.game_mode === 'draft' && periodPackages.length" class="text-xs text-slate-400">
+                                    <p v-else-if="form.game_mode === 'draft' && periodPackages.length" class="text-xs text-ink-faint">
                                         Les périodes importées ne sont pas disponibles en mode Draft.
                                     </p>
-                                    <p v-if="form.errors.period_package_id" class="text-xs text-rose-500">{{ form.errors.period_package_id }}</p>
+                                    <p v-if="form.errors.period_package_id" class="text-xs text-danger-500">{{ form.errors.period_package_id }}</p>
                                 </div>
                             </div>
 
                             <!-- Format de compétition -->
                             <div class="flex flex-col gap-2">
-                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="text-xs font-bold text-ink-muted uppercase tracking-wider">
                                     Format de compétition
                                 </label>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -344,7 +344,7 @@ function submit() {
                                                          :tone="competition.tone" :disabled="!periodAllows(form.period, type) || (type === 'club_cup' && !clubCupAvailable)"
                                                          :disabled-text="!periodAllows(form.period, type) ? `Indisponible pour la période ${periodLabel(form.period)}.` : 'Pas assez de clubs dans cette période (8 minimum).'" />
                                 </div>
-                                <p v-if="form.errors.competition_type" class="text-xs text-rose-500">{{ form.errors.competition_type }}</p>
+                                <p v-if="form.errors.competition_type" class="text-xs text-danger-500">{{ form.errors.competition_type }}</p>
                             </div>
 
                             <!-- Nombre de participants (Coupe : nations par paliers de 4 ; Ligue : clubs de référence) -->
@@ -368,7 +368,7 @@ function submit() {
 
                             <!-- Mode de jeu (Ligue collège uniquement) -->
                             <div v-if="form.competition_type === 'college_league'" class="flex flex-col gap-2">
-                                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="text-xs font-bold text-ink-muted uppercase tracking-wider">
                                     Mode de démarrage
                                 </label>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -376,21 +376,21 @@ function submit() {
                                             @click="form.game_mode = 'prebuilt'"
                                             class="relative flex flex-col gap-2 p-4 rounded-xl border-2 transition-all text-left"
                                             :class="form.game_mode === 'prebuilt'
-                                                ? 'border-teal-500 bg-teal-50 shadow-sm'
-                                                : 'border-slate-300 bg-white hover:border-slate-300'">
+                                                ? 'border-accent-500 bg-accent-50 shadow-sm'
+                                                : 'border-line-strong bg-white hover:border-line-strong'">
                                         <div class="flex items-center gap-2">
                                             <span class="text-xl">🏟️</span>
                                             <span class="text-sm font-bold"
-                                                  :class="form.game_mode === 'prebuilt' ? 'text-teal-700' : 'text-slate-700'">
+                                                  :class="form.game_mode === 'prebuilt' ? 'text-accent-700' : 'text-ink'">
                                                 Effectifs pré-faits
                                             </span>
                                         </div>
                                         <p class="text-[11px] leading-relaxed"
-                                           :class="form.game_mode === 'prebuilt' ? 'text-teal-600' : 'text-slate-500'">
+                                           :class="form.game_mode === 'prebuilt' ? 'text-accent-600' : 'text-ink-muted'">
                                             Chaque équipe démarre avec son effectif Captain Tsubasa classique. Idéal pour jouer directement.
                                         </p>
                                         <div v-if="form.game_mode === 'prebuilt'"
-                                             class="absolute top-2 right-2 w-5 h-5 rounded-full bg-teal-500 flex items-center justify-center">
+                                             class="absolute top-2 right-2 w-5 h-5 rounded-full bg-accent-500 flex items-center justify-center">
                                             <span class="text-white text-2xs font-bold">✓</span>
                                         </div>
                                     </button>
@@ -399,26 +399,26 @@ function submit() {
                                             @click="form.game_mode = 'draft'; form.period_package_id = null"
                                             class="relative flex flex-col gap-2 p-4 rounded-xl border-2 transition-all text-left"
                                             :class="form.game_mode === 'draft'
-                                                ? 'border-amber-500 bg-amber-50 shadow-sm'
-                                                : 'border-slate-300 bg-white hover:border-slate-300'">
+                                                ? 'border-warning-500 bg-warning-50 shadow-sm'
+                                                : 'border-line-strong bg-white hover:border-line-strong'">
                                         <div class="flex items-center gap-2">
                                             <span class="text-xl">🎯</span>
                                             <span class="text-sm font-bold"
-                                                  :class="form.game_mode === 'draft' ? 'text-amber-700' : 'text-slate-700'">
+                                                  :class="form.game_mode === 'draft' ? 'text-warning-700' : 'text-ink'">
                                                 Draft initial
                                             </span>
                                         </div>
                                         <p class="text-[11px] leading-relaxed"
-                                           :class="form.game_mode === 'draft' ? 'text-amber-600' : 'text-slate-500'">
+                                           :class="form.game_mode === 'draft' ? 'text-warning-600' : 'text-ink-muted'">
                                             Toutes les équipes partent à zéro. Chaque manager pioche ses joueurs tour par tour. Mode gestionnaire pur.
                                         </p>
                                         <div v-if="form.game_mode === 'draft'"
-                                             class="absolute top-2 right-2 w-5 h-5 rounded-full bg-amber-500 flex items-center justify-center">
+                                             class="absolute top-2 right-2 w-5 h-5 rounded-full bg-warning-500 flex items-center justify-center">
                                             <span class="text-white text-2xs font-bold">✓</span>
                                         </div>
                                     </button>
                                 </div>
-                                <p v-if="form.errors.game_mode" class="text-xs text-rose-500">{{ form.errors.game_mode }}</p>
+                                <p v-if="form.errors.game_mode" class="text-xs text-danger-500">{{ form.errors.game_mode }}</p>
                             </div>
                         </div>
 
@@ -426,9 +426,9 @@ function submit() {
                         <div class="flex-1"></div>
 
                         <!-- Boutons -->
-                        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-200">
+                        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-line">
                             <Link :href="route('mainMenu')"
-                                  class="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50">
+                                  class="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white px-5 text-sm font-semibold text-ink-soft transition-colors hover:bg-surface-muted">
                                 ← Retour
                             </Link>
                             <ButtonPrimary size="lg" :tone="COMPETITIONS[form.competition_type].tone""
@@ -446,7 +446,7 @@ function submit() {
 
                         <!-- Mandat de la direction -->
                         <ConfigSection v-if="!isTournament" compact icon="🎯" title="Mandat de la direction">
-                            <p class="text-2xs text-slate-400 -mt-1">
+                            <p class="text-2xs text-ink-faint -mt-1">
                                 Chaque saison, le board juge 4 piliers : classement, effectif, vestiaire et finances. Réussis assez de saisons pour gagner ta carrière.
                                 Le budget de départ et les revenus se règlent dans « Économie ».
                             </p>
@@ -455,14 +455,14 @@ function submit() {
                                         @click="selectDifficulty(lvl.key)"
                                         class="relative flex flex-col gap-1 p-2.5 rounded-lg border-2 transition-all text-left"
                                         :class="config.career_difficulty === lvl.key
-                                            ? 'border-teal-500 bg-teal-50'
-                                            : 'border-slate-300 bg-white hover:border-slate-300'">
+                                            ? 'border-accent-500 bg-accent-50'
+                                            : 'border-line-strong bg-white hover:border-line-strong'">
                                     <span class="text-xs font-bold flex items-center gap-1.5"
-                                          :class="config.career_difficulty === lvl.key ? 'text-teal-700' : 'text-slate-700'">
+                                          :class="config.career_difficulty === lvl.key ? 'text-accent-700' : 'text-ink'">
                                         <span>{{ lvl.icon }}</span> {{ lvl.label }}
                                     </span>
                                     <span class="text-2xs leading-snug"
-                                          :class="config.career_difficulty === lvl.key ? 'text-teal-600' : 'text-slate-500'">
+                                          :class="config.career_difficulty === lvl.key ? 'text-accent-600' : 'text-ink-muted'">
                                         {{ lvl.desc }}
                                     </span>
                                 </button>
@@ -538,7 +538,7 @@ function submit() {
                                     <template #value>{{ config.human_weekly_income }} <GameBanknote />/sem</template>
                                 </ConfigRange>
                             </div>
-                            <p class="text-2xs text-slate-400">Les budgets de draft sont réservés au recrutement. Les soldes expirent à la fin de chaque draft.</p>
+                            <p class="text-2xs text-ink-faint">Les budgets de draft sont réservés au recrutement. Les soldes expirent à la fin de chaque draft.</p>
                         </ConfigSection>
 
                         <ConfigSection compact icon="🏋️" title="Entraînement">
@@ -568,13 +568,13 @@ function submit() {
 
                         <!-- Spacer + bouton reset -->
                         <div class="flex-1"></div>
-                        <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+                        <div class="flex items-center justify-between pt-3 border-t border-line">
                             <button type="button" @click="resetDefaults"
-                                    class="px-3 py-1.5 text-xs rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 font-medium">
+                                    class="px-3 py-1.5 text-xs rounded-full border border-line-strong bg-white hover:bg-surface-muted text-ink-soft font-medium">
                                 Réinitialiser
                             </button>
                             <button type="button" @click="showConfig = false"
-                                    class="px-4 py-1.5 text-xs rounded-full bg-teal-500 hover:bg-teal-600 text-white font-semibold">
+                                    class="px-4 py-1.5 text-xs rounded-full bg-accent-500 hover:bg-accent-600 text-white font-semibold">
                                 ✓ Valider la config
                             </button>
                         </div>
@@ -587,43 +587,43 @@ function submit() {
         <!-- Import inline d'une période : reste sur cet écran (redirect_to=create) -->
         <Modal :show="showImportModal" max-width="lg" @close="showImportModal = false">
             <div class="p-6">
-                <h3 class="text-lg font-bold text-slate-700 mb-1">Importer une période</h3>
-                <p class="text-xs text-slate-400 mb-4">
+                <h3 class="text-lg font-bold text-ink mb-1">Importer une période</h3>
+                <p class="text-xs text-ink-faint mb-4">
                     Dépose un fichier .zip au format attendu (voir « Exporter un modèle » pour un exemple à éditer).
                     Elle sera ajoutée à ta bibliothèque et immédiatement sélectionnable ci-dessus.
                 </p>
                 <form @submit.prevent="submitImport" class="flex flex-col gap-3">
                     <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wide">Nom</label>
+                        <label class="text-xs font-bold text-ink-muted uppercase tracking-wide">Nom</label>
                         <input v-model="importForm.name" type="text"
                                class="mt-1 w-full px-3 py-2" :class="fieldClass()" />
-                        <p v-if="importForm.errors.name" class="text-xs text-rose-500 mt-1">{{ importForm.errors.name }}</p>
+                        <p v-if="importForm.errors.name" class="text-xs text-danger-500 mt-1">{{ importForm.errors.name }}</p>
                     </div>
 
                     <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wide">Description</label>
+                        <label class="text-xs font-bold text-ink-muted uppercase tracking-wide">Description</label>
                         <textarea v-model="importForm.description" rows="2"
                                   class="mt-1 w-full px-3 py-2" :class="TEXTAREA_CLASS"></textarea>
                     </div>
 
                     <div>
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wide">Fichier (.zip)</label>
-                        <input type="file" accept=".zip" class="mt-1 w-full text-sm text-slate-600" @change="onImportZipChange" />
-                        <p v-if="importForm.errors.zip" class="text-xs text-rose-500 mt-1">{{ importForm.errors.zip }}</p>
+                        <label class="text-xs font-bold text-ink-muted uppercase tracking-wide">Fichier (.zip)</label>
+                        <input type="file" accept=".zip" class="mt-1 w-full text-sm text-ink-soft" @change="onImportZipChange" />
+                        <p v-if="importForm.errors.zip" class="text-xs text-danger-500 mt-1">{{ importForm.errors.zip }}</p>
                     </div>
 
-                    <label class="flex items-center gap-2 text-xs text-slate-600">
-                        <input v-model="importForm.is_shared" type="checkbox" class="rounded border-slate-300" />
+                    <label class="flex items-center gap-2 text-xs text-ink-soft">
+                        <input v-model="importForm.is_shared" type="checkbox" class="rounded border-line-strong" />
                         Partager cette période (visible par les autres utilisateurs)
                     </label>
 
                     <div class="flex items-center justify-end gap-2 pt-2">
                         <button type="button" @click="showImportModal = false"
-                                class="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-300 text-slate-500 hover:bg-slate-50">
+                                class="px-4 py-2 text-xs font-semibold rounded-lg border border-line-strong text-ink-muted hover:bg-surface-muted">
                             Annuler
                         </button>
                         <button type="submit" :disabled="importForm.processing"
-                                class="px-4 py-2 text-xs font-semibold rounded-lg bg-teal-500 hover:bg-teal-600 text-white disabled:opacity-50">
+                                class="px-4 py-2 text-xs font-semibold rounded-lg bg-accent-500 hover:bg-accent-600 text-white disabled:opacity-50">
                             <span v-if="importForm.processing">Import en cours...</span>
                             <span v-else>Importer</span>
                         </button>

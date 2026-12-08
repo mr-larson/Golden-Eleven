@@ -33,13 +33,13 @@ const name = computed(() => [props.player?.firstname, props.player?.lastname].fi
 
 <template>
     <div class="relative shrink-0">
-        <div class="flex items-center justify-center overflow-hidden text-slate-400 shadow-sm"
-             :class="[whiteBackground ? 'bg-white' : 'bg-slate-100', sizeClasses.box, shape === 'circle' ? 'rounded-full' : 'rounded-xl']">
+        <div class="flex items-center justify-center overflow-hidden text-ink-faint shadow-sm"
+             :class="[whiteBackground ? 'bg-white' : 'bg-surface-sunken', sizeClasses.box, shape === 'circle' ? 'rounded-full' : 'rounded-xl']">
             <PlayerPhoto v-if="photo" :src="photo" :zoomable="zoomable" class="h-full w-full object-cover" :alt="name" />
             <span v-else aria-hidden="true" :class="sizeClasses.text">{{ size === 'lg' ? '👤' : '?' }}</span>
         </div>
         <span v-if="flag" :title="player?.nationality ?? player?.player?.nationality"
-              class="absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full border border-slate-200 bg-white leading-none shadow-sm"
+              class="absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full border border-line bg-white leading-none shadow-sm"
               :class="sizeClasses.flag">
             {{ flag }}
         </span>

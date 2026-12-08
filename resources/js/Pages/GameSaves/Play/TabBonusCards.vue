@@ -107,7 +107,7 @@ const isInjuryCard = computed(() =>
 // Info contextuelle affichée à droite de chaque joueur cible
 const targetMeta = (card, player) => {
     if (card?.effect_type === 'morale_boost') {
-        return { label: `Moral ${player.morale ?? 0}`, class: 'text-amber-500' };
+        return { label: `Moral ${player.morale ?? 0}`, class: 'text-warning-500' };
     }
     if (card?.effect_type === 'coach_affinity_boost') {
         return { label: `Relation ${player.coach_affinity ?? 0}`, class: 'text-sky-500' };
@@ -119,10 +119,10 @@ const targetMeta = (card, player) => {
 //   HELPERS VISUELS
 // ==========================
 const tierClasses = (tier) => ({
-    bronze: { border: 'border-amber-300', bg: 'bg-amber-50',   badge: 'bg-amber-500 text-white',      label: 'Bronze', glow: 'shadow-amber-100' },
-    silver: { border: 'border-slate-200', bg: 'bg-slate-50',   badge: 'bg-slate-400 text-white',      label: 'Argent', glow: 'shadow-slate-100' },
-    gold:   { border: 'border-yellow-300',bg: 'bg-yellow-50',  badge: 'bg-yellow-400 text-slate-700', label: 'Or',     glow: 'shadow-yellow-100' },
-}[tier] ?? { border: 'border-slate-200', bg: 'bg-white', badge: 'bg-slate-200', label: '?', glow: '' });
+    bronze: { border: 'border-warning-300', bg: 'bg-warning-50',   badge: 'bg-warning-500 text-white',      label: 'Bronze', glow: 'shadow-warning-100' },
+    silver: { border: 'border-line', bg: 'bg-surface-muted',   badge: 'bg-slate-400 text-white',      label: 'Argent', glow: 'shadow-slate-100' },
+    gold:   { border: 'border-yellow-300',bg: 'bg-yellow-50',  badge: 'bg-yellow-400 text-ink', label: 'Or',     glow: 'shadow-yellow-100' },
+}[tier] ?? { border: 'border-line', bg: 'bg-white', badge: 'bg-surface-strong', label: '?', glow: '' });
 
 const phaseLabel = (phase) => ({
     immediate:    '⚡ Effet immédiat',
@@ -217,17 +217,17 @@ const canConfirm = computed(() => {
         <div class="bonus-tabs-header rounded-t-xl p-4">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Cartes Bonus</h3>
-                    <p class="text-sm text-slate-600 mt-1">Saison {{ season }} — Semaine {{ week }}</p>
+                    <h3 class="text-xs font-bold text-ink-muted uppercase tracking-wider">Cartes Bonus</h3>
+                    <p class="text-sm text-ink-soft mt-1">Saison {{ season }} — Semaine {{ week }}</p>
                 </div>
                 <div class="flex items-center gap-3">
-                    <div class="text-center px-4 py-2 rounded-xl border bg-emerald-50 border-emerald-200 shadow-card">
-                        <div class="text-lg font-black text-emerald-600">{{ teamBudget }} <GameBanknote /></div>
-                        <div class="text-2xs font-semibold text-emerald-500">Budget</div>
+                    <div class="text-center px-4 py-2 rounded-xl border bg-positive-50 border-positive-200 shadow-card">
+                        <div class="text-lg font-black text-positive-600">{{ teamBudget }} <GameBanknote /></div>
+                        <div class="text-2xs font-semibold text-positive-500">Budget</div>
                     </div>
-                    <div class="text-center px-4 py-2 rounded-xl border bg-teal-50 border-teal-200 shadow-card">
-                        <div class="text-lg font-black text-teal-600">{{ availableCards.length }}</div>
-                        <div class="text-2xs font-semibold text-teal-500">En inventaire</div>
+                    <div class="text-center px-4 py-2 rounded-xl border bg-accent-50 border-accent-200 shadow-card">
+                        <div class="text-lg font-black text-accent-600">{{ availableCards.length }}</div>
+                        <div class="text-2xs font-semibold text-accent-500">En inventaire</div>
                     </div>
                 </div>
             </div>
@@ -260,18 +260,18 @@ const canConfirm = computed(() => {
             <!-- Résultats de la dernière clôture -->
             <div v-for="(r, i) in sponsorResults" :key="'result-' + i"
                  class="flex items-center gap-3 border rounded-xl px-3 py-2"
-                 :class="r.success ? 'border-emerald-200 bg-emerald-50' : 'border-rose-200 bg-rose-50'">
+                 :class="r.success ? 'border-positive-200 bg-positive-50' : 'border-danger-200 bg-danger-50'">
                 <span class="text-xl">{{ r.icon || '🤝' }}</span>
                 <div class="flex-1 min-w-0">
-                    <div class="text-xs font-bold" :class="r.success ? 'text-emerald-800' : 'text-rose-800'">
+                    <div class="text-xs font-bold" :class="r.success ? 'text-positive-800' : 'text-danger-800'">
                         {{ r.success ? '✓ Défi réussi' : '✗ Défi manqué' }} — {{ r.card_name }}
                     </div>
-                    <div class="text-[11px]" :class="r.success ? 'text-emerald-600' : 'text-rose-600'">
+                    <div class="text-[11px]" :class="r.success ? 'text-positive-600' : 'text-danger-600'">
                         {{ challengeLabel(r.challenge) }} · résultat {{ r.scored }}–{{ r.against }}
                     </div>
                 </div>
                 <div class="text-right shrink-0">
-                    <div class="text-sm font-black" :class="r.success ? 'text-emerald-700' : 'text-rose-400'">
+                    <div class="text-sm font-black" :class="r.success ? 'text-positive-700' : 'text-danger-400'">
                         {{ r.success ? '+' + r.reward : 0 }} <GameBanknote />
                     </div>
                 </div>
@@ -298,13 +298,13 @@ const canConfirm = computed(() => {
         <!-- PIÈGE POSÉ (carte « Piège »)                      -->
         <!-- ================================================ -->
         <div v-if="activeTraps > 0"
-             class="flex items-center gap-3 border border-amber-300 bg-amber-50 rounded-xl px-3 py-2 shadow-card">
+             class="flex items-center gap-3 border border-warning-300 bg-warning-50 rounded-xl px-3 py-2 shadow-card">
             <span class="text-xl">🍌</span>
             <div class="flex-1 min-w-0">
-                <div class="text-xs font-bold text-amber-800">
+                <div class="text-xs font-bold text-warning-800">
                     Piège posé<template v-if="activeTraps > 1"> ×{{ activeTraps }}</template>
                 </div>
-                <div class="text-[11px] text-amber-700">
+                <div class="text-[11px] text-warning-700">
                     Le prochain malus qui vise votre équipe sera renvoyé à son expéditeur.
                 </div>
             </div>
@@ -314,13 +314,13 @@ const canConfirm = computed(() => {
         <!-- BOUCLIER ANTI-MALUS ACTIF (Cellule de crise)      -->
         <!-- ================================================ -->
         <div v-if="activeShields > 0"
-             class="flex items-center gap-3 border border-emerald-300 bg-emerald-50 rounded-xl px-3 py-2 shadow-card">
+             class="flex items-center gap-3 border border-positive-300 bg-positive-50 rounded-xl px-3 py-2 shadow-card">
             <span class="text-xl">🛡️</span>
             <div class="flex-1 min-w-0">
-                <div class="text-xs font-bold text-emerald-800">
+                <div class="text-xs font-bold text-positive-800">
                     Cellule de crise active<template v-if="activeShields > 1"> ×{{ activeShields }}</template>
                 </div>
-                <div class="text-[11px] text-emerald-600">
+                <div class="text-[11px] text-positive-600">
                     Le prochain malus infligé à votre équipe sera automatiquement annulé.
                 </div>
             </div>
@@ -331,11 +331,11 @@ const canConfirm = computed(() => {
         <!-- ================================================ -->
         <div v-if="malusEnabled && incomingMalus.length" class="flex flex-col gap-2">
             <div v-for="(m, i) in incomingMalus" :key="'malus-in-' + i"
-                 class="flex items-center gap-3 border border-rose-300 bg-rose-50 rounded-xl px-3 py-2 shadow-card">
+                 class="flex items-center gap-3 border border-danger-300 bg-danger-50 rounded-xl px-3 py-2 shadow-card">
                 <span class="text-xl">{{ m.icon || '🚫' }}</span>
                 <div class="flex-1 min-w-0">
-                    <div class="text-xs font-bold text-rose-800">Malus subi — {{ m.card_name || 'Titulaire consigné' }}</div>
-                    <div class="text-[11px] text-rose-600">
+                    <div class="text-xs font-bold text-danger-800">Malus subi — {{ m.card_name || 'Titulaire consigné' }}</div>
+                    <div class="text-[11px] text-danger-600">
                         {{ m.player_name }} ne pourra pas débuter votre prochain match.
                     </div>
                 </div>
@@ -351,10 +351,10 @@ const canConfirm = computed(() => {
                 <div v-for="group in offerGroups" :key="group.key">
                     <div class="flex items-baseline gap-2 mb-2">
                         <h4 class="text-xs font-bold uppercase tracking-wider"
-                            :class="group.key === 'malus' ? 'text-rose-600' : 'text-slate-500'">
+                            :class="group.key === 'malus' ? 'text-danger-600' : 'text-ink-muted'">
                             {{ group.label }}
                         </h4>
-                        <span class="text-2xs text-slate-400">{{ group.hint }}</span>
+                        <span class="text-2xs text-ink-faint">{{ group.hint }}</span>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -362,13 +362,13 @@ const canConfirm = computed(() => {
                              class="border-2 rounded-2xl p-4 flex flex-col gap-3 shadow-sm transition-all"
                              :class="[ tierClasses(offer.tier).border,tierClasses(offer.tier).bg,tierClasses(offer.tier).glow,
                                        isAlreadyBought(offer) ? 'opacity-60' : '',
-                                       group.key === 'malus' ? 'ring-1 ring-rose-300' : '']">
+                                       group.key === 'malus' ? 'ring-1 ring-danger-300' : '']">
                             <!-- Header carte -->
                             <div class="flex items-start justify-between">
                                 <div class="flex items-center gap-2">
                                     <span class="text-3xl">{{ offer.icon }}</span>
                                     <div>
-                                        <div class="text-sm font-black text-slate-700">{{ offer.name }}</div>
+                                        <div class="text-sm font-black text-ink">{{ offer.name }}</div>
                                         <div class="flex items-center gap-1 mt-0.5">
                                             <span class="text-2xs font-bold px-2 py-0.5 rounded-full"
                                                   :class="tierClasses(offer.tier).badge">
@@ -387,14 +387,14 @@ const canConfirm = computed(() => {
                                     </div>
                                 </div>
                                 <div class="text-right shrink-0">
-                                    <div class="text-lg font-black" :class="canAfford(offer.cost) ? 'text-emerald-600' : 'text-rose-500'">
+                                    <div class="text-lg font-black" :class="canAfford(offer.cost) ? 'text-positive-600' : 'text-danger-500'">
                                         {{ offer.cost }} <GameBanknote />
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Description -->
-                            <p class="text-xs text-slate-600 leading-relaxed flex-1">{{ offer.description }}</p>
+                            <p class="text-xs text-ink-soft leading-relaxed flex-1">{{ offer.description }}</p>
 
                             <!-- Tags -->
                             <div class="flex gap-1.5 flex-wrap">
@@ -415,11 +415,11 @@ const canConfirm = computed(() => {
                 </div>
             </div>
 
-            <div v-else class="flex items-center justify-center rounded-xl border border-dashed border-slate-200 p-12 text-center">
+            <div v-else class="flex items-center justify-center rounded-xl border border-dashed border-line p-12 text-center">
                 <div>
                     <div class="text-4xl mb-2">🃏</div>
-                    <p class="text-slate-600 font-semibold">Boutique indisponible</p>
-                    <p class="text-xs text-slate-400 mt-1">Jouez ou simulez la semaine pour débloquer les offres.</p>
+                    <p class="text-ink-soft font-semibold">Boutique indisponible</p>
+                    <p class="text-xs text-ink-faint mt-1">Jouez ou simulez la semaine pour débloquer les offres.</p>
                 </div>
             </div>
         </div>
@@ -431,14 +431,14 @@ const canConfirm = computed(() => {
 
             <!-- Cartes disponibles -->
             <Card as="div">
-                <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+                <h4 class="text-xs font-bold text-ink-muted uppercase tracking-wider mb-3">
                     ✅ Disponibles ({{ availableCards.length }})
                 </h4>
 
                 <div v-if="availableCards.length" class="flex flex-col gap-4">
                     <div v-for="group in inventoryGroups" :key="group.key">
                         <h5 class="text-[11px] font-bold uppercase tracking-wider mb-2"
-                            :class="group.key === 'malus' ? 'text-rose-600' : 'text-slate-400'">
+                            :class="group.key === 'malus' ? 'text-danger-600' : 'text-ink-faint'">
                             {{ group.label }} ({{ group.items.length }})
                         </h5>
 
@@ -446,13 +446,13 @@ const canConfirm = computed(() => {
                             <div v-for="card in group.items" :key="card.id"
                                  class="border-2 rounded-xl p-3 flex flex-col gap-2 cursor-pointer transition-all hover:shadow-md active:scale-95"
                                  :class="[tierClasses(card.tier).border, tierClasses(card.tier).bg,
-                                          group.key === 'malus' ? 'ring-1 ring-rose-300' : '']"
+                                          group.key === 'malus' ? 'ring-1 ring-danger-300' : '']"
                                  @click="openActivate(card)">
 
                                 <div class="flex items-center gap-2">
                                     <span class="text-2xl">{{ card.icon }}</span>
                                     <div class="flex-1 min-w-0">
-                                        <div class="text-xs font-black text-slate-700 truncate">{{ card.name }}</div>
+                                        <div class="text-xs font-black text-ink truncate">{{ card.name }}</div>
                                         <div class="flex items-center gap-1 mt-0.5">
                                             <span class="text-2xs font-bold px-1.5 py-0.5 rounded-full"
                                                   :class="tierClasses(card.tier).badge">
@@ -470,7 +470,7 @@ const canConfirm = computed(() => {
                                     </div>
                                 </div>
 
-                                <p class="text-2xs text-slate-600 leading-relaxed">{{ card.description }}</p>
+                                <p class="text-2xs text-ink-soft leading-relaxed">{{ card.description }}</p>
 
                                 <div class="flex gap-1 flex-wrap">
                                     <Badge tone="outline-muted" size="xs" weight="semibold">
@@ -482,7 +482,7 @@ const canConfirm = computed(() => {
                                 </div>
 
                                 <div class="text-2xs font-semibold text-center rounded-lg py-1"
-                                     :class="group.key === 'malus' ? 'text-rose-600 bg-rose-50' : 'text-teal-600 bg-teal-50'">
+                                     :class="group.key === 'malus' ? 'text-danger-600 bg-danger-50' : 'text-accent-600 bg-accent-50'">
                                     Cliquer pour activer
                                 </div>
                             </div>
@@ -490,23 +490,23 @@ const canConfirm = computed(() => {
                     </div>
                 </div>
 
-                <p v-else class="text-xs text-slate-500 italic text-center py-4">
+                <p v-else class="text-xs text-ink-muted italic text-center py-4">
                     Aucune carte disponible. Achetez des cartes dans la boutique !
                 </p>
             </Card>
 
             <!-- Cartes utilisées -->
             <Card as="div" v-if="usedCards.length">
-                <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+                <h4 class="text-xs font-bold text-ink-muted uppercase tracking-wider mb-3">
                     ✓ Utilisées ({{ usedCards.length }})
                 </h4>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
                     <div v-for="card in usedCards" :key="card.id"
-                         class="border rounded-xl p-2 opacity-50 flex items-center gap-2 border-slate-200 bg-slate-100">
+                         class="border rounded-xl p-2 opacity-50 flex items-center gap-2 border-line bg-surface-sunken">
                         <span class="text-xl">{{ card.icon }}</span>
                         <div class="min-w-0">
-                            <div class="text-2xs font-bold text-slate-600 truncate">{{ card.name }}</div>
-                            <div class="text-3xs text-slate-400">S{{ card.used_season }}·S{{ card.used_week }}</div>
+                            <div class="text-2xs font-bold text-ink-soft truncate">{{ card.name }}</div>
+                            <div class="text-3xs text-ink-faint">S{{ card.used_season }}·S{{ card.used_week }}</div>
                         </div>
                     </div>
                 </div>
@@ -521,23 +521,23 @@ const canConfirm = computed(() => {
                @close="cancelActivate">
 
                     <!-- Header -->
-                    <div class="p-5 border-b border-slate-200">
+                    <div class="p-5 border-b border-line">
                         <div class="flex items-center gap-3">
                             <span class="text-4xl">{{ selectedCard.icon }}</span>
                             <div>
-                                <h3 class="font-black text-slate-700">{{ selectedCard.name }}</h3>
+                                <h3 class="font-black text-ink">{{ selectedCard.name }}</h3>
                                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full"
                                       :class="tierClasses(selectedCard.tier).badge">
                                     {{ tierClasses(selectedCard.tier).label }}
                                 </span>
                             </div>
                         </div>
-                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">{{ selectedCard.description }}</p>
+                        <p class="text-sm text-ink-soft mt-3 leading-relaxed">{{ selectedCard.description }}</p>
                     </div>
 
                     <!-- Sélection joueur si target=player -->
-                    <div v-if="needsTarget" class="p-5 border-b border-slate-200">
-                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                    <div v-if="needsTarget" class="p-5 border-b border-line">
+                        <p class="text-xs font-bold text-ink-muted uppercase tracking-wider mb-2">
                             Sélectionner un joueur cible
                         </p>
 
@@ -547,11 +547,11 @@ const canConfirm = computed(() => {
                                     @click="targetPlayerId = p.id"
                                     class="w-full flex items-center px-3 py-2 rounded-lg text-xs border transition-all"
                                     :class="targetPlayerId === p.id
-                                        ? 'bg-teal-500 text-white border-teal-600'
-                                        : 'bg-white border-slate-300 hover:border-teal-300 text-slate-700'">
+                                        ? 'bg-accent-500 text-white border-accent-600'
+                                        : 'bg-white border-line-strong hover:border-accent-300 text-ink'">
                                 <span class="font-semibold">{{ p.lastname }}</span>
                                 <span class="opacity-70 ml-1">— {{ positionLabel(p.position) }}</span>
-                                <span v-if="isInjuryCard" class="ml-1 text-rose-400">🤕</span>
+                                <span v-if="isInjuryCard" class="ml-1 text-danger-400">🤕</span>
                                 <span v-if="targetMeta(selectedCard, p)"
                                       class="ml-auto font-semibold"
                                       :class="targetPlayerId === p.id ? 'text-white/90' : targetMeta(selectedCard, p).class">
@@ -560,48 +560,48 @@ const canConfirm = computed(() => {
                             </button>
                         </div>
 
-                        <p v-else class="text-xs text-slate-500 italic">
+                        <p v-else class="text-xs text-ink-muted italic">
                             {{ isInjuryCard ? 'Aucun joueur blessé dans votre effectif.' : 'Aucun joueur dans votre effectif.' }}
                         </p>
                     </div>
 
                     <!-- Malus : cible = adversaire du prochain match -->
-                    <div v-if="isSelectedMalus && malusTargetMode(selectedCard) === 'opponent'" class="p-5 border-b border-slate-200">
-                        <div class="flex items-center gap-2 text-rose-700 text-sm font-semibold">
+                    <div v-if="isSelectedMalus && malusTargetMode(selectedCard) === 'opponent'" class="p-5 border-b border-line">
+                        <div class="flex items-center gap-2 text-danger-700 text-sm font-semibold">
                             <span class="text-lg">🎯</span>
                             <span>Cible : l'adversaire de votre prochain match</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 mt-1">
+                        <p class="text-[11px] text-ink-muted mt-1">
                             L'effet s'applique automatiquement à l'adversaire de votre prochain match programmé.
                         </p>
                     </div>
 
                     <!-- Malus : cible = 1er du classement (auto) -->
-                    <div v-else-if="isSelectedMalus && malusTargetMode(selectedCard) === 'leader'" class="p-5 border-b border-slate-200">
-                        <div class="flex items-center gap-2 text-rose-700 text-sm font-semibold">
+                    <div v-else-if="isSelectedMalus && malusTargetMode(selectedCard) === 'leader'" class="p-5 border-b border-line">
+                        <div class="flex items-center gap-2 text-danger-700 text-sm font-semibold">
                             <span class="text-lg">👑</span>
                             <span>Cible : le 1<sup>er</sup> du classement<template v-if="leaderTeam"> — {{ leaderTeam.name }}</template></span>
                         </div>
-                        <p class="text-[11px] text-slate-500 mt-1">
+                        <p class="text-[11px] text-ink-muted mt-1">
                             L'effet vise automatiquement l'équipe en tête du classement.
                         </p>
                     </div>
 
                     <!-- Malus : cible = équipe classée juste devant (auto) -->
-                    <div v-else-if="isSelectedMalus && malusTargetMode(selectedCard) === 'ahead'" class="p-5 border-b border-slate-200">
-                        <div class="flex items-center gap-2 text-rose-700 text-sm font-semibold">
+                    <div v-else-if="isSelectedMalus && malusTargetMode(selectedCard) === 'ahead'" class="p-5 border-b border-line">
+                        <div class="flex items-center gap-2 text-danger-700 text-sm font-semibold">
                             <span class="text-lg">🎯</span>
                             <span v-if="teamAhead">Cible : l'équipe classée juste devant vous — {{ teamAhead.name }} ({{ teamAhead.rank }}<sup>e</sup>)</span>
                             <span v-else>Vous êtes en tête : aucune équipe devant vous.</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 mt-1">
+                        <p class="text-[11px] text-ink-muted mt-1">
                             L'effet vise automatiquement l'équipe qui vous précède au classement.
                         </p>
                     </div>
 
                     <!-- Malus : sélection libre de l'équipe cible -->
-                    <div v-else-if="needsTeamSelect" class="p-5 border-b border-slate-200">
-                        <p class="text-xs font-bold text-rose-600 uppercase tracking-wider mb-2">
+                    <div v-else-if="needsTeamSelect" class="p-5 border-b border-line">
+                        <p class="text-xs font-bold text-danger-600 uppercase tracking-wider mb-2">
                             🎯 Choisir l'équipe à saboter
                         </p>
                         <div v-if="targetTeams.length" class="space-y-1 max-h-44 overflow-y-auto">
@@ -610,16 +610,16 @@ const canConfirm = computed(() => {
                                     @click="targetTeamId = t.id"
                                     class="w-full flex items-center px-3 py-2 rounded-lg text-xs border transition-all"
                                     :class="targetTeamId === t.id
-                                        ? 'bg-rose-500 text-white border-rose-600'
-                                        : 'bg-white border-slate-300 hover:border-rose-300 text-slate-700'">
+                                        ? 'bg-danger-500 text-white border-danger-600'
+                                        : 'bg-white border-line-strong hover:border-danger-300 text-ink'">
                                 <span class="font-semibold">{{ t.name }}</span>
                                 <span class="ml-auto font-semibold"
-                                      :class="targetTeamId === t.id ? 'text-white/90' : 'text-slate-400'">
+                                      :class="targetTeamId === t.id ? 'text-white/90' : 'text-ink-faint'">
                                     {{ t.rank }}<sup>e</sup>
                                 </span>
                             </button>
                         </div>
-                        <p v-else class="text-xs text-slate-500 italic">Aucune autre équipe à cibler.</p>
+                        <p v-else class="text-xs text-ink-muted italic">Aucune autre équipe à cibler.</p>
                     </div>
 
                     <!-- Actions -->

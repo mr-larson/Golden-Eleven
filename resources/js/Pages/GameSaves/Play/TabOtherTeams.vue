@@ -133,8 +133,8 @@ const comparisonAvailability = p => otherUnavailability(p)?.label ?? 'Disponible
                     @click="emit('select-team', t)"
                     class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all"
                     :class="selectedOtherTeam?.id === t.id
-                        ? 'bg-teal-50 text-teal-900 border-teal-300'
-                        : 'bg-white text-slate-600 border-slate-300 hover:border-teal-300 hover:text-teal-600'"
+                        ? 'bg-accent-50 text-accent-900 border-accent-300'
+                        : 'bg-white text-ink-soft border-line-strong hover:border-accent-300 hover:text-accent-600'"
                 >
                     <TeamLogo :team="t" size="xs" fallback="none" :bordered="false" />
                     {{ t.name }}
@@ -186,7 +186,7 @@ const comparisonAvailability = p => otherUnavailability(p)?.label ?? 'Disponible
                        @drop-on="onDrop" />
         </div>
 
-        <p v-if="editable && selectedOtherTeam" class="-mt-2 text-xs text-amber-700">
+        <p v-if="editable && selectedOtherTeam" class="-mt-2 text-xs text-warning-700">
             🔓 Accès aux autres clubs activé : clique un joueur sur le terrain ou le banc puis sa cible pour le déplacer ou le remplacer (Échap pour annuler).
         </p>
 
@@ -235,7 +235,7 @@ const comparisonAvailability = p => otherUnavailability(p)?.label ?? 'Disponible
                 <template #header-actions>
                     <template v-if="editable"><ShirtNumberInput :number="selectedOtherPlayer.number"
                                       @change="(value, revert) => emit('update-number', selectedOtherPlayer.id, value, revert)" /></template>
-                    <span v-else-if="selectedOtherPlayer.number" class="text-xs text-slate-500 font-semibold">N° {{ selectedOtherPlayer.number }}</span>
+                    <span v-else-if="selectedOtherPlayer.number" class="text-xs text-ink-muted font-semibold">N° {{ selectedOtherPlayer.number }}</span>
                 </template>
                 <template v-if="editable" #actions>
                     <ButtonSecondary size="sm" @click="emit('toggle-starter', selectedOtherPlayer.contract_id)">
@@ -248,12 +248,12 @@ const comparisonAvailability = p => otherUnavailability(p)?.label ?? 'Disponible
                 <template v-else #actions>
                     <span class="px-3 py-1.5 rounded-full text-xs font-semibold border"
                           :class="selectedOtherPlayer.is_starter
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              : 'bg-white text-slate-500 border-slate-200'">
+                              ? 'bg-positive-50 text-positive-700 border-positive-200'
+                              : 'bg-white text-ink-muted border-line'">
                         {{ selectedOtherPlayer.is_starter ? '✓ Titulaire' : 'Remplaçant' }}
                     </span>
                     <span v-if="selectedOtherPlayer.is_captain"
-                          class="px-3 py-1.5 rounded-full text-xs font-semibold border bg-amber-50 text-amber-700 border-amber-200">
+                          class="px-3 py-1.5 rounded-full text-xs font-semibold border bg-warning-50 text-warning-700 border-warning-200">
                         👑 Capitaine
                     </span>
 
@@ -262,7 +262,7 @@ const comparisonAvailability = p => otherUnavailability(p)?.label ?? 'Disponible
         </div>
 
         <!-- Aucune équipe sélectionnée -->
-        <div v-if="!selectedOtherTeam" class="flex items-center justify-center rounded-xl border border-dashed border-slate-200 p-10 text-slate-400 text-sm">
+        <div v-if="!selectedOtherTeam" class="flex items-center justify-center rounded-xl border border-dashed border-line p-10 text-ink-faint text-sm">
             Sélectionne une équipe ci-dessus
         </div>
         <PlayerComparison v-model="comparison" :availability="comparisonAvailability" />

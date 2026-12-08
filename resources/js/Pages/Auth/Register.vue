@@ -26,10 +26,10 @@ const submit = () => {
     <GuestLayout>
         <Head title="Inscription" />
 
-        <h1 class="text-xl font-semibold text-slate-700 mb-1">
+        <h1 class="text-xl font-semibold text-ink mb-1">
             Créer un compte
         </h1>
-        <p class="text-xs text-slate-500 mb-4">
+        <p class="text-xs text-ink-muted mb-4">
             C'est gratuit. Une fois ton compte créé, tu pourras lancer ta première partie.
         </p>
 
@@ -46,16 +46,16 @@ const submit = () => {
 
             <div class="pt-8 flex flex-col gap-3">
                 <AuthSubmitButton :processing="form.processing">Créer mon compte</AuthSubmitButton>
-                <p class="text-center text-xs text-slate-500">
+                <p class="text-center text-xs text-ink-muted">
                     Ce que nous faisons de tes données :
-                    <Link :href="route('privacy')" class="font-semibold text-teal-600 hover:text-teal-700">confidentialité</Link>.
+                    <Link :href="route('privacy')" class="font-semibold text-accent-600 hover:text-accent-700">confidentialité</Link>.
                 </p>
 
-                <p class="text-xs text-slate-600 text-center">
+                <p class="text-xs text-ink-soft text-center">
                     Déjà inscrit ?
                     <Link
                         :href="route('login')"
-                        class="text-teal-600 hover:text-teal-700 font-semibold"
+                        class="text-accent-600 hover:text-accent-700 font-semibold"
                     >
                         Se connecter
                     </Link>

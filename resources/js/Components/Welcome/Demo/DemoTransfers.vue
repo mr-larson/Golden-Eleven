@@ -17,7 +17,7 @@ const toggle = (p) => { if (signed.has(p.id)) signed.delete(p.id); else if (canA
     <Card tone="white" padding="sm">
         <div class="flex items-center justify-between">
             <SectionTitle>Marché des transferts</SectionTitle>
-            <span class="rounded-full bg-teal-50 px-2.5 py-0.5 text-2xs font-bold text-teal-700">Budget : {{ budget }}</span>
+            <span class="rounded-full bg-accent-50 px-2.5 py-0.5 text-2xs font-bold text-accent-700">Budget : {{ budget }}</span>
         </div>
         <ul class="mt-2 divide-y divide-slate-100">
             <li v-for="(p, i) in demo.market" :key="p.id" class="flex items-center gap-3 py-2">
@@ -31,7 +31,7 @@ const toggle = (p) => { if (signed.has(p.id)) signed.delete(p.id); else if (canA
                 <span class="text-xs font-bold text-slate-600">{{ p.price }}</span>
                 <button type="button" :data-demo="`recruit-${i}`" :disabled="!canAfford(p)"
                         class="w-24 rounded-full px-3 py-1 text-2xs font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-                        :class="signed.has(p.id) ? 'bg-emerald-100 text-emerald-700' : 'bg-teal-500 text-white hover:bg-teal-400'" @click="toggle(p)">
+                        :class="signed.has(p.id) ? 'bg-positive-100 text-positive-700' : 'bg-accent-500 text-white hover:bg-accent-400'" @click="toggle(p)">
                     {{ signed.has(p.id) ? 'Recruté ✓' : 'Recruter' }}
                 </button>
             </li>

@@ -22,7 +22,7 @@ const cols = [['played', 'J'], ['w', 'V'], ['d', 'N'], ['l', 'D'], ['gd', '+/-']
             <tbody>
                 <tr v-for="t in demo.standings" :key="t.id" :data-demo="t.id === demo.me.id ? 'row-me' : null"
                     class="cursor-pointer border-t border-slate-100 transition-colors hover:bg-slate-50"
-                    :class="t.id === focusId ? 'bg-teal-50 font-bold' : ''" @click="focusId = t.id">
+                    :class="t.id === focusId ? 'bg-accent-50 font-bold' : ''" @click="focusId = t.id">
                     <td class="py-1.5 text-slate-400">{{ t.rank }}</td>
                     <td class="py-1.5">
                         <span class="flex items-center gap-2 text-slate-800">

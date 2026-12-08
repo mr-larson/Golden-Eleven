@@ -22,9 +22,9 @@ const morale = computed(() => moraleState(averageMorale.value));
 
 const rows = computed(() => [
     { label: 'Attaque moy.',    value: average('attack') },
-    { label: 'Blessés',         value: props.injuries,    alert: props.injuries > 0 ? 'text-rose-500' : null },
+    { label: 'Blessés',         value: props.injuries,    alert: props.injuries > 0 ? 'text-danger-500' : null },
     { label: 'Défense moy.',    value: average('defense') },
-    { label: 'Suspensions',     value: props.suspensions, alert: props.suspensions > 0 ? 'text-amber-500' : null },
+    { label: 'Suspensions',     value: props.suspensions, alert: props.suspensions > 0 ? 'text-warning-500' : null },
     { label: 'Endurance moy.',  value: average('stamina') },
     { label: 'Vitesse moy.',    value: average('speed') },
     { label: 'Moral moy.',      value: `${morale.value.emoji} ${averageMorale.value}`, alert: morale.value.text },
@@ -34,10 +34,10 @@ const rows = computed(() => [
 
 <template>
     <Card title="Club">
-        <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-600">
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-ink-soft">
             <div v-for="row in rows" :key="row.label" class="flex justify-between gap-2">
                 <dt>{{ row.label }}</dt>
-                <dd class="font-bold tabular-nums" :class="row.alert ?? 'text-slate-700'">{{ row.value }}</dd>
+                <dd class="font-bold tabular-nums" :class="row.alert ?? 'text-ink'">{{ row.value }}</dd>
             </div>
         </dl>
     </Card>

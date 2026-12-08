@@ -53,15 +53,15 @@ const lastHeadToHead = computed(() => {
 <template>
     <div class="rounded-xl overflow-hidden bg-white shadow-sm"
          :class="{
-     'border-2 border-teal-400':   midseasonBreakRecovery === null && !isByeWeek && nextMatchInfo?.isHome,
+     'border-2 border-accent-400':   midseasonBreakRecovery === null && !isByeWeek && nextMatchInfo?.isHome,
      'border-2 border-orange-400': midseasonBreakRecovery === null && !isByeWeek && !nextMatchInfo?.isHome,
-     'border border-slate-200':    isByeWeek || midseasonBreakRecovery !== null,
+     'border border-line':    isByeWeek || midseasonBreakRecovery !== null,
  }">
 
         <div v-if="midseasonBreakRecovery !== null" class="p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-                <div class="text-sm font-bold text-slate-700">Trêve de mi-saison</div>
-                <div class="mt-1 text-xs text-slate-600">
+                <div class="text-sm font-bold text-ink">Trêve de mi-saison</div>
+                <div class="mt-1 text-xs text-ink-soft">
                     Une semaine sans match. Tous les joueurs récupèrent jusqu’à {{ midseasonBreakRecovery }} points
                     d’endurance et le compteur de cartons jaunes repart à zéro.
                 </div>
@@ -73,9 +73,9 @@ const lastHeadToHead = computed(() => {
         <div v-else-if="!isByeWeek && nextMatch && nextMatchInfo" class="p-1.5">
             <!-- Label -->
             <div class="text-center mb-3">
-                <h3 class="text-xs font-bold text-slate-700 mb-1">Prochain match</h3>
+                <h3 class="text-xs font-bold text-ink mb-1">Prochain match</h3>
         <span class="text-2xs font-bold uppercase tracking-widest"
-              :class="nextMatchInfo.isHome ? 'text-teal-500' : 'text-orange-500'">
+              :class="nextMatchInfo.isHome ? 'text-accent-500' : 'text-orange-500'">
             {{ nextMatchInfo.isHome ? '🏠 Domicile' : '✈️ Extérieur' }}
             &nbsp;•&nbsp; Semaine {{ nextMatchInfo.week }}
         </span>
@@ -89,8 +89,8 @@ const lastHeadToHead = computed(() => {
                         <TeamLogoImage v-if="teamLogoUrl(team)" :src="teamLogoUrl(team)" class="w-full h-full" alt=""/>
                         <span v-else class="text-2xl">🏟️</span>
                     </div>
-                    <div class="text-sm font-bold text-slate-700 text-center">{{ team?.name ?? '—' }}</div>
-                    <div class="text-2xs text-slate-400">{{ isTournament ? (groupRankLabel(tournament, team?.id) ?? '') : (clubStanding ? `${clubStanding.position}e au classement` : '') }}</div>
+                    <div class="text-sm font-bold text-ink text-center">{{ team?.name ?? '—' }}</div>
+                    <div class="text-2xs text-ink-faint">{{ isTournament ? (groupRankLabel(tournament, team?.id) ?? '') : (clubStanding ? `${clubStanding.position}e au classement` : '') }}</div>
                     <div v-if="myForm.length" class="flex gap-1" aria-label="Forme récente">
                         <span v-for="(r, i) in myForm" :key="i" :title="r.title"
                               class="w-5 h-5 rounded text-2xs font-black flex items-center justify-center" :class="FORM_STYLE[r.label]">{{ r.label }}</span>
@@ -99,10 +99,10 @@ const lastHeadToHead = computed(() => {
 
                 <!-- VS + Bouton central -->
                 <div class="text-center shrink-0 flex flex-col items-center gap-3">
-                    <div class="text-3xl font-black text-slate-300">VS</div>
-                    <div v-if="lastHeadToHead" class="text-2xs text-slate-400 -mt-2">
+                    <div class="text-3xl font-black text-ink-ghost">VS</div>
+                    <div v-if="lastHeadToHead" class="text-2xs text-ink-faint -mt-2">
                         Dernier duel (S{{ lastHeadToHead.week }}) :
-                        <span class="font-bold" :class="{ 'text-emerald-600': lastHeadToHead.label === 'V', 'text-rose-500': lastHeadToHead.label === 'D', 'text-slate-500': lastHeadToHead.label === 'N' }">
+                        <span class="font-bold" :class="{ 'text-positive-600': lastHeadToHead.label === 'V', 'text-danger-500': lastHeadToHead.label === 'D', 'text-ink-muted': lastHeadToHead.label === 'N' }">
                             {{ lastHeadToHead.scored }}-{{ lastHeadToHead.conceded }}
                         </span>
                     </div>
@@ -112,7 +112,7 @@ const lastHeadToHead = computed(() => {
                     <div v-else class="flex flex-wrap items-center justify-center gap-2">
                         <button type="button"
                                 class="px-6 py-2.5 rounded-full font-bold text-sm text-white shadow-sm transition-all hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
-                                :class="nextMatchInfo.isHome ? 'bg-teal-500 hover:bg-teal-600' : 'bg-orange-500 hover:bg-orange-600'"
+                                :class="nextMatchInfo.isHome ? 'bg-accent-500 hover:bg-accent-600' : 'bg-orange-500 hover:bg-orange-600'"
                                 :disabled="simulating || launchingMatch"
                                 @click="emit('play-next-match')">
                             ▶ Jouer le match
@@ -130,8 +130,8 @@ const lastHeadToHead = computed(() => {
                         <TeamLogoImage v-if="teamLogoUrl(opponentTeam)" :src="teamLogoUrl(opponentTeam)" class="w-full h-full" alt=""/>
                         <span v-else class="text-2xl">⚽</span>
                     </div>
-                    <div class="text-sm font-bold text-slate-700 text-center">{{ nextMatchInfo.opponentName }}</div>
-                    <div class="text-2xs text-slate-400">
+                    <div class="text-sm font-bold text-ink text-center">{{ nextMatchInfo.opponentName }}</div>
+                    <div class="text-2xs text-ink-faint">
                         {{ isTournament ? (groupRankLabel(tournament, opponentTeam?.id) ?? '')
                         : (standings.findIndex(r => r.id === opponentTeam?.id) + 1 > 0
                             ? `${standings.findIndex(r => r.id === opponentTeam?.id) + 1}e au classement`
@@ -148,11 +148,11 @@ const lastHeadToHead = computed(() => {
         <!-- Coupe Nation terminée : plus de semaine à simuler -->
         <div v-else-if="isTournament && tournament?.stage === 'done'" class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <div class="text-sm font-semibold text-slate-600">Tournoi terminé</div>
-                <div class="text-xs text-slate-400 mt-0.5">Plus aucun match à jouer : consulte le bilan du tournoi.</div>
+                <div class="text-sm font-semibold text-ink-soft">Tournoi terminé</div>
+                <div class="text-xs text-ink-faint mt-0.5">Plus aucun match à jouer : consulte le bilan du tournoi.</div>
             </div>
             <Link :href="route('game-saves.tournament-end', gameSave.id)"
-                  class="px-4 py-2 rounded-xl bg-amber-500 text-white text-sm font-bold hover:bg-amber-600 text-center">
+                  class="px-4 py-2 rounded-xl bg-warning-500 text-white text-sm font-bold hover:bg-warning-600 text-center">
                 Bilan du tournoi
             </Link>
         </div>
@@ -160,8 +160,8 @@ const lastHeadToHead = computed(() => {
         <!-- Semaine sans match -->
         <div v-else class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <div class="text-sm font-semibold text-slate-600">Semaine {{ week }} — Pas de match</div>
-                <div class="text-xs text-slate-400 mt-0.5">Semaine de repos ou en attente du calendrier</div>
+                <div class="text-sm font-semibold text-ink-soft">Semaine {{ week }} — Pas de match</div>
+                <div class="text-xs text-ink-faint mt-0.5">Semaine de repos ou en attente du calendrier</div>
             </div>
             <ButtonSecondary size="md" :disabled="simulating" @click="emit('simulate-week')">
                 ⏭ Simuler la semaine

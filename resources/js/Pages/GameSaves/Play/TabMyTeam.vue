@@ -182,11 +182,11 @@ const comparisonAvailability = p => unavailability(p)?.label ?? "Disponible";
     <div class="flex-1 flex flex-col gap-4 overflow-y-auto min-h-0 pr-1 [&>*]:shrink-0"
          @click="emit('cancel-pickup')">
 
-        <div class="flex flex-wrap items-center justify-between gap-2 text-2xs text-slate-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-2xs text-ink-muted">
             <p>Terrain : titulaires · Banc : remplaçants. Clique sur un joueur pour afficher sa fiche.</p>
             <div class="flex flex-wrap items-center gap-3" aria-label="Repères de sélection">
-                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-teal-400" aria-hidden="true"></span>Joueur sélectionné</span>
-                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true"></span>Déplacement en cours</span>
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-accent-400" aria-hidden="true"></span>Joueur sélectionné</span>
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-warning-400" aria-hidden="true"></span>Déplacement en cours</span>
             </div>
         </div>
 
@@ -200,7 +200,7 @@ const comparisonAvailability = p => unavailability(p)?.label ?? "Disponible";
                 <template #after-select>
                     <button v-if="canReorganize" type="button"
                             @click.stop="emit('reorganize')"
-                            class="-mt-1 w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all bg-amber-50 text-amber-700 border-amber-300 hover:bg-amber-100"
+                            class="-mt-1 w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all bg-warning-50 text-warning-700 border-warning-300 hover:bg-warning-100"
                             title="Replace les mêmes titulaires sur les postes qui leur conviennent le mieux (en bougeant le moins de joueurs possible)">
                         ⇄ Réorganiser le onze
                         <span class="font-semibold opacity-80">
@@ -263,7 +263,7 @@ const comparisonAvailability = p => unavailability(p)?.label ?? "Disponible";
                     {{ issue.text }}
                 </component>
             </template>
-            <span v-else class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-semibold bg-emerald-50 border-emerald-200 text-emerald-700">
+            <span v-else class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-semibold bg-positive-50 border-positive-200 text-positive-700">
                 ✓ Onze complet, tous à leur poste, capitaine désigné
             </span>
         </div>
@@ -318,14 +318,14 @@ const comparisonAvailability = p => unavailability(p)?.label ?? "Disponible";
                         <!-- Prise en cours : un seul bouton pour annuler -->
                         <button v-if="selectedIsPickedUp" type="button"
                                 @click.stop="emit('cancel-pickup')"
-                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all bg-amber-400 text-slate-700 border-amber-500 hover:bg-amber-500"
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all bg-warning-400 text-ink border-warning-500 hover:bg-warning-500"
                                 title="Annuler (Échap)">
                             ✕ Annuler le remplacement
                         </button>
                         <template v-else-if="selectedMyPlayer.is_starter">
                             <button type="button"
                                     @click.stop="emit('pick-up', selectedMyPlayer)"
-                                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600"
+                                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all bg-positive-500 text-white border-positive-600 hover:bg-positive-600"
                                     title="Puis clique un coéquipier (échange de poste), un remplaçant (il sort) ou un poste vide">
                                 ⇄ Déplacer / remplacer…
                             </button>
@@ -336,14 +336,14 @@ const comparisonAvailability = p => unavailability(p)?.label ?? "Disponible";
                         <!-- Remplaçant, onze complet : choisir qui il remplace -->
                         <button v-else-if="onzeComplet" type="button"
                                 @click.stop="emit('pick-up', selectedMyPlayer)"
-                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all bg-white text-emerald-600 border-emerald-400 hover:bg-emerald-50"
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all bg-white text-positive-600 border-positive-400 hover:bg-positive-50"
                                 title="Puis clique sur le terrain le titulaire qu'il remplace">
                             ⇄ Faire entrer…
                         </button>
                         <!-- Remplaçant, poste(s) vide(s) : titularisation directe -->
                         <button v-else type="button"
                                 @click="emit('toggle-starter', selectedMyPlayer.contract_id)"
-                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all bg-white text-emerald-600 border-emerald-400 hover:bg-emerald-50"
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all bg-white text-positive-600 border-positive-400 hover:bg-positive-50"
                                 :title="`Il prend le premier poste vide (${11 - startersCount} libre(s)) — ou clique un poste vide sur le terrain pour choisir`">
                             + Titulariser ({{ startersCount }}/11)
                         </button>
@@ -361,7 +361,7 @@ const comparisonAvailability = p => unavailability(p)?.label ?? "Disponible";
                     </ButtonSecondary>
                 </template>
                 <template #footer>
-                    <p class="mt-3 text-2xs text-slate-500 italic">
+                    <p class="mt-3 text-2xs text-ink-muted italic">
                         💡 Sur le terrain : clique un joueur pour voir sa fiche, re-clique-le (ou glisse-le) pour le déplacer,
                         puis clique sa cible. Les postes vides « + » se remplissent d'un clic. Échap pour annuler.
                     </p>
@@ -371,24 +371,24 @@ const comparisonAvailability = p => unavailability(p)?.label ?? "Disponible";
         <Modal :show="!!renewalPlayer" max-width="md" @close="closeRenewal"
                :title="renewalPlayer ? `Prolonger ${renewalPlayer.firstname} ${renewalPlayer.lastname}` : ''">
             <form v-if="renewalPlayer" class="space-y-4" @submit.prevent="submitRenewal">
-                <dl class="grid grid-cols-[1fr_auto] gap-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+                <dl class="grid grid-cols-[1fr_auto] gap-2 rounded-lg bg-surface-muted p-3 text-sm text-ink">
                     <dt>Fin du contrat actuel</dt><dd class="text-right font-semibold">Semaine {{ renewalForm.end_week }}</dd>
                     <dt>Semaines à venir déjà couvertes</dt><dd class="text-right font-semibold">{{ renewalCoveredWeeks }}</dd>
                     <dt>Semaines encore ajoutables</dt><dd class="text-right font-semibold">{{ renewalMaxWeeks }}</dd>
                 </dl>
-                <label class="block text-sm font-semibold text-slate-700">
+                <label class="block text-sm font-semibold text-ink">
                     Semaines à ajouter
                     <input v-model.number="renewalForm.weeks" type="number" required min="1"
                            :max="renewalMaxWeeks" class="mt-1 block w-full px-3 py-1.5"
                            :class="fieldClass({ shape: 'rect' })" />
                 </label>
-                <dl class="grid grid-cols-2 gap-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+                <dl class="grid grid-cols-2 gap-2 rounded-lg bg-surface-muted p-3 text-sm text-ink">
                     <dt>Fin après prolongation</dt><dd class="text-right font-semibold">{{ renewalEndWeek === null ? '—' : `Semaine ${renewalEndWeek}` }}</dd>
                     <dt>Salaire recalculé</dt><dd class="text-right font-semibold">{{ renewalPlayer.renewal_cost }} <GameBanknote /> / semaine</dd>
                     <dt>Coût total</dt><dd class="text-right font-semibold">{{ renewalCost }} <GameBanknote /></dd>
-                    <dt>Budget après signature</dt><dd class="text-right font-semibold" :class="{ 'text-rose-600': renewalCost > teamBudget }">{{ teamBudget - renewalCost }} <GameBanknote /></dd>
+                    <dt>Budget après signature</dt><dd class="text-right font-semibold" :class="{ 'text-danger-600': renewalCost > teamBudget }">{{ teamBudget - renewalCost }} <GameBanknote /></dd>
                 </dl>
-                <p v-if="renewalForm.errors.weeks || renewalForm.errors.end_week" role="alert" class="text-sm text-rose-600">
+                <p v-if="renewalForm.errors.weeks || renewalForm.errors.end_week" role="alert" class="text-sm text-danger-600">
                     {{ renewalForm.errors.weeks || renewalForm.errors.end_week }}
                 </p>
                 <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

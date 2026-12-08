@@ -35,24 +35,24 @@ const better = (row, a, b) => row.lower ? value(row, a) < value(row, b) : value(
 <template>
     <Modal :show="modelValue.length === 2" max-width="2xl" title="Comparaison de joueurs" @close="close">
             <table v-if="modelValue.length === 2" class="w-full table-fixed text-xs">
-                <thead class="bg-slate-50">
+                <thead class="bg-surface-muted">
                     <tr>
-                        <th scope="col" class="px-2 py-2 text-left text-slate-500">Statistique</th>
-                        <th v-for="p in modelValue" :key="p.id" scope="col" class="break-words px-2 py-2 text-slate-700">
+                        <th scope="col" class="px-2 py-2 text-left text-ink-muted">Statistique</th>
+                        <th v-for="p in modelValue" :key="p.id" scope="col" class="break-words px-2 py-2 text-ink">
                             {{ p.firstname }} {{ p.lastname }}
-                            <span class="block font-normal text-slate-500">{{ positionLabel(p.position) }}{{ p.comparisonTeamName ? ` · ${p.comparisonTeamName}` : '' }}</span>
-                            <span v-if="availability" class="block font-normal text-slate-500">{{ availability(p) }}</span>
+                            <span class="block font-normal text-ink-muted">{{ positionLabel(p.position) }}{{ p.comparisonTeamName ? ` · ${p.comparisonTeamName}` : '' }}</span>
+                            <span v-if="availability" class="block font-normal text-ink-muted">{{ availability(p) }}</span>
                         </th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="row in rows" :key="row.key" class="border-b border-slate-200">
-                        <th scope="row" class="px-2 py-1.5 text-left font-medium text-slate-500">
+                    <tr v-for="row in rows" :key="row.key" class="border-b border-line">
+                        <th scope="row" class="px-2 py-1.5 text-left font-medium text-ink-muted">
                             <span v-if="row.color ?? STAT_COLORS[row.key]" class="mr-1 inline-block h-2 w-2 rounded-full" :class="row.color ?? STAT_COLORS[row.key]"></span>
                             {{ row.label }}
                         </th>
                         <td v-for="(p, i) in modelValue" :key="p.id" class="px-2 py-1.5 text-center tabular-nums"
-                            :class="better(row, p, modelValue[1 - i]) ? 'bg-teal-50 font-bold text-teal-700' : 'text-slate-600'">
+                            :class="better(row, p, modelValue[1 - i]) ? 'bg-accent-50 font-bold text-accent-700' : 'text-ink-soft'">
                             <span :class="{ 'font-bold': keyStatsFor(p.position).includes(row.key) }">{{ value(row, p) }}</span>
                             <GameBanknote v-if="row.key === 'cost'" />
                         </td>

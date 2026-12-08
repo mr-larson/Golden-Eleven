@@ -33,11 +33,11 @@
                 <template #item="{ item }">
                     <span class="flex-1 min-w-0 text-left">
                         <span class="block truncate text-sm font-medium">{{ item.firstname }} {{ item.lastname }}</span>
-                        <span v-if="homonymNames.has(playerName(item))" class="block text-2xs text-slate-500">
+                        <span v-if="homonymNames.has(playerName(item))" class="block text-2xs text-ink-muted">
                             {{ [origins[item.origin] ?? item.origin, item.nationality || 'Nationalité non renseignée'].filter(Boolean).join(' · ') }}
                         </span>
                     </span>
-                    <span v-if="playerOverall(item) > 0" class="text-2xs font-semibold tabular-nums text-slate-500 shrink-0">
+                    <span v-if="playerOverall(item) > 0" class="text-2xs font-semibold tabular-nums text-ink-muted shrink-0">
                         {{ playerOverall(item).toFixed(1) }}
                     </span>
                     <span v-if="item.position"
@@ -58,7 +58,7 @@
                 </template>
 
                 <!-- FICHE JOUEUR -->
-                <div v-show="activePanel === 'player'" class="bg-slate-50 rounded-xl p-4 sm:p-6 shadow-card">
+                <div v-show="activePanel === 'player'" class="bg-surface-muted rounded-xl p-4 sm:p-6 shadow-card">
                     <form @submit.prevent="submit">
 
                         <PlayerFormFields
@@ -75,18 +75,18 @@
                 </div>
 
                 <!-- COUPS SPÉCIAUX (enregistrés avec la fiche du joueur) -->
-                <div v-show="activePanel === 'moves'" class="bg-slate-50 rounded-xl p-4 sm:p-6 shadow-card">
+                <div v-show="activePanel === 'moves'" class="bg-surface-muted rounded-xl p-4 sm:p-6 shadow-card">
                     <form @submit.prevent="submit">
                         <SpecialMovesEditor v-model="form.special_moves" :errors="form.errors" />
                     </form>
                 </div>
 
                 <!-- CONTRAT -->
-                <div v-show="activePanel === 'contract'" class="bg-slate-50 rounded-xl p-4 sm:p-6 shadow-card">
+                <div v-show="activePanel === 'contract'" class="bg-surface-muted rounded-xl p-4 sm:p-6 shadow-card">
                     <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-lg font-semibold text-slate-700">Contrat</h2>
+                        <h2 class="text-lg font-semibold text-ink">Contrat</h2>
                         <button v-if="!contract" type="button" @click="startNewContract"
-                                class="flex items-center justify-center h-9 px-3 rounded-full bg-teal-500 text-white text-sm font-medium hover:bg-teal-600 shadow-md">
+                                class="flex items-center justify-center h-9 px-3 rounded-full bg-accent-500 text-white text-sm font-medium hover:bg-accent-600 shadow-md">
                             + Ajouter
                         </button>
                     </div>
@@ -133,7 +133,7 @@
                         </div>
                     </form>
 
-                    <p v-else class="text-sm text-slate-500 italic">
+                    <p v-else class="text-sm text-ink-muted italic">
                         Aucun contrat défini pour ce joueur. Cliquez sur « + Ajouter » pour en créer un.
                     </p>
                 </div>
@@ -145,7 +145,7 @@
                                           @click="activePanel === 'contract' ? deleteContract() : deletePlayer()">
                                 {{ activePanel === 'contract' ? 'Supprimer le contrat' : 'Supprimer le joueur' }}
                             </ButtonDanger>
-                        <span class="text-xs" aria-live="polite" :class="pendingChanges ? 'text-amber-700' : 'text-slate-500'">
+                        <span class="text-xs" aria-live="polite" :class="pendingChanges ? 'text-warning-700' : 'text-ink-muted'">
                             {{ pendingChanges ? '● Modifications non enregistrées' : 'Aucune modification en attente' }}
                         </span>
                         </div>

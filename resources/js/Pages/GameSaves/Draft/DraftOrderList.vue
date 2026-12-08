@@ -18,15 +18,15 @@ const emit = defineEmits(['inspect-team']);
         <div class="relative min-h-0 flex-1 overflow-y-auto xl:overflow-hidden">
             <div class="space-y-1 xl:absolute xl:inset-0 xl:overflow-y-auto">
                 <button v-for="t in teams" :key="t.id" type="button"
-                        class="flex w-full items-center gap-2 rounded-lg border px-2 py-1.5 text-left text-xs transition-colors hover:border-teal-300 focus-visible:ring-2 focus-visible:ring-teal-500"
-                        :class="t.isCurrent ? 'border-teal-300 bg-teal-100 font-bold' : 'border-transparent bg-white'"
+                        class="flex w-full items-center gap-2 rounded-lg border px-2 py-1.5 text-left text-xs transition-colors hover:border-accent-300 focus-visible:ring-2 focus-visible:ring-accent-500"
+                        :class="t.isCurrent ? 'border-accent-300 bg-accent-100 font-bold' : 'border-transparent bg-white'"
                         :aria-label="`Voir les joueurs piochés par ${t.name}`"
                         @click="emit('inspect-team', t.id)">
                     <TeamLogo :team="t" size="sm" shape="rounded" fallback="none" :bordered="false" />
-                    <span class="flex-1 truncate" :class="isHumanTeam(t.id) ? 'text-teal-700 font-semibold' : 'text-slate-600'">
+                    <span class="flex-1 truncate" :class="isHumanTeam(t.id) ? 'text-accent-700 font-semibold' : 'text-ink-soft'">
                         {{ t.name }}
                     </span>
-                    <span class="text-2xs text-slate-400">{{ t.rosterCount }}</span>
+                    <span class="text-2xs text-ink-faint">{{ t.rosterCount }}</span>
                 </button>
             </div>
         </div>

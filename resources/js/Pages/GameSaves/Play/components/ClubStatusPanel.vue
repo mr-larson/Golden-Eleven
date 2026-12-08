@@ -112,17 +112,17 @@ const clearStatuses = computed(() => [
 const urgentContracts = computed(() => contracts.value.filter(player => Number(player.contract_end_week) <= props.week + 1));
 const urgentPromises = computed(() => promises.value.filter(({ promise }) => Number(promise.due_week) <= props.week + 1));
 
-const KPI = 'border border-slate-200 rounded-xl bg-white p-3 flex flex-col items-center gap-0.5';
-const KPI_LABEL = 'text-2xs font-bold text-slate-400 uppercase tracking-wider';
-const SECTION = 'border border-slate-200 rounded-xl bg-white p-3 flex flex-col gap-2';
-const ROW = 'w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-none border-0 border-b border-slate-200 last:border-b-0 text-left text-xs hover:border-teal-300 hover:bg-teal-50 transition-colors';
+const KPI = 'border border-line rounded-xl bg-white p-3 flex flex-col items-center gap-0.5';
+const KPI_LABEL = 'text-2xs font-bold text-ink-faint uppercase tracking-wider';
+const SECTION = 'border border-line rounded-xl bg-white p-3 flex flex-col gap-2';
+const ROW = 'w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-none border-0 border-b border-line last:border-b-0 text-left text-xs hover:border-accent-300 hover:bg-accent-50 transition-colors';
 const PILL = 'shrink-0 text-2xs font-bold px-2 py-0.5 rounded-full';
-const EMPTY = 'text-xs text-emerald-600';
+const EMPTY = 'text-xs text-positive-600';
 </script>
 
 <template>
     <div class="flex flex-col gap-4">
-        <Card tone="amber" padding="sm" v-if="contractDepartures.length" class="text-sm text-amber-900">
+        <Card tone="amber" padding="sm" v-if="contractDepartures.length" class="text-sm text-warning-900">
             <h4 class="font-semibold">Départs volontaires</h4>
             <ul class="mt-1 space-y-1">
                 <li v-for="(departure, index) in contractDepartures" :key="index">
@@ -133,23 +133,23 @@ const EMPTY = 'text-xs text-emerald-600';
         <!-- Indicateurs -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div :class="KPI">
-                <span class="text-2xl font-black text-slate-700">
+                <span class="text-2xl font-black text-ink">
                     {{ clubStanding?.position ?? '—' }}<sup v-if="clubStanding" class="text-sm">e</sup>
                 </span>
                 <span :class="KPI_LABEL">Classement / {{ standingsCount }}</span>
             </div>
             <div :class="KPI">
-                <span class="text-2xl font-black text-slate-700">
-                    <span class="text-emerald-600">{{ teamRecord.wins }}</span>-<span class="text-slate-500">{{ teamRecord.draws }}</span>-<span class="text-rose-500">{{ teamRecord.losses }}</span>
+                <span class="text-2xl font-black text-ink">
+                    <span class="text-positive-600">{{ teamRecord.wins }}</span>-<span class="text-ink-muted">{{ teamRecord.draws }}</span>-<span class="text-danger-500">{{ teamRecord.losses }}</span>
                 </span>
                 <span :class="KPI_LABEL">Bilan V-N-D</span>
             </div>
             <div :class="KPI">
-                <span class="text-2xl font-black text-teal-600">{{ teamBudget.toLocaleString('fr-FR') }} <GameBanknote /></span>
+                <span class="text-2xl font-black text-accent-600">{{ teamBudget.toLocaleString('fr-FR') }} <GameBanknote /></span>
                 <span :class="KPI_LABEL">Budget</span>
             </div>
             <div :class="KPI">
-                <span class="text-2xl font-black" :class="available < roster.length ? 'text-amber-600' : 'text-slate-700'">
+                <span class="text-2xl font-black" :class="available < roster.length ? 'text-warning-600' : 'text-ink'">
                     {{ available }}/{{ roster.length }}
                 </span>
                 <span :class="KPI_LABEL">Disponibles</span>
@@ -157,21 +157,21 @@ const EMPTY = 'text-xs text-emerald-600';
         </div>
 
         <div v-if="urgentContracts.length || urgentPromises.length" role="status"
-             class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+             class="rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-xs text-warning-900">
             <strong>À traiter d’ici la semaine {{ week + 1 }} :</strong>
             {{ urgentContracts.length }} contrat(s) à échéance · {{ urgentPromises.length }} promesse(s) à honorer.
             Les fiches concernées sont en tête ci-dessous.
         </div>
-        <div v-if="clearStatuses.length" class="flex flex-wrap gap-x-4 gap-y-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+        <div v-if="clearStatuses.length" class="flex flex-wrap gap-x-4 gap-y-2 rounded-lg bg-positive-50 px-3 py-2 text-xs text-positive-800">
             <span v-for="status in clearStatuses" :key="status">✓ {{ status }}</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
             <section v-if="contracts.length" :class="SECTION">
-                <h4 class="text-sm font-semibold text-slate-700">📄 Contrats à échéance <span class="text-slate-400 font-normal">(≤ S{{ week + CONTRACT_HORIZON }})</span></h4>
+                <h4 class="text-sm font-semibold text-ink">📄 Contrats à échéance <span class="text-ink-faint font-normal">(≤ S{{ week + CONTRACT_HORIZON }})</span></h4>
                 <button v-for="p in contracts" :key="'c' + p.id" type="button" :class="ROW" @click="emit('open-player', p)">
-                    <span class="truncate font-semibold text-slate-700">{{ p.firstname }} {{ p.lastname }}</span>
-                    <span :class="[PILL, Number(p.contract_end_week) <= week + 1 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700']">
+                    <span class="truncate font-semibold text-ink">{{ p.firstname }} {{ p.lastname }}</span>
+                    <span :class="[PILL, Number(p.contract_end_week) <= week + 1 ? 'bg-danger-100 text-danger-700' : 'bg-warning-100 text-warning-700']">
                         Fin S{{ p.contract_end_week }}
                     </span>
                 </button>
@@ -179,11 +179,11 @@ const EMPTY = 'text-xs text-emerald-600';
             </section>
 
             <section v-if="playerPromises !== null && promises.length" :class="SECTION">
-                <h4 class="text-sm font-semibold text-slate-700">🤝 Promesses en cours <span class="text-slate-400 font-normal">({{ promises.length }})</span></h4>
+                <h4 class="text-sm font-semibold text-ink">🤝 Promesses en cours <span class="text-ink-faint font-normal">({{ promises.length }})</span></h4>
                 <button v-for="{ player, promise } in promises" :key="promise.id" type="button" :class="ROW" @click="emit('open-player', player)">
                     <span>
-                        <span class="font-semibold text-slate-700">{{ player.firstname }} {{ player.lastname }}</span>
-                        <span class="text-slate-500"> · {{ promiseText(promise) }}</span>
+                        <span class="font-semibold text-ink">{{ player.firstname }} {{ player.lastname }}</span>
+                        <span class="text-ink-muted"> · {{ promiseText(promise) }}</span>
                     </span>
                     <span :class="[PILL, 'bg-sky-100 text-sky-700']">Échéance S{{ promise.due_week }}</span>
                 </button>
@@ -191,81 +191,81 @@ const EMPTY = 'text-xs text-emerald-600';
             </section>
 
             <section v-if="injured.length" :class="SECTION">
-                <h4 class="text-sm font-semibold text-slate-700">🤕 Infirmerie <span class="text-slate-400 font-normal">({{ injured.length }})</span></h4>
+                <h4 class="text-sm font-semibold text-ink">🤕 Infirmerie <span class="text-ink-faint font-normal">({{ injured.length }})</span></h4>
                 <button v-for="{ p, inj } in injured" :key="'i' + p.id" type="button" :class="ROW" @click="emit('open-player', p)">
-                    <span class="truncate"><span class="font-semibold text-slate-700">{{ p.lastname }}</span>
-                        <span class="text-slate-400"> — {{ inj.description ?? 'Blessure' }}</span></span>
-                    <span :class="[PILL, 'bg-rose-100 text-rose-700']">Retour S{{ inj.week_return ?? '?' }}</span>
+                    <span class="truncate"><span class="font-semibold text-ink">{{ p.lastname }}</span>
+                        <span class="text-ink-faint"> — {{ inj.description ?? 'Blessure' }}</span></span>
+                    <span :class="[PILL, 'bg-danger-100 text-danger-700']">Retour S{{ inj.week_return ?? '?' }}</span>
                 </button>
                 <p v-if="!injured.length" :class="EMPTY">✓ Aucun blessé</p>
             </section>
 
             <section v-if="suspended.length || booked.length" :class="SECTION">
-                <h4 class="text-sm font-semibold text-slate-700">🟥 Discipline <span class="text-slate-400 font-normal">({{ suspended.length + booked.length }})</span></h4>
+                <h4 class="text-sm font-semibold text-ink">🟥 Discipline <span class="text-ink-faint font-normal">({{ suspended.length + booked.length }})</span></h4>
                 <button v-for="{ p, sus } in suspended" :key="'s' + p.id" type="button" :class="ROW" @click="emit('open-player', p)">
-                    <span class="truncate"><span class="font-semibold text-slate-700">{{ p.lastname }}</span>
-                        <span class="text-slate-400"> — suspendu</span></span>
-                    <span :class="[PILL, 'bg-rose-100 text-rose-700']">Retour S{{ sus.week_return ?? '?' }}</span>
+                    <span class="truncate"><span class="font-semibold text-ink">{{ p.lastname }}</span>
+                        <span class="text-ink-faint"> — suspendu</span></span>
+                    <span :class="[PILL, 'bg-danger-100 text-danger-700']">Retour S{{ sus.week_return ?? '?' }}</span>
                 </button>
                 <button v-for="{ p, n } in booked" :key="'y' + p.id" type="button" :class="ROW" @click="emit('open-player', p)">
-                    <span class="truncate"><span class="font-semibold text-slate-700">{{ p.lastname }}</span>
-                        <span v-if="suspensionOn3Yellows && n === 2" class="text-amber-600"> — à 1 jaune de la suspension</span></span>
-                    <span :class="[PILL, 'bg-amber-100 text-amber-700']">{{ '🟨'.repeat(Math.min(n, 3)) }} {{ n }}</span>
+                    <span class="truncate"><span class="font-semibold text-ink">{{ p.lastname }}</span>
+                        <span v-if="suspensionOn3Yellows && n === 2" class="text-warning-600"> — à 1 jaune de la suspension</span></span>
+                    <span :class="[PILL, 'bg-warning-100 text-warning-700']">{{ '🟨'.repeat(Math.min(n, 3)) }} {{ n }}</span>
                 </button>
                 <p v-if="!suspended.length && !booked.length" :class="EMPTY">✓ Aucun carton ni suspension</p>
             </section>
 
             <section v-if="tired.length || unhappy.length" :class="SECTION">
-                <h4 class="text-sm font-semibold text-slate-700">
+                <h4 class="text-sm font-semibold text-ink">
                     💪 Forme et moral
-                    <span class="text-slate-400 font-normal">· endurance moy. {{ averageStamina }} · moral moy.
+                    <span class="text-ink-faint font-normal">· endurance moy. {{ averageStamina }} · moral moy.
                         <span :class="moraleState(averageMorale).text">{{ moraleState(averageMorale).emoji }} {{ averageMorale }}</span></span>
                 </h4>
                 <button v-for="p in tired" :key="'t' + p.id" type="button" :class="ROW" @click="emit('open-player', p)">
-                    <span class="truncate"><span class="font-semibold text-slate-700">{{ p.lastname }}</span>
-                        <span class="text-slate-400"> — épuisé</span></span>
+                    <span class="truncate"><span class="font-semibold text-ink">{{ p.lastname }}</span>
+                        <span class="text-ink-faint"> — épuisé</span></span>
                     <span :class="[PILL, 'bg-orange-100 text-orange-700']">🔋 {{ p.stamina ?? p.stats?.stamina ?? 0 }}</span>
                 </button>
                 <button v-for="p in unhappy" :key="'m' + p.id" type="button" :class="ROW" @click="emit('open-player', p)">
-                    <span class="truncate"><span class="font-semibold text-slate-700">{{ p.lastname }}</span>
-                        <span class="text-slate-400"> — {{ moraleState(p.morale).label.toLowerCase() }}</span></span>
+                    <span class="truncate"><span class="font-semibold text-ink">{{ p.lastname }}</span>
+                        <span class="text-ink-faint"> — {{ moraleState(p.morale).label.toLowerCase() }}</span></span>
                     <span :class="[PILL, moraleState(p.morale).chip]">{{ moraleState(p.morale).emoji }} {{ p.morale ?? 60 }}</span>
                 </button>
                 <p v-if="!tired.length && !unhappy.length" :class="EMPTY">✓ Personne d'épuisé ni de mécontent</p>
             </section>
 
             <section v-if="cardsInHand?.length" :class="SECTION">
-                <h4 class="text-sm font-semibold text-slate-700">🎒 Cartes en main <span class="text-slate-400 font-normal">({{ cardsInHand.length }})</span></h4>
+                <h4 class="text-sm font-semibold text-ink">🎒 Cartes en main <span class="text-ink-faint font-normal">({{ cardsInHand.length }})</span></h4>
                 <div v-for="card in cardsInHand" :key="card.id"
-                     class="flex items-center justify-between gap-2 rounded-none border-0 border-b border-slate-200 last:border-b-0 px-2.5 py-1.5 text-xs">
-                    <span class="font-semibold text-slate-700" :title="card.description">{{ card.icon }} {{ card.name }}</span>
-                    <span v-if="card.kind === 'malus'" :class="[PILL, 'bg-rose-100 text-rose-700']">Malus</span>
+                     class="flex items-center justify-between gap-2 rounded-none border-0 border-b border-line last:border-b-0 px-2.5 py-1.5 text-xs">
+                    <span class="font-semibold text-ink" :title="card.description">{{ card.icon }} {{ card.name }}</span>
+                    <span v-if="card.kind === 'malus'" :class="[PILL, 'bg-danger-100 text-danger-700']">Malus</span>
                 </div>
                 <p v-if="!cardsInHand.length" :class="EMPTY">Aucune carte en main</p>
             </section>
 
             <section v-if="cardsInHand !== null && activeEffects.length" :class="SECTION">
-                <h4 class="text-sm font-semibold text-slate-700">⚡ Bonus et malus actifs <span class="text-slate-400 font-normal">({{ activeEffects.length }})</span></h4>
+                <h4 class="text-sm font-semibold text-ink">⚡ Bonus et malus actifs <span class="text-ink-faint font-normal">({{ activeEffects.length }})</span></h4>
                 <div v-for="(effect, index) in activeEffects" :key="index"
-                     class="flex items-center justify-between gap-2 rounded-none border-0 border-b border-slate-200 last:border-b-0 px-2.5 py-1.5 text-xs">
+                     class="flex items-center justify-between gap-2 rounded-none border-0 border-b border-line last:border-b-0 px-2.5 py-1.5 text-xs">
                     <span>
-                        <span class="font-semibold text-slate-700">{{ effect.icon }} {{ effect.name }}</span>
-                        <span class="text-slate-500"> · {{ effect.detail }}</span>
+                        <span class="font-semibold text-ink">{{ effect.icon }} {{ effect.name }}</span>
+                        <span class="text-ink-muted"> · {{ effect.detail }}</span>
                     </span>
-                    <span :class="[PILL, effect.type === 'Malus' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700']">{{ effect.type }}</span>
+                    <span :class="[PILL, effect.type === 'Malus' ? 'bg-danger-100 text-danger-700' : 'bg-positive-100 text-positive-700']">{{ effect.type }}</span>
                 </div>
                 <p v-if="!activeEffects.length" :class="EMPTY">Aucun effet actif</p>
             </section>
 
             <section v-if="playerPromises !== null && trainings.length" :class="SECTION">
-                <h4 class="text-sm font-semibold text-slate-700">🎓 Entraînements en cours <span class="text-slate-400 font-normal">({{ trainings.length }})</span></h4>
+                <h4 class="text-sm font-semibold text-ink">🎓 Entraînements en cours <span class="text-ink-faint font-normal">({{ trainings.length }})</span></h4>
                 <button v-for="entry in trainings" :key="`${entry.type}-${entry.player.id}`" type="button"
                         :class="ROW" @click="emit('open-player', entry.player)">
                     <span>
-                        <span class="font-semibold text-slate-700">{{ entry.player.firstname }} {{ entry.player.lastname }}</span>
-                        <span class="text-slate-500"> · {{ entry.detail }}</span>
+                        <span class="font-semibold text-ink">{{ entry.player.firstname }} {{ entry.player.lastname }}</span>
+                        <span class="text-ink-muted"> · {{ entry.detail }}</span>
                     </span>
-                    <span :class="[PILL, entry.type === 'position' ? 'bg-indigo-100 text-indigo-700' : 'bg-teal-100 text-teal-700']">{{ entry.badge }}</span>
+                    <span :class="[PILL, entry.type === 'position' ? 'bg-indigo-100 text-indigo-700' : 'bg-accent-100 text-accent-700']">{{ entry.badge }}</span>
                 </button>
                 <p v-if="!trainings.length" :class="EMPTY">Aucune formation en cours ni séance cette semaine</p>
             </section>

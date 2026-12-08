@@ -51,14 +51,14 @@ function removeSpecialMove(index) {
 <template>
     <div>
         <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-semibold text-slate-700">
+            <h2 class="text-lg font-semibold text-ink">
                 Techniques spéciales
             </h2>
 
             <!-- Bouton + en haut à droite -->
             <button
                 type="button"
-                class="flex items-center justify-center h-9 px-3 rounded-full bg-teal-500 text-white text-sm font-medium hover:bg-teal-600 shadow-md"
+                class="flex items-center justify-center h-9 px-3 rounded-full bg-accent-500 text-white text-sm font-medium hover:bg-accent-600 shadow-md"
                 @click="addSpecialMove"
             >
                 + Ajouter
@@ -70,22 +70,22 @@ function removeSpecialMove(index) {
             <div
                 v-for="(move, index) in modelValue"
                 :key="index"
-                class="border border-slate-200 bg-white rounded-xl px-4 py-3 shadow-card"
+                class="border border-line bg-white rounded-xl px-4 py-3 shadow-card"
             >
                 <FormErrorList :errors="errors" :prefix="`special_moves.${index}.`" />
 
                 <!-- Header de la technique -->
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-sm font-semibold text-slate-700">
+                    <h3 class="text-sm font-semibold text-ink">
                         Technique #{{ index + 1 }}
-                        <span v-if="move.label" class="text-slate-500 font-normal">
+                        <span v-if="move.label" class="text-ink-muted font-normal">
                             — {{ move.label }}
                         </span>
                     </h3>
 
                     <button
                         type="button"
-                        class="text-xs px-2 py-1 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200"
+                        class="text-xs px-2 py-1 rounded-full bg-danger-50 text-danger-600 hover:bg-danger-100 border border-danger-200"
                         @click="removeSpecialMove(index)"
                     >
                         Supprimer
@@ -140,7 +140,7 @@ function removeSpecialMove(index) {
                         </div>
 
                         <div>
-                            <label class="block text-sm font-semibold text-slate-500 mb-1">Description</label>
+                            <label class="block text-sm font-semibold text-ink-muted mb-1">Description</label>
                             <textarea
                                 v-model="move.description"
                                 rows="3"
@@ -152,7 +152,7 @@ function removeSpecialMove(index) {
             </div>
 
             <!-- Message si aucune technique -->
-            <p v-if="modelValue.length === 0" class="text-sm text-slate-500 italic">
+            <p v-if="modelValue.length === 0" class="text-sm text-ink-muted italic">
                 Aucune technique spéciale définie pour ce joueur.
             </p>
         </div>

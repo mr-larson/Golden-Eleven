@@ -96,10 +96,10 @@ const benchTitle = (p) => {
                      :class="[
                          $slots['row-action'] ? 'pr-2' : '',
                          selectedId === p.id
-                             ? 'bg-teal-50 text-teal-900 border-teal-300'
+                             ? 'bg-accent-50 text-accent-900 border-accent-300'
                              : rowHighlight(p)
-                                 ? 'bg-white border-teal-200 text-slate-700'
-                                 : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200',
+                                 ? 'bg-white border-accent-200 text-ink'
+                                 : 'bg-white hover:bg-surface-sunken text-ink border-line',
                      ]">
                     <button type="button"
                             class="min-w-0 flex-1 rounded-lg px-2 py-1.5 text-left"
@@ -107,9 +107,9 @@ const benchTitle = (p) => {
                             @click="emit('select', p)">
                         <div class="flex items-center gap-2">
                             <!-- Photo -->
-                            <div class="w-7 h-7 rounded-full overflow-hidden bg-slate-200 shrink-0">
+                            <div class="w-7 h-7 rounded-full overflow-hidden bg-surface-strong shrink-0">
                                 <PlayerPhoto :src="playerPhotoUrl(p)" class="w-full h-full object-cover" alt="" />
-                                <div v-if="!playerPhotoUrl(p)" class="w-full h-full flex items-center justify-center text-3xs text-slate-400">?</div>
+                                <div v-if="!playerPhotoUrl(p)" class="w-full h-full flex items-center justify-center text-3xs text-ink-faint">?</div>
                             </div>
 
                             <!-- Nom + poste -->
@@ -142,11 +142,11 @@ const benchTitle = (p) => {
                             <!-- Endurance bar + valeur -->
                             <div class="w-12 flex flex-col items-end gap-0.5 shrink-0">
                                 <div class="text-2xs font-bold"
-                                     :class="selectedId === p.id ? 'text-teal-700' : 'text-slate-500'">
+                                     :class="selectedId === p.id ? 'text-accent-700' : 'text-ink-muted'">
                                     {{ p.stamina ?? p.stats?.stamina ?? '—' }}
                                 </div>
                                 <StaminaBar :value="staminaOf(p)" class="h-1 w-full"
-                                            :class="selectedId === p.id ? 'bg-teal-100' : 'bg-slate-200'" />
+                                            :class="selectedId === p.id ? 'bg-accent-100' : 'bg-surface-strong'" />
                             </div>
 
                             <!-- Badge spécifique à l'onglet (ex : ✓ entraîné) -->
@@ -154,13 +154,13 @@ const benchTitle = (p) => {
 
                             <!-- Titulaire dot -->
                             <div v-if="showStarterDot" class="w-2 h-2 rounded-full shrink-0"
-                                 :class="p.is_starter ? 'bg-emerald-400' : 'bg-slate-300'"></div>
+                                 :class="p.is_starter ? 'bg-positive-400' : 'bg-slate-300'"></div>
                         </div>
                     </button>
                     <slot name="row-action" :player="p" />
                 </div>
             </div>
         </div>
-        <p v-else class="text-xs text-slate-400">Aucun joueur.</p>
+        <p v-else class="text-xs text-ink-faint">Aucun joueur.</p>
     </Card>
 </template>

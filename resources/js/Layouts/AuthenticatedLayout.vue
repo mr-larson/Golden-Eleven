@@ -27,7 +27,7 @@ const navLinks = [
 <template>
     <div>
         <div class="h-screen flex flex-col overflow-hidden">
-            <nav v-if="!hideNav" class="bg-slate-700 text-slate-100 border-b border-slate-200 shrink-0">
+            <nav v-if="!hideNav" class="bg-slate-700 text-slate-100 border-b border-line shrink-0">
                 <!-- Primary Navigation Menu -->
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex justify-between h-16">
@@ -35,7 +35,7 @@ const navLinks = [
                         <div class="flex min-w-0 items-center gap-3">
                             <Link :href="route('mainMenu')" class="flex shrink-0 items-baseline gap-1.5 text-[17px]" title="Menu principal">
                                 <span class="font-bold text-slate-100">Golden</span>
-                                <span class="text-teal-300">Eleven</span>
+                                <span class="text-accent-300">Eleven</span>
                             </Link>
                             <header class="flex min-w-0 items-center gap-3" v-if="$slots.header">
                                 <span class="h-5 w-px shrink-0 bg-white/20" aria-hidden="true"></span>
@@ -50,7 +50,7 @@ const navLinks = [
                                         <span class="inline-flex rounded-md">
                                             <button
                                                 type="button"
-                                                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-slate-500 bg-white hover:text-slate-700 focus:outline-none transition ease-in-out duration-150"
+                                                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-ink-muted bg-white hover:text-ink focus:outline-none transition ease-in-out duration-150"
                                             >
                                                 {{ $page.props.auth.user.name }}
 
@@ -74,7 +74,7 @@ const navLinks = [
                                         <DropdownLink v-for="link in navLinks" :key="link.route" :href="route(link.route)">
                                             {{ link.label }}
                                         </DropdownLink>
-                                        <div class="border-t border-slate-200 my-1"></div>
+                                        <div class="border-t border-line my-1"></div>
                                         <DropdownLink :href="route('profile.edit')"> Profil </DropdownLink>
                                         <DropdownLink :href="route('logout')" method="post" as="button">
                                             Déconnexion
@@ -88,7 +88,7 @@ const navLinks = [
                         <div class="-mr-2 flex items-center sm:hidden">
                             <button
                                 @click="showingNavigationDropdown = !showingNavigationDropdown"
-                                class="inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-slate-500 hover:bg-slate-100 focus:outline-none focus:bg-slate-100 focus:text-slate-500 transition duration-150 ease-in-out"
+                                class="inline-flex items-center justify-center p-2 rounded-md text-ink-faint hover:text-ink-muted hover:bg-surface-sunken focus:outline-none focus:bg-surface-sunken focus:text-ink-muted transition duration-150 ease-in-out"
                             >
                                 <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                                     <path
@@ -120,12 +120,12 @@ const navLinks = [
                 <!-- Responsive Navigation Menu -->
                 <div :class="{ block: showingNavigationDropdown, hidden: !showingNavigationDropdown }" class="sm:hidden">
                     <!-- Responsive Settings Options -->
-                    <div class="pt-4 pb-1 border-t border-slate-200">
+                    <div class="pt-4 pb-1 border-t border-line">
                         <div class="px-4">
-                            <div class="font-medium text-base text-slate-700">
+                            <div class="font-medium text-base text-ink">
                                 {{ $page.props.auth.user.name }}
                             </div>
-                            <div class="font-medium text-sm text-slate-500">{{ $page.props.auth.user.email }}</div>
+                            <div class="font-medium text-sm text-ink-muted">{{ $page.props.auth.user.email }}</div>
                         </div>
 
                         <div class="mt-3 space-y-1">
@@ -143,7 +143,7 @@ const navLinks = [
             </nav>
 
             <!-- Page Content -->
-            <main class="bg-slate-100 flex-1 min-h-0 overflow-y-auto">
+            <main class="bg-surface-sunken flex-1 min-h-0 overflow-y-auto">
                 <slot />
             </main>
         </div>

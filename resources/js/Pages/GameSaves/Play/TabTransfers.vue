@@ -174,7 +174,7 @@ const filteredHistory = computed(() =>
                     </RecruitRow>
                 </div>
 
-                <div v-else class="flex items-center justify-center py-8 text-slate-500 text-xs italic">
+                <div v-else class="flex items-center justify-center py-8 text-ink-muted text-xs italic">
                     {{ hasActiveFilters
                         ? 'Aucun agent libre ne correspond aux filtres'
                         : 'Aucun agent libre disponible' }}
@@ -195,41 +195,41 @@ const filteredHistory = computed(() =>
                             {{ moraleState(selectedPlayer.morale).emoji }}
                             Moral · {{ moraleState(selectedPlayer.morale).label }} · {{ selectedPlayer.morale ?? 60 }}/100
                         </span>
-                        <p v-if="selectedPlayer.description" class="mt-2 text-xs italic text-slate-500">{{ selectedPlayer.description }}</p>
+                        <p v-if="selectedPlayer.description" class="mt-2 text-xs italic text-ink-muted">{{ selectedPlayer.description }}</p>
                     </template>
                 </PlayerIdentityCard>
 
                 <!-- Formulaire offre -->
                 <Card title="💼 Proposer un contrat">
                     <template #header-actions>
-                        <span class="text-xs normal-case text-slate-500">
-                            Budget actuel <strong class="text-teal-700">{{ teamBudget }} <GameBanknote /></strong>
+                        <span class="text-xs normal-case text-ink-muted">
+                            Budget actuel <strong class="text-accent-700">{{ teamBudget }} <GameBanknote /></strong>
                         </span>
                     </template>
 
                     <div class="grid grid-cols-2 gap-4 mb-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Durée (semaines, max. {{ transferMaxWeeks }})</label>
+                            <label class="block text-xs font-semibold text-ink-soft mb-1">Durée (semaines, max. {{ transferMaxWeeks }})</label>
                             <input type="number" min="1" :max="transferMaxWeeks" :disabled="!transferMaxWeeks"
                                    :value="transferMatches"
                                    @input="emit('update:transferMatches', +$event.target.value)"
                                    class="w-full px-3 py-1.5" :class="fieldClass({ shape: 'rect' })"/>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Salaire / semaine (<GameBanknote />)</label>
-                            <div class="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-sm bg-slate-100 text-slate-600 font-semibold flex items-center justify-between">
+                            <label class="block text-xs font-semibold text-ink-soft mb-1">Salaire / semaine (<GameBanknote />)</label>
+                            <div class="w-full border border-line rounded-lg px-3 py-1.5 text-sm bg-surface-sunken text-ink-soft font-semibold flex items-center justify-between">
                                 <span>{{ transferSalary }} <GameBanknote /></span>
-                                <span class="text-2xs text-slate-400 font-normal">fixé</span>
+                                <span class="text-2xs text-ink-faint font-normal">fixé</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Comparaison avec le titulaire remplacé -->
-                    <div class="mb-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
+                    <div class="mb-3 rounded-lg border border-line bg-white px-3 py-2 text-xs text-ink-soft">
                         <template v-if="replacedStarter">
                             🔁 Remplacerait <span class="font-bold">{{ replacedStarter.lastname }}</span>, ton titulaire le plus faible à ce poste :
                             note {{ overallOf(replacedStarter) }} → {{ overallOf(selectedPlayer) }}
-                            <span class="font-bold" :class="overallGain > 0 ? 'text-emerald-600' : overallGain < 0 ? 'text-rose-500' : 'text-slate-500'">({{ overallGain > 0 ? '+' : '' }}{{ overallGain }})</span>
+                            <span class="font-bold" :class="overallGain > 0 ? 'text-positive-600' : overallGain < 0 ? 'text-danger-500' : 'text-ink-muted'">({{ overallGain > 0 ? '+' : '' }}{{ overallGain }})</span>
                             · {{ transferSalary }} <GameBanknote />/semaine × {{ transferMatches }} = {{ transferTotalCost }} <GameBanknote />
                         </template>
                         <template v-else>Aucun titulaire à ce poste : il renforcerait directement ton onze.</template>
@@ -237,20 +237,20 @@ const filteredHistory = computed(() =>
 
                     <!-- Résumé coût -->
                     <div class="flex items-center gap-3 p-3 rounded-lg mb-3"
-                         :class="canAfford ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'">
+                         :class="canAfford ? 'bg-positive-50 border border-positive-200' : 'bg-danger-50 border border-danger-200'">
                         <div class="flex-1">
-                            <div class="text-xs text-slate-500">Coût total</div>
-                            <div class="text-lg font-black" :class="canAfford ? 'text-emerald-600' : 'text-rose-500'">
+                            <div class="text-xs text-ink-muted">Coût total</div>
+                            <div class="text-lg font-black" :class="canAfford ? 'text-positive-600' : 'text-danger-500'">
                                 {{ transferTotalCost }} <GameBanknote />
                             </div>
                         </div>
                         <div class="text-right">
-                            <div class="text-xs text-slate-500">Budget restant</div>
-                            <div class="text-sm font-bold" :class="canAfford ? 'text-emerald-600' : 'text-rose-500'">
+                            <div class="text-xs text-ink-muted">Budget restant</div>
+                            <div class="text-sm font-bold" :class="canAfford ? 'text-positive-600' : 'text-danger-500'">
                                 {{ budgetAfter }} <GameBanknote />
                             </div>
                         </div>
-                        <div v-if="!canAfford" class="text-rose-500 text-sm">⚠️ Budget insuffisant</div>
+                        <div v-if="!canAfford" class="text-danger-500 text-sm">⚠️ Budget insuffisant</div>
                     </div>
 
                     <div class="flex gap-2 justify-end">
@@ -270,7 +270,7 @@ const filteredHistory = computed(() =>
             </div>
 
             <!-- Placeholder si aucun joueur sélectionné -->
-            <div v-else class="lg:col-span-7 flex items-center justify-center rounded-xl border border-dashed border-slate-200 p-10 text-slate-400 text-sm">
+            <div v-else class="lg:col-span-7 flex items-center justify-center rounded-xl border border-dashed border-line p-10 text-ink-faint text-sm">
                 <div class="text-center">
                     <div class="text-3xl mb-2">👤</div>
                     <p>Sélectionne un joueur pour voir son profil et faire une offre</p>
@@ -292,28 +292,28 @@ const filteredHistory = computed(() =>
 
             <div v-if="filteredHistory.length" class="space-y-1.5 max-h-[300px] overflow-y-auto pr-1">
                 <div v-for="entry in filteredHistory" :key="entry.player.id + '-' + entry.start_week"
-                     class="flex items-center gap-3 px-3 py-2 rounded-lg bg-white border border-slate-200">
+                     class="flex items-center gap-3 px-3 py-2 rounded-lg bg-white border border-line">
                     <!-- Photo -->
                     <PlayerAvatar :player="entry.player" />
                     <!-- Nom -->
                     <div class="flex-1 min-w-0">
-                        <div class="text-xs font-semibold text-slate-700 truncate">
+                        <div class="text-xs font-semibold text-ink truncate">
                             {{ entry.player.firstname }} {{ entry.player.lastname }}
                         </div>
-                        <div class="text-2xs text-slate-400">{{ positionLabel(entry.player.position) }}</div>
+                        <div class="text-2xs text-ink-faint">{{ positionLabel(entry.player.position) }}</div>
                     </div>
                     <!-- Équipe -->
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <span class="text-xs text-slate-600 font-semibold">→ {{ entry.team.name }}</span>
+                        <span class="text-xs text-ink-soft font-semibold">→ {{ entry.team.name }}</span>
                     </div>
                     <!-- Semaine -->
-                    <div class="text-2xs text-slate-400 shrink-0">S{{ entry.start_week }}</div>
+                    <div class="text-2xs text-ink-faint shrink-0">S{{ entry.start_week }}</div>
                     <!-- Salaire -->
-                    <div class="text-xs font-bold text-teal-600 shrink-0">{{ entry.salary }} <GameBanknote /></div>
+                    <div class="text-xs font-bold text-accent-600 shrink-0">{{ entry.salary }} <GameBanknote /></div>
                 </div>
             </div>
 
-            <div v-else class="text-xs text-slate-500 italic py-3 text-center">
+            <div v-else class="text-xs text-ink-muted italic py-3 text-center">
                 Aucun transfert enregistré pour le moment.
             </div>
         </Card>

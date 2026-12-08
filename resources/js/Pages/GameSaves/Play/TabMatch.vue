@@ -305,9 +305,9 @@ const teamActionAttempts = (side, action) =>
 const playLogIcon = eventIcon;
 
 function playLogRowClass(ev) {
-    if (isGoalEvent(ev))                     return 'bg-emerald-100/80 border border-emerald-200';
+    if (isGoalEvent(ev))                     return 'bg-positive-100/80 border border-positive-200';
     if (eventOutcome(ev) === 'success')      return 'bg-white/70';
-    if (eventOutcome(ev) === 'failed')       return 'bg-slate-100/70';
+    if (eventOutcome(ev) === 'failed')       return 'bg-surface-sunken/70';
     return 'bg-white/50';
 }
 
@@ -326,7 +326,7 @@ const replayEvents = computed(() => {
 
         const goals = pStats.offense?.goals ?? 0;
         for (let i = 0; i < goals; i++) {
-            events.push({ type: 'goal', teamSide, priority: 0, icon: '⚽', color: 'bg-emerald-500', text: `⚽ But de ${player.lastname} !`, detail: null });
+            events.push({ type: 'goal', teamSide, priority: 0, icon: '⚽', color: 'bg-positive-500', text: `⚽ But de ${player.lastname} !`, detail: null });
         }
 
         const hands = pStats.defense?.hands?.attempts ?? 0;
@@ -358,13 +358,13 @@ const replayEvents = computed(() => {
         const interceptAttempts = pStats.defense?.intercept?.attempts ?? 0;
         const intercepts        = pStats.defense?.intercept?.success  ?? 0;
         if (interceptAttempts >= 1) {
-            events.push({ type: 'intercept', teamSide, priority: 4, icon: '🛡️', color: 'bg-emerald-400', text: `${player.lastname} : ${intercepts}/${interceptAttempts} interception(s)`, detail: null });
+            events.push({ type: 'intercept', teamSide, priority: 4, icon: '🛡️', color: 'bg-positive-400', text: `${player.lastname} : ${intercepts}/${interceptAttempts} interception(s)`, detail: null });
         }
 
         const tackleAttempts = pStats.defense?.tackle?.attempts ?? 0;
         const tackles        = pStats.defense?.tackle?.success  ?? 0;
         if (tackleAttempts >= 1) {
-            events.push({ type: 'tackle', teamSide, priority: 4, icon: '⚡', color: 'bg-amber-400', text: `${player.lastname} : ${tackles}/${tackleAttempts} tacle(s)`, detail: null });
+            events.push({ type: 'tackle', teamSide, priority: 4, icon: '⚡', color: 'bg-warning-400', text: `${player.lastname} : ${tackles}/${tackleAttempts} tacle(s)`, detail: null });
         }
 
         const blockAttempts = pStats.defense?.block?.attempts ?? 0;
@@ -376,7 +376,7 @@ const replayEvents = computed(() => {
         const duelsWon  = pStats.duelsWon  ?? 0;
         const duelsLost = pStats.duelsLost ?? 0;
         if (duelsWon > 0) {
-            events.push({ type: 'duels', teamSide, priority: 5, icon: '⚔️', color: 'bg-teal-500', text: `${player.lastname} : ${duelsWon} duel(s) gagné(s)`, detail: `${duelsLost} perdu(s)` });
+            events.push({ type: 'duels', teamSide, priority: 5, icon: '⚔️', color: 'bg-accent-500', text: `${player.lastname} : ${duelsWon} duel(s) gagné(s)`, detail: `${duelsLost} perdu(s)` });
         }
     }
 
@@ -498,7 +498,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
 
         <!-- Navigation : équipe suivie, match précédent / suivant, accès direct -->
         <Card tone="muted" padding="sm" as="div" v-if="calendarTeam" class="flex flex-wrap items-center gap-2">
-            <div class="w-8 h-8 rounded-lg overflow-hidden bg-white border border-slate-200 shrink-0">
+            <div class="w-8 h-8 rounded-lg overflow-hidden bg-white border border-line shrink-0">
                 <TeamLogoImage v-if="teamLogoUrl(calendarTeam)" :src="teamLogoUrl(calendarTeam)" class="w-full h-full" alt=""/>
             </div>
             <select :value="calendarTeam.id" @change="onTeamChange($event.target.value)"
@@ -511,7 +511,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
 
             <div class="flex items-center gap-1 ml-auto">
                 <button type="button" :disabled="!prevMatch" @click="openMatch(prevMatch)"
-                        class="px-3 py-1.5 rounded-lg text-sm font-bold border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+                        class="px-3 py-1.5 rounded-lg text-sm font-bold border border-line-strong bg-white text-ink-soft hover:bg-surface-sunken disabled:opacity-40 disabled:cursor-not-allowed"
                         title="Match précédent">◀</button>
                 <select :value="selectedCalendarMatch?.id ?? ''" @change="onJump($event.target.value)"
                         aria-label="Aller au match"
@@ -520,7 +520,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                     <option v-for="m in playedMatches" :key="m.id" :value="m.id">{{ navLabel(m) }}</option>
                 </select>
                 <button type="button" :disabled="!nextMatch" @click="openMatch(nextMatch)"
-                        class="px-3 py-1.5 rounded-lg text-sm font-bold border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+                        class="px-3 py-1.5 rounded-lg text-sm font-bold border border-line-strong bg-white text-ink-soft hover:bg-surface-sunken disabled:opacity-40 disabled:cursor-not-allowed"
                         title="Match suivant">▶</button>
             </div>
         </Card>
@@ -528,39 +528,39 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
         <div v-if="selectedCalendarMatch && selectedCalendarMatchStats" class="flex flex-col gap-3">
             <!-- Résumé et navigation forment un seul en-tête. -->
             <div>
-            <div class="border border-b-0 border-slate-200 rounded-t-xl bg-slate-50 p-4 pb-3">
+            <div class="border border-b-0 border-line rounded-t-xl bg-surface-muted p-4 pb-3">
                 <div class="flex flex-wrap items-center justify-around gap-4">
 
                     <!-- Équipe domicile -->
                     <div class="flex flex-col items-center gap-1 flex-1">
-                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-slate-200">
+                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-line">
                             <TeamLogoImage loading="lazy" decoding="async" v-if="teamLogoUrl(teamById[selectedCalendarMatch.home_team_id])"
                                  :src="teamLogoUrl(teamById[selectedCalendarMatch.home_team_id])"
                                  class="w-full h-full" alt=""/>
                         </div>
-                        <div class="text-xs font-semibold text-slate-700 text-center truncate max-w-[80px]">
+                        <div class="text-xs font-semibold text-ink text-center truncate max-w-[80px]">
                             {{ teamById[selectedCalendarMatch?.home_team_id]?.name }}
                         </div>
                     </div>
 
                     <!-- Score -->
                     <div class="text-center shrink-0">
-                        <div class="text-3xl font-black text-slate-700">
+                        <div class="text-3xl font-black text-ink">
                             {{ selectedCalendarMatch.home_score }}
-                            <span class="text-slate-300 mx-1">-</span>
+                            <span class="text-ink-ghost mx-1">-</span>
                             {{ selectedCalendarMatch.away_score }}
                         </div>
-                        <div class="text-2xs text-slate-400 font-semibold mt-1">{{ roundTitle(selectedCalendarMatch) }}</div>
+                        <div class="text-2xs text-ink-faint font-semibold mt-1">{{ roundTitle(selectedCalendarMatch) }}</div>
                     </div>
 
                     <!-- Équipe extérieure -->
                     <div class="flex flex-col items-center gap-1 flex-1">
-                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-slate-200">
+                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-line">
                             <TeamLogoImage loading="lazy" decoding="async" v-if="teamLogoUrl(teamById[selectedCalendarMatch.away_team_id])"
                                  :src="teamLogoUrl(teamById[selectedCalendarMatch.away_team_id])"
                                  class="w-full h-full" alt=""/>
                         </div>
-                        <div class="text-xs font-semibold text-slate-700 text-center truncate max-w-[80px]">
+                        <div class="text-xs font-semibold text-ink text-center truncate max-w-[80px]">
                             {{ teamById[selectedCalendarMatch?.away_team_id]?.name }}
                         </div>
                     </div>
@@ -569,34 +569,34 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                 <!-- Buteurs -->
                 <div v-if="scorers.length" aria-label="Buteurs du match" class="mt-1 grid grid-cols-2 gap-6 text-[11px]">
                     <div class="text-right space-y-0.5">
-                        <div v-for="(g, i) in scorersBySide('home')" :key="'h' + i" class="text-slate-600">
-                            <span class="font-semibold">{{ g.name }}</span><span v-if="g.special" class="text-amber-600"> (spécial)</span>
-                            <span v-if="g.turn" class="text-slate-400"> T{{ g.turn }}</span> ⚽
+                        <div v-for="(g, i) in scorersBySide('home')" :key="'h' + i" class="text-ink-soft">
+                            <span class="font-semibold">{{ g.name }}</span><span v-if="g.special" class="text-warning-600"> (spécial)</span>
+                            <span v-if="g.turn" class="text-ink-faint"> T{{ g.turn }}</span> ⚽
                         </div>
                     </div>
                     <div class="space-y-0.5">
-                        <div v-for="(g, i) in scorersBySide('away')" :key="'a' + i" class="text-slate-600">
-                            ⚽ <span class="font-semibold">{{ g.name }}</span><span v-if="g.special" class="text-amber-600"> (spécial)</span>
-                            <span v-if="g.turn" class="text-slate-400"> T{{ g.turn }}</span>
+                        <div v-for="(g, i) in scorersBySide('away')" :key="'a' + i" class="text-ink-soft">
+                            ⚽ <span class="font-semibold">{{ g.name }}</span><span v-if="g.special" class="text-warning-600"> (spécial)</span>
+                            <span v-if="g.turn" class="text-ink-faint"> T{{ g.turn }}</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Homme du match + temps forts -->
-                <div v-if="manOfTheMatch || highlights.length" class="mt-3 pt-3 border-t border-slate-200 space-y-2">
+                <div v-if="manOfTheMatch || highlights.length" class="mt-3 pt-3 border-t border-line space-y-2">
                     <div v-if="manOfTheMatch" class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-                        <div class="w-7 h-7 rounded-full overflow-hidden bg-amber-100 ring-2 ring-amber-300 shrink-0">
+                        <div class="w-7 h-7 rounded-full overflow-hidden bg-warning-100 ring-2 ring-warning-300 shrink-0">
                             <PlayerPhoto v-if="manOfTheMatch.player" :src="playerPhotoUrl(manOfTheMatch.player)" class="w-full h-full object-cover" alt="" />
                         </div>
-                        <span class="font-bold text-amber-700 whitespace-nowrap">⭐ Homme du match :</span>
-                        <span class="font-semibold text-slate-700">{{ manOfTheMatch.name }}</span>
-                        <span v-if="manOfTheMatch.team" class="text-slate-400">({{ manOfTheMatch.team }})</span>
-                        <span v-if="manOfTheMatch.detail" class="text-slate-500">— {{ manOfTheMatch.detail }}</span>
+                        <span class="font-bold text-warning-700 whitespace-nowrap">⭐ Homme du match :</span>
+                        <span class="font-semibold text-ink">{{ manOfTheMatch.name }}</span>
+                        <span v-if="manOfTheMatch.team" class="text-ink-faint">({{ manOfTheMatch.team }})</span>
+                        <span v-if="manOfTheMatch.detail" class="text-ink-muted">— {{ manOfTheMatch.detail }}</span>
                     </div>
                     <div v-if="highlights.length" class="flex flex-wrap gap-1.5">
                         <span v-for="(h, i) in highlights" :key="i"
-                              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-slate-200 text-2xs font-semibold text-slate-600">
-                            {{ h.icon }} {{ h.text }}<span v-if="h.turn" class="text-slate-400">· T{{ h.turn }}</span>
+                              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-line text-2xs font-semibold text-ink-soft">
+                            {{ h.icon }} {{ h.text }}<span v-if="h.turn" class="text-ink-faint">· T{{ h.turn }}</span>
                         </span>
                     </div>
                 </div>
@@ -631,81 +631,81 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
         <!-- HOME -->
         <div>
             <div class="flex items-center gap-2 mb-3">
-                <div class="w-6 h-6 rounded overflow-hidden bg-slate-100 shrink-0">
+                <div class="w-6 h-6 rounded overflow-hidden bg-surface-sunken shrink-0">
                     <TeamLogoImage loading="lazy" decoding="async" v-if="teamLogoUrl(teamById[selectedCalendarMatch.home_team_id])"
                          :src="teamLogoUrl(teamById[selectedCalendarMatch.home_team_id])"
                          class="w-full h-full" alt=""/>
                 </div>
-                <span class="text-xs font-black text-slate-700">
+                <span class="text-xs font-black text-ink">
                         {{ teamById[selectedCalendarMatch.home_team_id]?.name }}
                     </span>
-                <span class="text-lg font-black text-emerald-600 ml-auto">
+                <span class="text-lg font-black text-positive-600 ml-auto">
                         {{ selectedCalendarMatch.home_score }}
                     </span>
             </div>
 
             <div v-if="homeTeamEvents.length" class="space-y-2">
                 <div v-for="(ev, i) in homeTeamEvents" :key="i"
-                     class="flex items-start gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200">
+                     class="flex items-start gap-2 p-2 rounded-lg bg-surface-muted border border-line">
                     <div class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] shrink-0"
                          :class="ev.color">
                         {{ ev.icon }}
                     </div>
                     <div class="min-w-0">
-                        <div class="text-xs font-semibold text-slate-700">{{ ev.text }}</div>
-                        <div v-if="ev.detail" class="text-2xs text-slate-400">{{ ev.detail }}</div>
+                        <div class="text-xs font-semibold text-ink">{{ ev.text }}</div>
+                        <div v-if="ev.detail" class="text-2xs text-ink-faint">{{ ev.detail }}</div>
                     </div>
                 </div>
             </div>
-            <p v-else class="text-xs text-slate-500 italic">Aucun événement notable.</p>
+            <p v-else class="text-xs text-ink-muted italic">Aucun événement notable.</p>
         </div>
 
         <!-- AWAY -->
         <div>
             <div class="flex items-center gap-2 mb-3">
-                <div class="w-6 h-6 rounded overflow-hidden bg-slate-100 shrink-0">
+                <div class="w-6 h-6 rounded overflow-hidden bg-surface-sunken shrink-0">
                     <TeamLogoImage loading="lazy" decoding="async" v-if="teamLogoUrl(teamById[selectedCalendarMatch.away_team_id])"
                          :src="teamLogoUrl(teamById[selectedCalendarMatch.away_team_id])"
                          class="w-full h-full" alt=""/>
                 </div>
-                <span class="text-xs font-black text-slate-700">
+                <span class="text-xs font-black text-ink">
                         {{ teamById[selectedCalendarMatch.away_team_id]?.name }}
                     </span>
-                <span class="text-lg font-black text-emerald-600 ml-auto">
+                <span class="text-lg font-black text-positive-600 ml-auto">
                         {{ selectedCalendarMatch.away_score }}
                     </span>
             </div>
 
             <div v-if="awayTeamEvents.length" class="space-y-2">
                 <div v-for="(ev, i) in awayTeamEvents" :key="i"
-                     class="flex items-start gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200">
+                     class="flex items-start gap-2 p-2 rounded-lg bg-surface-muted border border-line">
                     <div class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] shrink-0"
                          :class="ev.color">
                         {{ ev.icon }}
                     </div>
                     <div class="min-w-0">
-                        <div class="text-xs font-semibold text-slate-700">{{ ev.text }}</div>
-                        <div v-if="ev.detail" class="text-2xs text-slate-400">{{ ev.detail }}</div>
+                        <div class="text-xs font-semibold text-ink">{{ ev.text }}</div>
+                        <div v-if="ev.detail" class="text-2xs text-ink-faint">{{ ev.detail }}</div>
                     </div>
                 </div>
             </div>
-            <p v-else class="text-xs text-slate-500 italic">Aucun événement notable.</p>
+            <p v-else class="text-xs text-ink-muted italic">Aucun événement notable.</p>
         </div>
     </div>
 
     <!-- Stats équipe résumé -->
-    <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-center text-xs">
-        <div class="flex justify-around text-slate-500">
-            <div><div class="font-black text-slate-700">{{ selectedCalendarMatchStats?.teams?.home?.shots ?? 0 }}</div><div>Tirs</div></div>
-            <div><div class="font-black text-slate-700">{{ selectedCalendarMatchStats?.teams?.home?.passes ?? 0 }}</div><div>Passes</div></div>
-            <div><div class="font-black text-slate-700">{{ teamSaves('home') }}</div><div>Arrêts</div></div>
-            <div><div class="font-black text-slate-700">{{ selectedCalendarMatchStats?.teams?.home?.duelsWon ?? 0 }}</div><div>D+</div></div>
+    <div class="mt-4 pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-4 text-center text-xs">
+        <div class="flex justify-around text-ink-muted">
+            <div><div class="font-black text-ink">{{ selectedCalendarMatchStats?.teams?.home?.shots ?? 0 }}</div><div>Tirs</div></div>
+            <div><div class="font-black text-ink">{{ selectedCalendarMatchStats?.teams?.home?.passes ?? 0 }}</div><div>Passes</div></div>
+            <div><div class="font-black text-ink">{{ teamSaves('home') }}</div><div>Arrêts</div></div>
+            <div><div class="font-black text-ink">{{ selectedCalendarMatchStats?.teams?.home?.duelsWon ?? 0 }}</div><div>D+</div></div>
         </div>
-        <div class="flex justify-around text-slate-500">
-            <div><div class="font-black text-slate-700">{{ selectedCalendarMatchStats?.teams?.away?.shots ?? 0 }}</div><div>Tirs</div></div>
-            <div><div class="font-black text-slate-700">{{ selectedCalendarMatchStats?.teams?.away?.passes ?? 0 }}</div><div>Passes</div></div>
-            <div><div class="font-black text-slate-700">{{ teamSaves('away') }}</div><div>Arrêts</div></div>
-            <div><div class="font-black text-slate-700">{{ selectedCalendarMatchStats?.teams?.away?.duelsWon ?? 0 }}</div><div>D+</div></div>
+        <div class="flex justify-around text-ink-muted">
+            <div><div class="font-black text-ink">{{ selectedCalendarMatchStats?.teams?.away?.shots ?? 0 }}</div><div>Tirs</div></div>
+            <div><div class="font-black text-ink">{{ selectedCalendarMatchStats?.teams?.away?.passes ?? 0 }}</div><div>Passes</div></div>
+            <div><div class="font-black text-ink">{{ teamSaves('away') }}</div><div>Arrêts</div></div>
+            <div><div class="font-black text-ink">{{ selectedCalendarMatchStats?.teams?.away?.duelsWon ?? 0 }}</div><div>D+</div></div>
         </div>
     </div>
             </Card>
@@ -737,15 +737,15 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                     <SectionTitle>
                         Joueurs — {{ statsTeamName }}
                     </SectionTitle>
-                    <div class="flex rounded-lg overflow-hidden border border-slate-200 text-[11px] font-semibold">
+                    <div class="flex rounded-lg overflow-hidden border border-line text-[11px] font-semibold">
                         <button type="button" @click="selectedStatsTeam = 'home'"
                                 class="px-3 py-1 transition-all"
-                                :class="selectedStatsTeam === 'home' ? 'bg-teal-500 text-white' : 'bg-white text-slate-500 hover:bg-slate-50'">
+                                :class="selectedStatsTeam === 'home' ? 'bg-accent-500 text-white' : 'bg-white text-ink-muted hover:bg-surface-muted'">
                             {{ teamById[selectedCalendarMatch.home_team_id]?.name }}
                         </button>
                         <button type="button" @click="selectedStatsTeam = 'away'"
-                                class="px-3 py-1 transition-all border-l border-slate-300"
-                                :class="selectedStatsTeam === 'away' ? 'bg-teal-500 text-white' : 'bg-white text-slate-500 hover:bg-slate-50'">
+                                class="px-3 py-1 transition-all border-l border-line-strong"
+                                :class="selectedStatsTeam === 'away' ? 'bg-accent-500 text-white' : 'bg-white text-ink-muted hover:bg-surface-muted'">
                             {{ teamById[selectedCalendarMatch.away_team_id]?.name }}
                         </button>
                     </div>
@@ -761,9 +761,9 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
             <!-- ============================================ -->
             <!-- BLOC : Déroulé du match (action par action)  -->
             <!-- ============================================ -->
-            <div v-if="selectedCalendarEvents.length" v-show="detailTab === 'log'" ref="logSection" class="border border-slate-200 rounded-xl bg-slate-50 p-4 scroll-mt-2 shadow-card">
+            <div v-if="selectedCalendarEvents.length" v-show="detailTab === 'log'" ref="logSection" class="border border-line rounded-xl bg-surface-muted p-4 scroll-mt-2 shadow-card">
                 <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
-                    <h4 class="text-2xs font-bold text-slate-500 uppercase tracking-wider">
+                    <h4 class="text-2xs font-bold text-ink-muted uppercase tracking-wider">
                         📋 Déroulé du match (action par action)
                     </h4>
                     <div class="flex items-center gap-1.5">
@@ -771,12 +771,12 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                                 @click="logFilter = f.key"
                                 class="px-2 py-0.5 rounded-full text-2xs font-semibold border transition-all"
                                 :class="logFilter === f.key
-                                    ? 'bg-teal-500 text-white border-teal-600'
-                                    : 'bg-white text-slate-500 border-slate-300 hover:border-teal-300'">
+                                    ? 'bg-accent-500 text-white border-accent-600'
+                                    : 'bg-white text-ink-muted border-line-strong hover:border-accent-300'">
                             {{ f.label }} <span class="opacity-70">({{ logFilterCount(f.key) }})</span>
                         </button>
                         <button type="button" @click="newestFirst = !newestFirst"
-                                class="ml-1 px-2 py-0.5 rounded-full text-2xs font-semibold border border-slate-300 bg-white text-slate-500 hover:border-teal-300"
+                                class="ml-1 px-2 py-0.5 rounded-full text-2xs font-semibold border border-line-strong bg-white text-ink-muted hover:border-accent-300"
                                 title="Inverser l'ordre">
                             {{ newestFirst ? '↑ Plus récent d\'abord' : '↓ Chronologique' }}
                         </button>
@@ -786,17 +786,17 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                 <div class="space-y-1">
                     <div v-for="ev in filteredLogEvents" :key="ev.index"
                          class="flex items-start gap-2 px-2 py-1.5 rounded-lg text-[11px]"
-                         :class="[playLogRowClass(ev), diceBreakdown(ev) ? 'cursor-pointer hover:ring-1 hover:ring-teal-200' : '']"
+                         :class="[playLogRowClass(ev), diceBreakdown(ev) ? 'cursor-pointer hover:ring-1 hover:ring-accent-200' : '']"
                          :title="diceBreakdown(ev) ? 'Voir le détail des dés' : undefined"
                          @click="toggleEvent(ev)">
-                        <span class="shrink-0 font-mono text-3xs px-1 py-0.5 rounded bg-white/70 text-slate-500">
+                        <span class="shrink-0 font-mono text-3xs px-1 py-0.5 rounded bg-white/70 text-ink-muted">
                             T{{ String(ev.turn).padStart(2, '0') }}
                         </span>
                         <span v-if="ev.team" class="w-2 h-2 rounded-full mt-1 shrink-0"
                               :class="ev.team === 'internal' ? 'bg-blue-400' : 'bg-orange-400'"></span>
                         <span class="shrink-0">{{ playLogIcon(ev) }}</span>
                         <div class="min-w-0 flex-1">
-                            <div class="font-semibold text-slate-700 flex items-center gap-1.5 flex-wrap">
+                            <div class="font-semibold text-ink flex items-center gap-1.5 flex-wrap">
                                 <span>{{ ev.text }}</span>
                                 <span v-if="ev.score"
                                       class="px-1.5 py-0.5 rounded bg-slate-700 text-white text-2xs font-black tabular-nums">
@@ -807,17 +807,17 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                             <!-- Duel : acteurs structurés (logs récents) -->
                             <div v-if="ev.attacker || ev.defender" class="mt-1 flex items-center gap-1.5 flex-wrap">
                                 <span v-if="ev.attacker"
-                                      class="inline-flex items-center gap-1 pl-0.5 pr-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-2xs font-bold">
-                                    <span class="w-4 h-4 rounded-full overflow-hidden bg-emerald-200 shrink-0">
+                                      class="inline-flex items-center gap-1 pl-0.5 pr-1.5 py-0.5 rounded-full bg-positive-100 text-positive-700 text-2xs font-bold">
+                                    <span class="w-4 h-4 rounded-full overflow-hidden bg-positive-200 shrink-0">
                                         <PlayerPhoto :zoomable="false" v-if="eventPlayerPhoto(ev.attacker)" :src="eventPlayerPhoto(ev.attacker)" class="w-full h-full object-cover" alt=""/>
                                     </span>
                                     N°{{ ev.attacker.number ?? '?' }} {{ ev.attacker.name }}
                                     <span v-if="eventActionLabel(ev.action)" class="opacity-60 font-semibold">· {{ eventActionLabel(ev.action) }}</span>
                                 </span>
-                                <span v-if="ev.attacker && ev.defender" class="text-2xs text-slate-400">⚔️</span>
+                                <span v-if="ev.attacker && ev.defender" class="text-2xs text-ink-faint">⚔️</span>
                                 <span v-if="ev.defender"
-                                      class="inline-flex items-center gap-1 pl-0.5 pr-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-2xs font-bold">
-                                    <span class="w-4 h-4 rounded-full overflow-hidden bg-rose-200 shrink-0">
+                                      class="inline-flex items-center gap-1 pl-0.5 pr-1.5 py-0.5 rounded-full bg-danger-100 text-danger-700 text-2xs font-bold">
+                                    <span class="w-4 h-4 rounded-full overflow-hidden bg-danger-200 shrink-0">
                                         <PlayerPhoto :zoomable="false" v-if="eventPlayerPhoto(ev.defender)" :src="eventPlayerPhoto(ev.defender)" class="w-full h-full object-cover" alt=""/>
                                     </span>
                                     N°{{ ev.defender.number ?? '?' }} {{ ev.defender.name }}
@@ -831,31 +831,31 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                                           class="w-2 h-1 rounded-sm"
                                           :class="(ev.team === 'internal' ? z - 1 : 5 - z) === ev.zone
                                               ? (ev.team === 'internal' ? 'bg-blue-500' : 'bg-orange-500')
-                                              : 'bg-slate-200'"></span>
+                                              : 'bg-surface-strong'"></span>
                                 </span>
                             </div>
 
                             <!-- Fallback anciens matchs : détails texte -->
-                            <div v-else-if="ev.details?.length" class="text-2xs text-slate-400">
+                            <div v-else-if="ev.details?.length" class="text-2xs text-ink-faint">
                                 {{ ev.details.join(' · ') }}
                             </div>
 
                             <!-- Détail des dés (déplié au clic) -->
                             <div v-if="expandedEvent === ev.index && diceBreakdown(ev)"
                                  class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-2xs">
-                                <div class="rounded-md bg-emerald-50 border border-emerald-100 px-2 py-1">
-                                    <div class="font-bold text-emerald-700">Attaque {{ diceBreakdown(ev).attack.total }}</div>
-                                    <div class="text-emerald-700/80">base {{ diceBreakdown(ev).attack.base }}</div>
-                                    <div v-for="(a, i) in diceBreakdown(ev).attack.additions" :key="i" class="text-emerald-700/80">{{ a }}</div>
-                                    <div v-if="diceBreakdown(ev).attack.tired" class="text-rose-500">{{ diceBreakdown(ev).attack.tired }}</div>
+                                <div class="rounded-md bg-positive-50 border border-positive-100 px-2 py-1">
+                                    <div class="font-bold text-positive-700">Attaque {{ diceBreakdown(ev).attack.total }}</div>
+                                    <div class="text-positive-700/80">base {{ diceBreakdown(ev).attack.base }}</div>
+                                    <div v-for="(a, i) in diceBreakdown(ev).attack.additions" :key="i" class="text-positive-700/80">{{ a }}</div>
+                                    <div v-if="diceBreakdown(ev).attack.tired" class="text-danger-500">{{ diceBreakdown(ev).attack.tired }}</div>
                                 </div>
-                                <div class="rounded-md bg-rose-50 border border-rose-100 px-2 py-1">
-                                    <div class="font-bold text-rose-700">Défense {{ diceBreakdown(ev).defense.total }}</div>
-                                    <div class="text-rose-700/80">base {{ diceBreakdown(ev).defense.base }}</div>
-                                    <div v-for="(a, i) in diceBreakdown(ev).defense.additions" :key="i" class="text-rose-700/80">{{ a }}</div>
-                                    <div v-if="diceBreakdown(ev).defense.tired" class="text-rose-500">{{ diceBreakdown(ev).defense.tired }}</div>
+                                <div class="rounded-md bg-danger-50 border border-danger-100 px-2 py-1">
+                                    <div class="font-bold text-danger-700">Défense {{ diceBreakdown(ev).defense.total }}</div>
+                                    <div class="text-danger-700/80">base {{ diceBreakdown(ev).defense.base }}</div>
+                                    <div v-for="(a, i) in diceBreakdown(ev).defense.additions" :key="i" class="text-danger-700/80">{{ a }}</div>
+                                    <div v-if="diceBreakdown(ev).defense.tired" class="text-danger-500">{{ diceBreakdown(ev).defense.tired }}</div>
                                 </div>
-                                <div v-if="diceBreakdown(ev).winner" class="sm:col-span-2 text-slate-500">
+                                <div v-if="diceBreakdown(ev).winner" class="sm:col-span-2 text-ink-muted">
                                     → Avantage {{ diceBreakdown(ev).winner }} de {{ diceBreakdown(ev).diff }}
                                     <template v-if="diceBreakdown(ev).crit"> · critique ({{ diceBreakdown(ev).crit }})</template>
                                     <template v-if="diceBreakdown(ev).reroll"> · relance du capitaine</template>
@@ -863,7 +863,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                             </div>
                         </div>
                     </div>
-                    <p v-if="!filteredLogEvents.length" class="text-[11px] text-slate-500 italic text-center py-4">
+                    <p v-if="!filteredLogEvents.length" class="text-[11px] text-ink-muted italic text-center py-4">
                         Aucune action de ce type dans ce match.
                     </p>
                 </div>
@@ -871,7 +871,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
         </div>
 
         <!-- Chargement / aucun match -->
-        <div v-else class="min-h-[300px] flex items-center justify-center rounded-xl border border-dashed border-slate-200 text-slate-400 text-sm">
+        <div v-else class="min-h-[300px] flex items-center justify-center rounded-xl border border-dashed border-line text-ink-faint text-sm">
             <div v-if="loadingMatchId" class="text-center p-8">
                 <PixelLoader class="mx-auto mb-3" size="lg" />
                 <p>Chargement du match…</p>

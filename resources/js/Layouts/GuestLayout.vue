@@ -4,18 +4,18 @@
         <div class="w-full max-w-md">
             <!-- Carte formulaire -->
             <div
-                class="w-full bg-white rounded-xl border border-slate-200 shadow-lg px-6 py-6 md:px-8 md:py-8 text-slate-700"
+                class="w-full bg-white rounded-xl border border-line shadow-lg px-6 py-6 md:px-8 md:py-8 text-ink"
             >
                 <!-- Header : logo + lien retour -->
                 <div class="mb-4 flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <span class="font-semibold text-sm text-slate-700">
-                            Golden <span class="text-teal-500">Eleven</span>
+                        <span class="font-semibold text-sm text-ink">
+                            Golden <span class="text-accent-500">Eleven</span>
                         </span>
                     </div>
                     <Link
                         :href="route('welcome')"
-                        class="text-xs text-slate-500 hover:text-slate-700"
+                        class="text-xs text-ink-muted hover:text-ink"
                     >
                         ← Retour à l’accueil
                     </Link>

@@ -147,7 +147,7 @@ const hasStarters = computed(() => sides.value.some(s => s.starters.length));
                     <span class="text-sm font-black truncate" :class="s.side === 'home' ? 'text-blue-700' : 'text-orange-600'">
                         {{ s.side === 'home' ? '🏠' : '✈️' }} {{ s.name }}
                     </span>
-                    <span v-if="s.formation" class="text-[11px] font-bold text-slate-500 shrink-0">{{ s.formation }}</span>
+                    <span v-if="s.formation" class="text-[11px] font-bold text-ink-muted shrink-0">{{ s.formation }}</span>
                 </div>
 
                 <template v-for="block in [
@@ -161,26 +161,26 @@ const hasStarters = computed(() => sides.value.some(s => s.starters.length));
                                 class="w-full flex items-center gap-2 px-1.5 py-1 rounded-md text-left text-xs hover:bg-white transition-colors"
                                 :class="r.used ? '' : 'opacity-45'"
                                 title="Voir la fiche du joueur">
-                            <span class="w-5 text-right font-mono text-2xs text-slate-400 shrink-0">{{ r.p.number ?? '—' }}</span>
-                            <span class="w-5 h-5 rounded-full overflow-hidden bg-slate-200 shrink-0">
+                            <span class="w-5 text-right font-mono text-2xs text-ink-faint shrink-0">{{ r.p.number ?? '—' }}</span>
+                            <span class="w-5 h-5 rounded-full overflow-hidden bg-surface-strong shrink-0">
                                 <PlayerPhoto :src="playerPhotoUrl(r.p)" class="w-full h-full object-cover" alt="" />
                             </span>
-                            <span class="font-semibold text-slate-700 truncate">{{ r.p.lastname }}</span>
-                            <span v-if="r.captain" class="shrink-0 px-1 rounded bg-amber-400 text-3xs font-black text-slate-700" title="Capitaine">C</span>
+                            <span class="font-semibold text-ink truncate">{{ r.p.lastname }}</span>
+                            <span v-if="r.captain" class="shrink-0 px-1 rounded bg-warning-400 text-3xs font-black text-ink" title="Capitaine">C</span>
                             <span v-if="r.motm" class="shrink-0" title="Homme du match">⭐</span>
-                            <span class="shrink-0 text-3xs font-bold text-slate-400">{{ { GK: 'GK', DEF: 'DEF', MID: 'MIL', ATT: 'ATT' }[r.group] ?? '' }}</span>
+                            <span class="shrink-0 text-3xs font-bold text-ink-faint">{{ { GK: 'GK', DEF: 'DEF', MID: 'MIL', ATT: 'ATT' }[r.group] ?? '' }}</span>
 
-                            <span class="ml-auto flex flex-wrap justify-end items-center gap-1 text-2xs text-slate-500">
+                            <span class="ml-auto flex flex-wrap justify-end items-center gap-1 text-2xs text-ink-muted">
                                 <span v-for="(g, i) in r.goals" :key="'g' + i" class="whitespace-nowrap" :title="g.special ? 'But (geste spécial)' : 'But'">
-                                    ⚽<template v-if="g.turn"> T{{ g.turn }}</template><span v-if="g.special" class="text-amber-600">★</span>
+                                    ⚽<template v-if="g.turn"> T{{ g.turn }}</template><span v-if="g.special" class="text-warning-600">★</span>
                                 </span>
                                 <span v-for="(c, i) in r.cards" :key="'c' + i" class="whitespace-nowrap" :title="c.title">
                                     {{ c.icon }}<template v-if="c.turn"> T{{ c.turn }}</template>
                                 </span>
                                 <span v-if="r.injury" :title="`${r.injury.description ?? 'Blessure'} — ${r.injury.weeks_out} semaine(s)`">🤕</span>
                                 <span v-if="r.saves" class="text-violet-600 font-semibold" title="Arrêts">🧤 {{ r.saves }}</span>
-                                <span v-if="r.outTurn !== null" class="text-rose-500 whitespace-nowrap" title="Sorti">⬇ T{{ r.outTurn }}</span>
-                                <span v-if="r.inTurn !== null" class="text-emerald-600 whitespace-nowrap" title="Entré en jeu">⬆ T{{ r.inTurn }}</span>
+                                <span v-if="r.outTurn !== null" class="text-danger-500 whitespace-nowrap" title="Sorti">⬇ T{{ r.outTurn }}</span>
+                                <span v-if="r.inTurn !== null" class="text-positive-600 whitespace-nowrap" title="Entré en jeu">⬆ T{{ r.inTurn }}</span>
                                 <span v-if="!r.used" class="italic">non entré</span>
                             </span>
                         </button>
@@ -188,18 +188,18 @@ const hasStarters = computed(() => sides.value.some(s => s.starters.length));
                 </template>
 
                 <!-- Changements -->
-                <div v-if="s.subs.length" class="pt-2 border-t border-slate-200 space-y-0.5">
-                    <div v-for="(c, i) in s.subs" :key="i" class="text-[11px] text-slate-500">
-                        🔄 <span class="font-mono text-slate-400">T{{ c.turn }}</span>
-                        <span class="text-rose-500">{{ c.out }}</span> ➜ <span class="text-emerald-600">{{ c.in }}</span>
+                <div v-if="s.subs.length" class="pt-2 border-t border-line space-y-0.5">
+                    <div v-for="(c, i) in s.subs" :key="i" class="text-[11px] text-ink-muted">
+                        🔄 <span class="font-mono text-ink-faint">T{{ c.turn }}</span>
+                        <span class="text-danger-500">{{ c.out }}</span> ➜ <span class="text-positive-600">{{ c.in }}</span>
                     </div>
                 </div>
             </div>
         </div>
-        <p v-else class="text-xs text-slate-500 italic text-center py-6">
+        <p v-else class="text-xs text-ink-muted italic text-center py-6">
             La composition de ce match n'a pas été enregistrée.
         </p>
-        <p v-if="hasStarters && !stats.lineups" class="mt-3 text-2xs text-slate-500 italic">
+        <p v-if="hasStarters && !stats.lineups" class="mt-3 text-2xs text-ink-muted italic">
             Match antérieur à l'enregistrement des effectifs : les remplaçants sont ceux de l'effectif actuel.
         </p>
     </Card>

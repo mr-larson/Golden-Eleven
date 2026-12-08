@@ -35,14 +35,14 @@ const submit = () => {
     <GuestLayout>
         <Head title="Connexion" />
 
-        <h1 class="text-xl font-semibold text-slate-700 mb-1">
+        <h1 class="text-xl font-semibold text-ink mb-1">
             Connexion
         </h1>
-        <p class="text-xs text-slate-500 mb-4">
+        <p class="text-xs text-ink-muted mb-4">
             Connecte-toi pour reprendre ta partie ou en démarrer une nouvelle.
         </p>
 
-        <div v-if="status" class="mb-4 font-medium text-sm text-emerald-600">
+        <div v-if="status" class="mb-4 font-medium text-sm text-positive-600">
             {{ status }}
         </div>
 
@@ -57,7 +57,7 @@ const submit = () => {
             <div class="flex items-center justify-between mt-4">
                 <label class="flex items-center gap-2">
                     <Checkbox name="remember" v-model:checked="form.remember" />
-                    <span class="text-xs text-slate-600">
+                    <span class="text-xs text-ink-soft">
                         Se souvenir de moi
                     </span>
                 </label>
@@ -65,7 +65,7 @@ const submit = () => {
                 <Link
                     v-if="canResetPassword"
                     :href="route('password.request')"
-                    class="text-xs text-teal-600 hover:text-teal-700"
+                    class="text-xs text-accent-600 hover:text-accent-700"
                 >
                     Mot de passe oublié ?
                 </Link>
@@ -74,11 +74,11 @@ const submit = () => {
             <div class="mt-6 flex flex-col gap-3">
                 <AuthSubmitButton :processing="form.processing">Se connecter</AuthSubmitButton>
 
-                <p class="text-xs text-slate-600 text-center">
+                <p class="text-xs text-ink-soft text-center">
                     Pas encore de compte ?
                     <Link
                         :href="route('register')"
-                        class="text-teal-600 hover:text-teal-700 font-semibold"
+                        class="text-accent-600 hover:text-accent-700 font-semibold"
                     >
                         Créer un compte
 

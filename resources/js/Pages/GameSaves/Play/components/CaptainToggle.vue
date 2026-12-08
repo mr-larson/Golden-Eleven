@@ -10,8 +10,8 @@ defineEmits(['toggle']);
     <button type="button"
             class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all"
             :class="captain
-                ? 'bg-amber-400 text-white border-amber-500 hover:bg-amber-500'
-                : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-50'"
+                ? 'bg-warning-400 text-white border-warning-500 hover:bg-warning-500'
+                : 'bg-white text-ink-muted border-line-strong hover:bg-surface-muted'"
             :aria-pressed="captain"
             :title="captain ? 'Retirer le brassard' : 'Nommer capitaine'"
             @click="$emit('toggle')">

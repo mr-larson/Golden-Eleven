@@ -27,27 +27,27 @@ const { overallOf } = usePlayerUtils();
             <!-- Photo + overall -->
             <PlayerAvatar :player="player" size="lg" shape="rounded" show-flag white-background>
                 <div class="absolute -top-2 -right-2 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-[11px] font-black shadow"
-                     :class="overallOf(player)>=80?'bg-emerald-500 text-white':overallOf(player)>=65?'bg-teal-500 text-white':overallOf(player)>=50?'bg-amber-400 text-slate-700':'bg-slate-400 text-white'">
+                     :class="overallOf(player)>=80?'bg-positive-500 text-white':overallOf(player)>=65?'bg-accent-500 text-white':overallOf(player)>=50?'bg-warning-400 text-ink':'bg-slate-400 text-white'">
                     {{ overallOf(player) }}
                 </div>
             </PlayerAvatar>
 
             <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-start justify-between gap-2">
-                    <h3 class="text-base font-bold text-slate-700">{{ player.firstname }} {{ player.lastname }}</h3>
+                    <h3 class="text-base font-bold text-ink">{{ player.firstname }} {{ player.lastname }}</h3>
                     <div v-if="$slots['header-actions']" class="shrink-0"><slot name="header-actions" /></div>
                 </div>
 
                 <div v-if="showCaptainBadge && player.is_captain" class="flex items-center gap-1.5 mt-1">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-2xs font-bold uppercase tracking-wide">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-100 text-warning-700 text-2xs font-bold uppercase tracking-wide">
                         👑 Capitaine
                     </span>
-                    <span class="text-2xs text-slate-400">
+                    <span class="text-2xs text-ink-faint">
                         {{ player.captain_rerolls_remaining ?? 3 }} relances/match
                     </span>
                 </div>
 
-                <p class="text-xs text-slate-400 mt-0.5">
+                <p class="text-xs text-ink-faint mt-0.5">
                     <template v-if="subtitle != null">{{ subtitle }}</template>
                     <template v-else>{{ positionLabel(player.position) }} • {{ player.cost ?? 0 }} <GameBanknote /></template>
                 </p>

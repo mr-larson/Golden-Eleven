@@ -8,7 +8,7 @@
 
         <div class="p-4">
             <div class="flex justify-center">
-                <h1 class="text-3xl font-bold text-slate-600 mb-6">
+                <h1 class="text-3xl font-bold text-ink-soft mb-6">
                     Édition — {{ player.firstname }} {{ player.lastname }}
                 </h1>
             </div>

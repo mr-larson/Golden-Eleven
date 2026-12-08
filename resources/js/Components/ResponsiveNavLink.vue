@@ -14,8 +14,8 @@ const props = defineProps({
 
 const classes = computed(() =>
     props.active
-        ? 'block w-full pl-3 pr-4 py-2 border-l-4 border-teal-400 text-left text-base font-medium text-teal-700 bg-teal-50 focus:outline-none focus:text-teal-800 focus:bg-teal-100 focus:border-teal-700 transition duration-150 ease-in-out'
-        : 'block w-full pl-3 pr-4 py-2 border-l-4 border-transparent text-left text-base font-medium text-slate-600 hover:text-slate-700 hover:bg-slate-50 hover:border-slate-200 focus:outline-none focus:text-slate-700 focus:bg-slate-50 focus:border-slate-200 transition duration-150 ease-in-out'
+        ? 'block w-full pl-3 pr-4 py-2 border-l-4 border-accent-400 text-left text-base font-medium text-accent-700 bg-accent-50 focus:outline-none focus:text-accent-800 focus:bg-accent-100 focus:border-accent-700 transition duration-150 ease-in-out'
+        : 'block w-full pl-3 pr-4 py-2 border-l-4 border-transparent text-left text-base font-medium text-ink-soft hover:text-ink hover:bg-surface-muted hover:border-line focus:outline-none focus:text-ink focus:bg-surface-muted focus:border-line transition duration-150 ease-in-out'
 );
 </script>
 

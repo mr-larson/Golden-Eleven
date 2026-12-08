@@ -74,14 +74,14 @@ onBeforeUnmount(() => revokePreview());
             <div class="flex items-center min-w-0 w-full" :class="fullWidth ? '' : 'md:w-56'">
                 <button
                     type="button"
-                    class="shrink-0 px-3 py-1.5 rounded-l-full border border-slate-300 bg-white text-sm text-slate-700 hover:bg-white focus:outline-none focus:border-slate-300"
+                    class="shrink-0 px-3 py-1.5 rounded-l-full border border-line-strong bg-white text-sm text-ink hover:bg-white focus:outline-none focus:border-line-strong"
                     @click="openPicker"
                 >
                     Choisir
                 </button>
 
                 <div
-                    class="flex-1 px-3 py-1.5 rounded-r-full border border-l-0 border-slate-300 bg-white text-sm text-slate-600 truncate"
+                    class="flex-1 px-3 py-1.5 rounded-r-full border border-l-0 border-line-strong bg-white text-sm text-ink-soft truncate"
                     :title="selectedName || 'Aucun fichier choisi'"
                 >
                     {{ selectedName || 'Aucun fichier choisi' }}
@@ -89,7 +89,7 @@ onBeforeUnmount(() => revokePreview());
             </div>
 
             <!-- preview carré -->
-            <div v-if="!hidePreview" class="h-16 w-16 rounded border border-slate-200 bg-white overflow-hidden flex items-center justify-center">
+            <div v-if="!hidePreview" class="h-16 w-16 rounded border border-line bg-white overflow-hidden flex items-center justify-center">
                 <slot name="preview" :src="previewUrl || currentUrl">
                     <img
                         v-if="previewUrl || currentUrl"
@@ -98,7 +98,7 @@ onBeforeUnmount(() => revokePreview());
                         :alt="alt"
                     />
                 </slot>
-                <span v-if="!(previewUrl || currentUrl)" class="text-xs text-slate-400">{{ emptyLabel }}</span>
+                <span v-if="!(previewUrl || currentUrl)" class="text-xs text-ink-faint">{{ emptyLabel }}</span>
             </div>
 
             <slot name="actions" />

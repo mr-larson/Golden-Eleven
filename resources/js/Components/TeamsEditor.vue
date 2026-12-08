@@ -41,7 +41,7 @@
                 <template #item="{ item }">
                     <TeamLogo :team="item" />
                     <span class="flex-1 truncate text-sm font-medium">{{ item.name }}</span>
-                    <span v-if="item.eleven" class="text-2xs font-semibold tabular-nums text-slate-500 shrink-0">{{ Number(item.eleven.ovr).toFixed(1) }}</span>
+                    <span v-if="item.eleven" class="text-2xs font-semibold tabular-nums text-ink-muted shrink-0">{{ Number(item.eleven.ovr).toFixed(1) }}</span>
                 </template>
 
                 <template #badges>
@@ -54,7 +54,7 @@
                 <Card v-if="activePanel !== 'team' && !editor.creating.value" as="div" class="sm:p-6">
  
                     <div v-if="activePanel === 'players'" class="mb-4">
-                        <button type="button" class="rounded-full bg-teal-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-600" @click="addingPlayer = !addingPlayer">
+                        <button type="button" class="rounded-full bg-accent-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-600" @click="addingPlayer = !addingPlayer">
                             {{ addingPlayer ? 'Fermer' : '+ Ajouter un joueur' }}
                         </button>
                     </div>
@@ -71,10 +71,10 @@
                 <Card v-show="activePanel === 'team' || editor.creating.value" as="div" class="sm:p-6">
                     <template v-if="!editor.creating.value">
                         <PlayerStatsPreview v-if="eleven" :stats="eleven.stats" :player-id="form.id" />
-                        <p v-if="eleven" class="-mt-2 mb-4 text-[11px] text-slate-400">
+                        <p v-if="eleven" class="-mt-2 mb-4 text-[11px] text-ink-faint">
                             Moyenne par stat des {{ eleven.size }} titulaires que l'IA aligne (OVR {{ Number(eleven.ovr).toFixed(1) }}).
                         </p>
-                        <p v-else class="mb-4 text-sm text-slate-400">
+                        <p v-else class="mb-4 text-sm text-ink-faint">
                             Pas assez de joueurs sous contrat pour aligner un onze : pas de statistiques à afficher.
                         </p>
                     </template>

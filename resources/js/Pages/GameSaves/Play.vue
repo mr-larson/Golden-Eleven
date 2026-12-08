@@ -604,15 +604,15 @@ const saveGame = () => {
             <!-- Hot-seat multi-manager : indicateur de tour -->
             <div v-if="hotSeat" class="max-w-3xl w-full mx-auto mb-4 shrink-0">
                 <Card tone="teal" padding="none" as="div" class="flex items-center gap-3 px-4 py-2.5">
-                    <span class="text-xs font-bold text-teal-600 uppercase tracking-wider shrink-0">Hot-seat</span>
+                    <span class="text-xs font-bold text-accent-600 uppercase tracking-wider shrink-0">Hot-seat</span>
                     <div class="flex items-center gap-2 flex-wrap">
                         <span v-for="p in hotSeat.players" :key="p.game_team_id"
                               class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all"
                               :class="p.is_active
-                                  ? 'bg-teal-500 text-white border-teal-600 shadow-sm'
-                                  : 'bg-white text-slate-500 border-slate-200'">
+                                  ? 'bg-accent-500 text-white border-accent-600 shadow-sm'
+                                  : 'bg-white text-ink-muted border-line'">
                             <span class="w-4 h-4 rounded-full flex items-center justify-center text-2xs font-black"
-                                  :class="p.is_active ? 'bg-white/90 text-teal-700' : 'bg-slate-100 text-slate-400'">
+                                  :class="p.is_active ? 'bg-white/90 text-accent-700' : 'bg-surface-sunken text-ink-faint'">
                                 {{ p.seat }}
                             </span>
                             {{ p.name }}
@@ -637,7 +637,7 @@ const saveGame = () => {
                 </div>
 
                 <!-- Carte principale -->
-                <div class="flex-1 min-w-0 min-h-0 p-3 sm:p-4 border border-slate-200 rounded-xl shadow-[0_3px_12px_rgba(15,23,42,0.08)] min-[1400px]:mx-6 bg-white flex flex-col overflow-hidden">
+                <div class="flex-1 min-w-0 min-h-0 p-3 sm:p-4 border border-line rounded-xl shadow-[0_3px_12px_rgba(15,23,42,0.08)] min-[1400px]:mx-6 bg-white flex flex-col overflow-hidden">
 
                     <!-- Onglets -->
                     <div class="-mx-3 -mt-3 sm:-mx-4 sm:-mt-4 mb-4 shrink-0">

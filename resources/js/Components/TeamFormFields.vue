@@ -32,7 +32,7 @@ const selectClass = ['mt-1 w-full', fieldClass()];
 
 const containerClass = computed(() => (props.layout === 'grid'
     ? 'grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4'
-    : 'flex flex-col md:grid lg:grid-cols-2 gap-4 text-slate-700'));
+    : 'flex flex-col md:grid lg:grid-cols-2 gap-4 text-ink'));
 </script>
 
 <template>
@@ -86,7 +86,7 @@ const containerClass = computed(() => (props.layout === 'grid'
                     <button
                         v-if="logoUrl"
                         type="button"
-                        class="px-3 py-1.5 rounded-full border border-rose-300 bg-rose-50 text-sm text-rose-700 hover:bg-rose-100"
+                        class="px-3 py-1.5 rounded-full border border-danger-300 bg-danger-50 text-sm text-danger-700 hover:bg-danger-100"
                         @click="emit('remove-logo')"
                     >
                         Supprimer

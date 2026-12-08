@@ -21,9 +21,9 @@ const emit = defineEmits(['player-click', 'drag-start', 'drag-over', 'drop-on', 
 const { playerPhotoUrl, positionGroup } = usePlayerUtils();
 
 const FIT_RING = {
-    primary:   'ring-4 ring-emerald-400',
-    secondary: 'ring-4 ring-amber-300',
-    off:       'ring-2 ring-rose-400/70',
+    primary:   'ring-4 ring-positive-400',
+    secondary: 'ring-4 ring-warning-300',
+    off:       'ring-2 ring-danger-400/70',
 };
 const fitOf = (p) => (props.pickFit && !props.isPickedUp(p) ? props.pickFit(p) : null);
 
@@ -31,10 +31,10 @@ const statusOf   = (p) => (props.playerStatus ? props.playerStatus(p) : null);
 </script>
 
 <template>
-    <div class="h-[280px] border border-slate-200 rounded-xl bg-slate-100 overflow-hidden flex flex-col shadow-card">
-        <div class="px-3 py-1.5 bg-slate-200/60 border-b border-slate-200 flex items-center justify-between shrink-0">
-            <h4 class="text-2xs font-bold text-slate-500 uppercase tracking-wider">Banc</h4>
-            <span class="text-2xs font-bold text-slate-400">{{ substitutes.length }}</span>
+    <div class="h-[280px] border border-line rounded-xl bg-surface-sunken overflow-hidden flex flex-col shadow-card">
+        <div class="px-3 py-1.5 bg-surface-strong/60 border-b border-line flex items-center justify-between shrink-0">
+            <h4 class="text-2xs font-bold text-ink-muted uppercase tracking-wider">Banc</h4>
+            <span class="text-2xs font-bold text-ink-faint">{{ substitutes.length }}</span>
         </div>
 
         <div class="flex-1 overflow-y-auto p-2">
@@ -62,10 +62,10 @@ const statusOf   = (p) => (props.playerStatus ? props.playerStatus(p) : null);
                         <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center overflow-hidden shadow-md transition-all bg-slate-400"
                              :class="[
                                 isPickedUp(p)
-                                    ? 'border-amber-300 ring-4 ring-amber-300/60 animate-pulse'
+                                    ? 'border-warning-300 ring-4 ring-warning-300/60 animate-pulse'
                                     : fitOf(p) ? ['border-white', FIT_RING[fitOf(p)]]
                                     : selectedId === p.id
-                                        ? 'border-teal-400 ring-2 ring-teal-300'
+                                        ? 'border-accent-400 ring-2 ring-accent-300'
                                         : 'border-white/70'
                              ]">
                             <PlayerPhoto :zoomable="false" v-if="playerPhotoUrl(p)" :src="playerPhotoUrl(p)" class="w-full h-full object-cover pointer-events-none" alt=""/>
@@ -73,10 +73,10 @@ const statusOf   = (p) => (props.playerStatus ? props.playerStatus(p) : null);
                         </div>
                         <div class="mt-0.5 px-1 rounded text-3xs font-semibold leading-tight text-center max-w-[56px] truncate pointer-events-none"
                              :class="isPickedUp(p)
-                                ? 'bg-amber-300 text-slate-700'
+                                ? 'bg-warning-300 text-ink'
                                 : selectedId === p.id
-                                    ? 'bg-teal-300 text-slate-700'
-                                    : 'bg-slate-300 text-slate-700'">
+                                    ? 'bg-accent-300 text-ink'
+                                    : 'bg-slate-300 text-ink'">
                             {{ p.lastname }}
                         </div>
                         <div class="mt-0.5 flex items-center gap-1 pointer-events-none">
@@ -89,7 +89,7 @@ const statusOf   = (p) => (props.playerStatus ? props.playerStatus(p) : null);
                     </div>
                 </div>
             </div>
-            <p v-else class="text-2xs text-slate-500 text-center py-4 italic">
+            <p v-else class="text-2xs text-ink-muted text-center py-4 italic">
                 Aucun remplaçant
             </p>
         </div>

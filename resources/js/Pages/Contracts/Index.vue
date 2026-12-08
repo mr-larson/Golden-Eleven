@@ -53,17 +53,17 @@
                     <TeamLogo :team="{ name: item.team_name, logo_path: item.team_logo_path }" />
                     <span class="flex-1 min-w-0">
                         <span class="block truncate text-sm font-medium">{{ item.player_name ?? 'Joueur supprimé' }}</span>
-                        <span class="block truncate text-[11px]" :class="selected ? 'text-white/70' : 'text-slate-400'">
+                        <span class="block truncate text-[11px]" :class="selected ? 'text-white/70' : 'text-ink-faint'">
                             {{ item.team_name ?? 'Équipe supprimée' }}
                         </span>
                     </span>
                     <span v-if="item.player_ovr" class="text-2xs font-semibold tabular-nums shrink-0"
-                          :class="selected ? 'text-white/70' : 'text-slate-500'">{{ Number(item.player_ovr).toFixed(1) }}</span>
+                          :class="selected ? 'text-white/70' : 'text-ink-muted'">{{ Number(item.player_ovr).toFixed(1) }}</span>
                 </template>
 
                 <template #badges>
                     <span v-if="!editor.creating.value" class="text-2xs font-bold px-2 py-0.5 rounded-full"
-                          :class="remaining > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'">
+                          :class="remaining > 0 ? 'bg-positive-50 text-positive-700' : 'bg-danger-50 text-danger-700'">
                         {{ remaining }} match{{ remaining > 1 ? 's' : '' }} restant{{ remaining > 1 ? 's' : '' }}
                     </span>
                 </template>
@@ -88,21 +88,21 @@
                             <div>
                                 <InputLabel for="salary" value="Salaire (billets / match)" />
                                 <InlineEdit v-if="!editor.creating.value" v-model="form.salary" type="number" :min="0"
-                                            label="Salaire (billets / match)" class="mt-1 block w-full rounded-md border border-transparent px-3 py-2 text-sm hover:border-slate-300 hover:bg-white" @commit="submit" />
+                                            label="Salaire (billets / match)" class="mt-1 block w-full rounded-md border border-transparent px-3 py-2 text-sm hover:border-line-strong hover:bg-white" @commit="submit" />
                                 <InputText v-else id="salary" type="number" min="0" v-model.number="form.salary" class="mt-1" />
                                 <InputError class="mt-1" :message="form.errors.salary" />
                             </div>
                             <div>
                                 <InputLabel for="matches_total" value="Durée (matchs)" />
                                 <InlineEdit v-if="!editor.creating.value" v-model="form.matches_total" type="number" :min="1"
-                                            label="Durée (matchs)" class="mt-1 block w-full rounded-md border border-transparent px-3 py-2 text-sm hover:border-slate-300 hover:bg-white" @commit="submit" />
+                                            label="Durée (matchs)" class="mt-1 block w-full rounded-md border border-transparent px-3 py-2 text-sm hover:border-line-strong hover:bg-white" @commit="submit" />
                                 <InputText v-else id="matches_total" type="number" min="1" v-model.number="form.matches_total" class="mt-1" />
                                 <InputError class="mt-1" :message="form.errors.matches_total" />
                             </div>
                             <div>
                                 <InputLabel for="matches_played" value="Matchs joués" />
                                 <InlineEdit v-if="!editor.creating.value" v-model="form.matches_played" type="number" :min="0"
-                                            label="Matchs joués" class="mt-1 block w-full rounded-md border border-transparent px-3 py-2 text-sm hover:border-slate-300 hover:bg-white" @commit="submit" />
+                                            label="Matchs joués" class="mt-1 block w-full rounded-md border border-transparent px-3 py-2 text-sm hover:border-line-strong hover:bg-white" @commit="submit" />
                                 <!-- Un nouveau contrat démarre toujours à 0 match joué (forcé côté serveur). -->
                                 <InputText v-else id="matches_played" type="number" min="0" v-model.number="form.matches_played"
                                        :disabled="editor.creating.value" class="mt-1" />

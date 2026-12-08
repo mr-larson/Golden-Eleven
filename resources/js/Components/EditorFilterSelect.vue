@@ -12,13 +12,13 @@ const props = defineProps({
 });
 const active = computed(() => props.highlight && props.modelValue !== 'ALL');
 defineEmits(['update:modelValue']);
-const field = fieldClass({ size: 'sm', border: 'border-slate-300' });
+const field = fieldClass({ size: 'sm', border: 'border-line-strong' });
 </script>
 
 <template>
-    <label class="text-xs text-slate-500 xl:min-w-0 xl:shrink">
+    <label class="text-xs text-ink-muted xl:min-w-0 xl:shrink">
         <span class="sr-only">{{ label }}</span>
-        <select :value="modelValue" class="block w-full max-w-[9.5rem]" :class="[field, active ? '!border-teal-500 !bg-teal-50 !text-teal-800 font-semibold' : '']"
+        <select :value="modelValue" class="block w-full max-w-[9.5rem]" :class="[field, active ? '!border-accent-500 !bg-accent-50 !text-accent-800 font-semibold' : '']"
                 @change="$emit('update:modelValue', $event.target.value)">
             <slot />
         </select>

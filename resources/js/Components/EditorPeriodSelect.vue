@@ -7,7 +7,7 @@ import { fieldClass } from '@ui/fieldStyles';
 defineProps({ period: { type: String, required: true } });
 
 const PERIODS = Object.entries(PERIOD_META).map(([key, p]) => ({ key, label: p.label }));
-const field = fieldClass({ size: 'sm', border: 'border-slate-300' });
+const field = fieldClass({ size: 'sm', border: 'border-line-strong' });
 
 // Recharge l'écran courant sur la période choisie (le choix est mémorisé en session côté serveur).
 function changePeriod(event) {
@@ -16,7 +16,7 @@ function changePeriod(event) {
 </script>
 
 <template>
-    <label class="text-xs text-slate-500 xl:min-w-0 xl:shrink">
+    <label class="text-xs text-ink-muted xl:min-w-0 xl:shrink">
         <span class="sr-only">Période de la base</span>
         <select :value="period" class="block w-full max-w-[9.5rem]" :class="field" @change="changePeriod">
             <option v-for="p in PERIODS" :key="p.key" :value="p.key">{{ p.label }}</option>

@@ -19,14 +19,14 @@ defineProps({
         <TeamLogo :team="team" size="2xl" shape="rounded" fallback="stadium" />
         <!-- Texte -->
         <div class="min-w-0 flex flex-col gap-1">
-            <h3 class="text-base font-bold text-slate-700 truncate">{{ team?.name ?? '—' }}</h3>
-            <p v-if="rank" class="text-xs text-slate-500">
+            <h3 class="text-base font-bold text-ink truncate">{{ team?.name ?? '—' }}</h3>
+            <p v-if="rank" class="text-xs text-ink-muted">
                 {{ rank }}<sup>e</sup> / {{ total }} &nbsp;•&nbsp; {{ budget ?? 0 }} <GameBanknote />
             </p>
-            <p v-if="averageOverall !== null" class="text-xs text-slate-500">
-                Note d’équipe <strong class="tabular-nums text-slate-700">{{ averageOverall }}</strong>
+            <p v-if="averageOverall !== null" class="text-xs text-ink-muted">
+                Note d’équipe <strong class="tabular-nums text-ink">{{ averageOverall }}</strong>
             </p>
-            <p v-if="team?.description" class="text-xs text-slate-500 leading-relaxed line-clamp-3">
+            <p v-if="team?.description" class="text-xs text-ink-muted leading-relaxed line-clamp-3">
                 {{ team.description }}
             </p>
             <TeamStyleBadges :team="team" size="sm" />

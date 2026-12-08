@@ -7,30 +7,30 @@
             <H2>Choix de l'équipe</H2>
         </template>
 
-        <div class="min-h-full bg-slate-50 p-3 sm:p-6">
+        <div class="min-h-full bg-surface-muted p-3 sm:p-6">
 
             <!-- Header -->
             <div class="max-w-7xl mx-auto mb-6">
-                <p v-if="startForm.errors.setup_token" role="alert" class="mb-3 text-sm text-rose-600">
+                <p v-if="startForm.errors.setup_token" role="alert" class="mb-3 text-sm text-danger-600">
                     {{ startForm.errors.setup_token }}
                 </p>
-                <p v-if="startForm.errors.game_save" role="alert" class="mb-3 text-sm text-rose-600">
+                <p v-if="startForm.errors.game_save" role="alert" class="mb-3 text-sm text-danger-600">
                     {{ startForm.errors.game_save }}
                 </p>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <p class="text-sm text-slate-400">
-                            Partie : <span class="font-semibold text-slate-600">{{ label || 'Sans nom' }}</span>
+                        <p class="text-sm text-ink-faint">
+                            Partie : <span class="font-semibold text-ink-soft">{{ label || 'Sans nom' }}</span>
                             &nbsp;•&nbsp;
-                            <span v-if="periodPackage" class="font-semibold text-teal-600">📦 {{ periodPackage.name }}</span>
-                            <span v-else>Période : <span class="font-semibold text-slate-600">{{ periodLabel(period) }}</span></span>
+                            <span v-if="periodPackage" class="font-semibold text-accent-600">📦 {{ periodPackage.name }}</span>
+                            <span v-else>Période : <span class="font-semibold text-ink-soft">{{ periodLabel(period) }}</span></span>
                             &nbsp;•&nbsp;
-                            <span v-if="gameMode === 'draft'" class="font-semibold text-amber-600">🎯 Mode Draft</span>
-                            <span v-else class="font-semibold text-teal-600">🏟️ Effectifs pré-faits</span>
+                            <span v-if="gameMode === 'draft'" class="font-semibold text-warning-600">🎯 Mode Draft</span>
+                            <span v-else class="font-semibold text-accent-600">🏟️ Effectifs pré-faits</span>
                         </p>
                     </div>
                     <Link :href="route('mainMenu')"
-                          class="px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all">
+                          class="px-4 py-2 rounded-full text-sm font-semibold border border-line bg-white text-ink-soft hover:bg-surface-muted transition-all">
                         ← Retour
                     </Link>
                 </div>
@@ -44,18 +44,18 @@
                                    unit="équipe(s)" empty-text="Aucune équipe" @select="selectTeam">
                         <template #item="{ item: team }">
                             <span v-if="isPicked(team)" title="Adversaire imposé" aria-label="Adversaire imposé"
-                                  class="shrink-0 w-4 h-4 rounded bg-amber-500 text-white flex items-center justify-center text-[10px] font-black leading-none">✓</span>
-                            <div class="w-7 h-7 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200 flex items-center justify-center">
+                                  class="shrink-0 w-4 h-4 rounded bg-warning-500 text-white flex items-center justify-center text-[10px] font-black leading-none">✓</span>
+                            <div class="w-7 h-7 rounded-lg overflow-hidden shrink-0 bg-surface-sunken border border-line flex items-center justify-center">
                                 <TeamLogoImage loading="lazy" decoding="async" v-if="teamLogoUrl(team)" :src="teamLogoUrl(team)" class="w-full h-full" alt=""/>
-                                <span v-else class="text-[8px] text-slate-400">—</span>
+                                <span v-else class="text-[8px] text-ink-faint">—</span>
                             </div>
                             <span class="truncate">{{ team.name }}</span>
                             <span v-if="teamNote(team) != null"
                                   class="ml-auto shrink-0 px-1.5 py-0.5 rounded-md text-2xs font-black tabular-nums"
-                                  :class="isHumanTeam(team) ? 'bg-white/90 text-teal-700' : 'bg-slate-100 text-slate-600'"
+                                  :class="isHumanTeam(team) ? 'bg-white/90 text-accent-700' : 'bg-surface-sunken text-ink-soft'"
                                   title="Note d'équipe (niveau du onze, moral, endurance)">{{ teamNote(team) }}</span>
                             <span v-if="isHumanTeam(team)"
-                                  class="shrink-0 w-5 h-5 rounded-full bg-white/90 text-teal-700 text-2xs font-black flex items-center justify-center"
+                                  class="shrink-0 w-5 h-5 rounded-full bg-white/90 text-accent-700 text-2xs font-black flex items-center justify-center"
                                   :class="teamNote(team) == null ? 'ml-auto' : ''">
                                 {{ seatOf(team) }}
                             </span>
@@ -85,8 +85,8 @@
 
                             <!-- Info draft (draft uniquement) -->
                             <Card tone="amber" as="div" v-if="gameMode === 'draft'">
-                                <h4 class="text-2xs font-bold text-amber-600 uppercase tracking-wider mb-2">🎯 Mode Draft</h4>
-                                <div class="space-y-2 text-xs text-amber-700">
+                                <h4 class="text-2xs font-bold text-warning-600 uppercase tracking-wider mb-2">🎯 Mode Draft</h4>
+                                <div class="space-y-2 text-xs text-warning-700">
                                     <p>L'équipe démarre <span class="font-bold">sans joueur</span>. Tu construiras ton effectif lors du draft.</p>
                                     <p>Chaque équipe humaine reçoit <span class="font-bold">{{ draftBudget }} <GameBanknote /></span> pour la draft. Chaque équipe IA reçoit <span class="font-bold">{{ aiDraftBudget }} <GameBanknote /></span>.</p>
                                     <p>Ordre de pioche : <span class="font-bold">aléatoire</span> (tirage au sort).</p>
@@ -101,7 +101,7 @@
                                               :next-label="(gameMode === 'draft' ? '🎯 Lancer le draft' : '▶ Lancer la partie') + ' →'"
                                               @main="setMainTeam(selectedTeam)" @toggle-human="toggleHumanTeam(selectedTeam)"
                                               @toggle-imposed="toggleParticipant(selectedTeam)" @next="startWithTeam" />
-                            <p class="text-[11px] text-slate-500 text-center leading-snug">
+                            <p class="text-[11px] text-ink-muted text-center leading-snug">
                                 Chaque équipe pilotée est confiée à un manager humain ; les autres sont gérées par l'IA. Les joueurs jouent à tour de rôle sur cet écran.
                             </p>
 
@@ -110,15 +110,15 @@
                                                 empty-text="Aucune équipe pilotée pour l'instant : choisis une équipe à gauche puis clique sur « Jouer avec »."
                                                 @remove="removeHumanTeam($event.team)">
                                 <template #icon="{ manager }">
-                                    <div class="w-6 h-6 rounded-md overflow-hidden bg-white border border-slate-200 shrink-0 flex items-center justify-center">
+                                    <div class="w-6 h-6 rounded-md overflow-hidden bg-white border border-line shrink-0 flex items-center justify-center">
                                         <TeamLogoImage loading="lazy" decoding="async" v-if="teamLogoUrl(manager.team)" :src="teamLogoUrl(manager.team)" class="w-full h-full" alt=""/>
-                                        <span v-else class="text-[8px] text-slate-400">—</span>
+                                        <span v-else class="text-[8px] text-ink-faint">—</span>
                                     </div>
                                 </template>
-                                <p v-if="humanTeams.length" class="mb-2 text-center text-xs font-semibold text-slate-600">
+                                <p v-if="humanTeams.length" class="mb-2 text-center text-xs font-semibold text-ink-soft">
                                     {{ launchRecap }}
                                 </p>
-                                <p v-if="participantCount" class="mb-2 text-center text-xs font-semibold text-teal-600">
+                                <p v-if="participantCount" class="mb-2 text-center text-xs font-semibold text-accent-600">
                                     🎲 {{ participantTotal }} club(s) choisi(s) · les {{ participantCount - participantTotal }} autres sont tirés au sort (impose des clubs avec le bouton orange)
                                 </p>
                             </HumanManagersPanel>
@@ -129,7 +129,7 @@
 
                             <!-- Mode prebuilt : effectif complet -->
                             <template v-if="gameMode !== 'draft'">
-                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 shrink-0">
+                                <h3 class="text-xs font-bold text-ink-faint uppercase tracking-wider mb-3 shrink-0">
                                     Effectif — {{ roster.length }} joueur(s)
                                 </h3>
 
@@ -138,15 +138,15 @@
 
                             <!-- Mode draft : explications + identité -->
                             <template v-else>
-                                <h3 class="text-xs font-bold text-amber-500 uppercase tracking-wider mb-4">
+                                <h3 class="text-xs font-bold text-warning-500 uppercase tracking-wider mb-4">
                                     🎯 Identité de {{ selectedTeam.name }}
                                 </h3>
 
                                 <div class="space-y-4">
                                     <!-- Style tactique -->
-                                    <div class="border border-slate-200 rounded-xl bg-slate-50 p-4">
+                                    <div class="border border-line rounded-xl bg-surface-muted p-4">
                                         <SectionTitle class="mb-2">Style tactique</SectionTitle>
-                                        <p class="text-sm text-slate-700">
+                                        <p class="text-sm text-ink">
                                             Cette équipe jouera avec un style
                                             <span class="font-bold">{{ styleLabel(selectedTeam.tactical_style) }}</span>.
                                             L'IA adaptera ses actions en match, son entraînement et sa stratégie selon ce profil.
@@ -154,9 +154,9 @@
                                     </div>
 
                                     <!-- Philosophie -->
-                                    <div class="border border-slate-200 rounded-xl bg-slate-50 p-4">
+                                    <div class="border border-line rounded-xl bg-surface-muted p-4">
                                         <SectionTitle class="mb-2">Philosophie de gestion</SectionTitle>
-                                        <p class="text-sm text-slate-700">
+                                        <p class="text-sm text-ink">
                                             Approche
                                             <span class="font-bold">{{ philosophyLabel(selectedTeam.management_philosophy) }}</span> :
                                             {{ philosophyDescription(selectedTeam.management_philosophy) }}
@@ -164,23 +164,23 @@
                                     </div>
 
                                     <!-- Règles du draft -->
-                                    <div class="border border-amber-100 rounded-xl bg-amber-50/50 p-4">
-                                        <h4 class="text-2xs font-bold text-amber-500 uppercase tracking-wider mb-3">Comment ça marche</h4>
-                                        <div class="space-y-2 text-xs text-slate-600">
+                                    <div class="border border-warning-100 rounded-xl bg-warning-50/50 p-4">
+                                        <h4 class="text-2xs font-bold text-warning-500 uppercase tracking-wider mb-3">Comment ça marche</h4>
+                                        <div class="space-y-2 text-xs text-ink-soft">
                                             <div class="flex items-start gap-2">
-                                                <span class="text-amber-500 font-bold shrink-0">1.</span>
+                                                <span class="text-warning-500 font-bold shrink-0">1.</span>
                                                 <p>L'ordre de pioche est tiré au sort entre les {{ participantTotal }} équipes.</p>
                                             </div>
                                             <div class="flex items-start gap-2">
-                                                <span class="text-amber-500 font-bold shrink-0">2.</span>
+                                                <span class="text-warning-500 font-bold shrink-0">2.</span>
                                                 <p>Chaque équipe pioche <span class="font-bold">1 joueur par tour</span>, puis on passe à la suivante.</p>
                                             </div>
                                             <div class="flex items-start gap-2">
-                                                <span class="text-amber-500 font-bold shrink-0">3.</span>
+                                                <span class="text-warning-500 font-bold shrink-0">3.</span>
                                                 <p>Le draft continue jusqu'à ce que chaque équipe ait au moins <span class="font-bold">14 joueurs</span> (max 18).</p>
                                             </div>
                                             <div class="flex items-start gap-2">
-                                                <span class="text-amber-500 font-bold shrink-0">4.</span>
+                                                <span class="text-warning-500 font-bold shrink-0">4.</span>
                                                 <p>Budget de draft par équipe humaine : <span class="font-bold">{{ draftBudget }} <GameBanknote /></span>. Budget de départ en saison : <span class="font-bold">{{ startBudget }} <GameBanknote /></span>.</p>
                                             </div>
                                         </div>
@@ -191,7 +191,7 @@
                     </div>
 
                     <!-- Placeholder si aucune équipe sélectionnée -->
-                    <div v-else class="col-span-1 lg:col-span-10 min-h-[400px] border border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center text-slate-400">
+                    <div v-else class="col-span-1 lg:col-span-10 min-h-[400px] border border-dashed border-line rounded-xl flex flex-col items-center justify-center text-ink-faint">
                         <div class="text-4xl mb-3">⚽</div>
                         <p class="font-semibold">Sélectionne une équipe pour voir son profil</p>
                     </div>

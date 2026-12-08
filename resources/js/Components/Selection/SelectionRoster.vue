@@ -24,9 +24,9 @@ const {
 const POSITION_GROUPS = [
     { key: 'GK',    label: 'Gardien',   text: 'text-violet-600' },
     { key: 'DEF',   label: 'Défense',   text: 'text-blue-600'   },
-    { key: 'MID',   label: 'Milieu',    text: 'text-teal-600'   },
+    { key: 'MID',   label: 'Milieu',    text: 'text-accent-600'   },
     { key: 'ATT',   label: 'Attaque',   text: 'text-orange-600' },
-    { key: 'OTHER', label: 'Autres',    text: 'text-slate-500'  },
+    { key: 'OTHER', label: 'Autres',    text: 'text-ink-muted'  },
 ];
 
 const groupedRoster = computed(() =>
@@ -50,28 +50,28 @@ const detailPlayer = ref(null);
                                     <div v-for="group in groupedRoster" :key="group.key">
                                         <div class="flex items-center gap-2 mb-1.5 px-0.5">
                                             <span class="text-2xs font-black uppercase tracking-wider" :class="group.text">{{ group.label }}</span>
-                                            <span class="text-2xs font-bold text-slate-300 tabular-nums">{{ group.players.length }}</span>
-                                            <div class="flex-1 h-px bg-slate-100"></div>
+                                            <span class="text-2xs font-bold text-ink-ghost tabular-nums">{{ group.players.length }}</span>
+                                            <div class="flex-1 h-px bg-surface-sunken"></div>
                                         </div>
                                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                             <button v-for="player in group.players" :key="player.id" type="button"
                                                  @click="detailPlayer = player"
                                                  :title="`Voir la fiche de ${player.firstname} ${player.lastname}`"
-                                                 class="w-full text-left flex items-center gap-3 p-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white hover:border-teal-200 hover:shadow-sm transition-all cursor-pointer">
+                                                 class="w-full text-left flex items-center gap-3 p-3 rounded-xl border border-line-strong bg-surface-muted hover:bg-white hover:border-accent-200 hover:shadow-sm transition-all cursor-pointer">
                                                 <div class="relative shrink-0">
-                                                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                                                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-strong border border-line">
                                                         <PlayerPhoto :src="playerPhotoUrl(player)" class="w-full h-full object-cover" alt="" />
-                                                        <div v-if="!playerPhotoUrl(player)" class="w-full h-full flex items-center justify-center text-slate-400 text-lg">👤</div>
+                                                        <div v-if="!playerPhotoUrl(player)" class="w-full h-full flex items-center justify-center text-ink-faint text-lg">👤</div>
                                                     </div>
                                                     <span v-if="nationalityFlag(player)"
-                                                          class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[11px] leading-none shadow-sm"
+                                                          class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white border border-line flex items-center justify-center text-[11px] leading-none shadow-sm"
                                                           :title="player.nationality">
                                                         {{ nationalityFlag(player) }}
                                                     </span>
                                                 </div>
                                                 <div class="flex-1 min-w-0">
                                                     <div class="flex items-center gap-1.5">
-                                                        <span class="text-xs font-bold text-slate-700 truncate">
+                                                        <span class="text-xs font-bold text-ink truncate">
                                                             {{ player.firstname }} {{ player.lastname }}
                                                         </span>
                                                         <span class="shrink-0 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-wide"
@@ -83,12 +83,12 @@ const detailPlayer = ref(null);
                                                     <div class="flex gap-2 mt-1.5">
                                                         <div v-for="k in keyStatsFor(player.position)" :key="k" class="flex-1 min-w-0">
                                                             <div class="flex items-center justify-between gap-1">
-                                                                <span class="text-[8px] font-semibold uppercase text-slate-400 truncate">{{ statLabel(k) }}</span>
+                                                                <span class="text-[8px] font-semibold uppercase text-ink-faint truncate">{{ statLabel(k) }}</span>
                                                                 <span class="text-2xs font-black tabular-nums" :class="statTone(statValue(player, k))">
                                                                     {{ statValue(player, k) }}
                                                                 </span>
                                                             </div>
-                                                            <div class="h-1 bg-slate-200 rounded-full overflow-hidden mt-0.5">
+                                                            <div class="h-1 bg-surface-strong rounded-full overflow-hidden mt-0.5">
                                                                 <div class="h-full rounded-full" :class="statColor(k)"
                                                                      :style="{ width: Math.min(statValue(player, k), 100) + '%' }"></div>
                                                             </div>
@@ -96,8 +96,8 @@ const detailPlayer = ref(null);
                                                     </div>
                                                     <!-- Endurance : du rouge (épuisé) au vert (en forme) -->
                                                     <div class="flex items-center gap-1.5 mt-1.5" :title="`Endurance ${statValue(player, 'stamina')}`">
-                                                        <span class="text-[8px] font-semibold uppercase text-slate-400 shrink-0">Endurance</span>
-                                                        <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                                        <span class="text-[8px] font-semibold uppercase text-ink-faint shrink-0">Endurance</span>
+                                                        <div class="flex-1 h-1.5 bg-surface-strong rounded-full overflow-hidden">
                                                             <div class="h-full rounded-full" :class="staminaBar(statValue(player, 'stamina'))"
                                                                  :style="{ width: Math.min(statValue(player, 'stamina'), 100) + '%' }"></div>
                                                         </div>
@@ -111,7 +111,7 @@ const detailPlayer = ref(null);
                                                          :class="overallBadgeClass(overallOf(player))">
                                                         {{ overallOf(player) }}
                                                     </div>
-                                                    <span class="text-[7px] font-bold uppercase text-slate-300 tracking-wider">Note</span>
+                                                    <span class="text-[7px] font-bold uppercase text-ink-ghost tracking-wider">Note</span>
                                                     <span v-if="player.morale_preview != null"
                                                           class="text-2xs font-black tabular-nums"
                                                           :class="moraleState(player.morale_preview).text"
@@ -123,7 +123,7 @@ const detailPlayer = ref(null);
                                         </div>
                                     </div>
                                 </div>
-                                <div v-else class="flex items-center justify-center h-48 text-slate-500 text-sm italic">
+                                <div v-else class="flex items-center justify-center h-48 text-ink-muted text-sm italic">
                                     {{ emptyText }}
                                 </div>
 

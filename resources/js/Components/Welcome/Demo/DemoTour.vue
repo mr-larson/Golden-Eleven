@@ -160,10 +160,10 @@ onBeforeUnmount(() => { runId++; observer?.disconnect(); });
     <figure v-if="demo" class="neon-screen overflow-hidden rounded-2xl border border-white/10 bg-slate-700 shadow-2xl">
         <div class="flex items-center justify-between gap-3 bg-slate-600/60 px-4 py-2.5">
             <span class="text-sm font-semibold text-slate-100">Session de jeu — {{ demo.me.name }}</span>
-            <button v-if="!playing" type="button" class="rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-slate-100 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300" @click="replay">
+            <button v-if="!playing" type="button" class="rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-slate-100 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-300" @click="replay">
                 ▶ Revoir la visite
             </button>
-            <span v-else class="text-xs text-teal-300">Visite guidée · clique pour prendre la main</span>
+            <span v-else class="text-xs text-accent-300">Visite guidée · clique pour prendre la main</span>
         </div>
 
         <div ref="root" class="relative bg-slate-100 p-3 md:p-4" role="group" aria-label="Aperçu interactif du jeu"

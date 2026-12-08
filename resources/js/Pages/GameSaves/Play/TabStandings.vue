@@ -59,18 +59,18 @@ const rankIcon = (rank) => {
                 <!-- Rang -->
                 <div class="text-center shrink-0">
                     <div class="text-4xl font-black"
-                         :class="myRank === 1 ? 'text-yellow-500' : myRank <= 3 ? 'text-amber-500' : myRank <= 6 ? 'text-teal-500' : 'text-slate-500'">
+                         :class="myRank === 1 ? 'text-yellow-500' : myRank <= 3 ? 'text-warning-500' : myRank <= 6 ? 'text-accent-500' : 'text-ink-muted'">
                         {{ myRank }}<sup class="text-xl">e</sup>
                     </div>
-                    <div class="text-2xs text-slate-400 font-semibold">/ {{ standings.length }}</div>
+                    <div class="text-2xs text-ink-faint font-semibold">/ {{ standings.length }}</div>
                 </div>
 
                 <!-- Logo + nom -->
                 <div class="flex items-center gap-3 shrink-0">
                     <TeamLogo :team="team" size="xl" shape="rounded" fallback="stadium" />
                     <div>
-                        <div class="text-sm font-bold text-slate-700">{{ team?.name }}</div>
-                        <div class="text-xs text-slate-400">
+                        <div class="text-sm font-bold text-ink">{{ team?.name }}</div>
+                        <div class="text-xs text-ink-faint">
                             {{ myStanding.wins }}V · {{ myStanding.draws }}N · {{ myStanding.losses }}D
                         </div>
                     </div>
@@ -79,40 +79,40 @@ const rankIcon = (rank) => {
                 <!-- Stats rapides -->
                 <div class="flex gap-4 flex-1">
                     <div class="text-center">
-                        <div class="text-xl font-black text-slate-700">{{ myStanding.average_overall ?? '—' }}</div>
-                        <div class="text-2xs text-slate-400 font-semibold">Note d’équipe</div>
+                        <div class="text-xl font-black text-ink">{{ myStanding.average_overall ?? '—' }}</div>
+                        <div class="text-2xs text-ink-faint font-semibold">Note d’équipe</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-xl font-black text-teal-600">{{ myStanding.points }}</div>
-                        <div class="text-2xs text-slate-400 font-semibold">Points</div>
+                        <div class="text-xl font-black text-accent-600">{{ myStanding.points }}</div>
+                        <div class="text-2xs text-ink-faint font-semibold">Points</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-xl font-black text-slate-700">{{ goalsFor(myStanding) }}</div>
-                        <div class="text-2xs text-slate-400 font-semibold">Buts marqués</div>
+                        <div class="text-xl font-black text-ink">{{ goalsFor(myStanding) }}</div>
+                        <div class="text-2xs text-ink-faint font-semibold">Buts marqués</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-xl font-black text-slate-700">{{ goalsAgainst(myStanding) }}</div>
-                        <div class="text-2xs text-slate-400 font-semibold">Buts encaissés</div>
+                        <div class="text-xl font-black text-ink">{{ goalsAgainst(myStanding) }}</div>
+                        <div class="text-2xs text-ink-faint font-semibold">Buts encaissés</div>
                     </div>
                     <div class="text-center">
                         <div class="text-xl font-black"
-                             :class="(goalsFor(myStanding) - goalsAgainst(myStanding)) >= 0 ? 'text-emerald-600' : 'text-rose-500'">
+                             :class="(goalsFor(myStanding) - goalsAgainst(myStanding)) >= 0 ? 'text-positive-600' : 'text-danger-500'">
                             {{ goalDiff(myStanding) }}
                         </div>
-                        <div class="text-2xs text-slate-400 font-semibold">Diff. buts</div>
+                        <div class="text-2xs text-ink-faint font-semibold">Diff. buts</div>
                     </div>
                 </div>
 
                 <!-- Forme récente -->
                 <div class="shrink-0">
-                    <div class="text-2xs text-slate-400 font-semibold mb-1.5">Forme récente</div>
+                    <div class="text-2xs text-ink-faint font-semibold mb-1.5">Forme récente</div>
                     <div class="flex gap-1">
                         <span v-for="(r, i) in recentFormFor(team?.id)" :key="i"
                               class="w-6 h-6 rounded-full flex items-center justify-center text-2xs font-black"
                               :class="FORM_STYLE[r.label]">
                             {{ r.label }}
                         </span>
-                        <span v-if="!recentFormFor(team?.id).length" class="text-xs text-slate-500 italic">—</span>
+                        <span v-if="!recentFormFor(team?.id).length" class="text-xs text-ink-muted italic">—</span>
                     </div>
                 </div>
             </div>
@@ -123,7 +123,7 @@ const rankIcon = (rank) => {
 
             <div class="overflow-x-auto">
                 <table class="w-full text-xs min-w-max text-left">
-                    <thead class="border-b border-slate-200 text-2xs font-bold uppercase tracking-wider text-slate-400">
+                    <thead class="border-b border-line text-2xs font-bold uppercase tracking-wider text-ink-faint">
                     <tr>
                         <th class="py-2 w-8 text-center">#</th>
                         <th class="py-2 pr-4">Équipe</th>
@@ -142,14 +142,14 @@ const rankIcon = (rank) => {
                     </thead>
                     <tbody>
                     <tr v-for="(row, index) in standings" :key="row.id"
-                        class="cursor-pointer border-b border-slate-200 last:border-0 transition-colors hover:bg-teal-100/60"
+                        class="cursor-pointer border-b border-line last:border-0 transition-colors hover:bg-accent-100/60"
                         @click="selectedTeam = row"
-                        :class="team?.id === row.id ? 'bg-teal-50' : index % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'">
+                        :class="team?.id === row.id ? 'bg-accent-50' : index % 2 === 0 ? 'bg-white' : 'bg-surface-muted/50'">
 
                         <!-- Rang -->
                         <td class="py-2 text-center">
                             <span v-if="rankIcon(index + 1)" class="text-base">{{ rankIcon(index + 1) }}</span>
-                            <span v-else class="font-bold text-slate-400">{{ index + 1 }}</span>
+                            <span v-else class="font-bold text-ink-faint">{{ index + 1 }}</span>
                         </td>
 
                         <!-- Équipe -->
@@ -157,9 +157,9 @@ const rankIcon = (rank) => {
                             <div class="flex items-center gap-2">
                                 <TeamLogo :team="row" shape="rounded" fallback="none" />
                                 <button type="button" aria-haspopup="dialog" :aria-label="`Voir la fiche de ${row.name}`"
-                                        class="max-w-[110px] truncate rounded text-left font-semibold focus-visible:ring-2 focus-visible:ring-teal-500"
+                                        class="max-w-[110px] truncate rounded text-left font-semibold focus-visible:ring-2 focus-visible:ring-accent-500"
                                         @click.stop="selectedTeam = row"
-                                      :class="team?.id === row.id ? 'text-teal-700' : 'text-slate-700'">
+                                      :class="team?.id === row.id ? 'text-accent-700' : 'text-ink'">
                                         {{ row.name }}
                                 </button>
                                 <Badge v-if="team?.id === row.id"
@@ -170,18 +170,18 @@ const rankIcon = (rank) => {
                         </td>
 
                         <!-- Stats -->
-                        <td class="py-2 px-2 text-right font-bold tabular-nums text-slate-700">{{ row.average_overall ?? '—' }}</td>
-                        <td class="py-2 px-2 text-right font-semibold text-slate-600">{{ row.played }}</td>
-                        <td class="py-2 px-2 text-right font-bold text-emerald-600">{{ row.wins }}</td>
-                        <td class="py-2 px-2 text-right font-semibold text-slate-500">{{ row.draws }}</td>
-                        <td class="py-2 px-2 text-right font-semibold text-rose-500">{{ row.losses }}</td>
-                        <td class="py-2 px-2 text-right font-semibold text-slate-600">{{ goalsFor(row) }}</td>
-                        <td class="py-2 px-2 text-right font-semibold text-slate-600">{{ goalsAgainst(row) }}</td>
+                        <td class="py-2 px-2 text-right font-bold tabular-nums text-ink">{{ row.average_overall ?? '—' }}</td>
+                        <td class="py-2 px-2 text-right font-semibold text-ink-soft">{{ row.played }}</td>
+                        <td class="py-2 px-2 text-right font-bold text-positive-600">{{ row.wins }}</td>
+                        <td class="py-2 px-2 text-right font-semibold text-ink-muted">{{ row.draws }}</td>
+                        <td class="py-2 px-2 text-right font-semibold text-danger-500">{{ row.losses }}</td>
+                        <td class="py-2 px-2 text-right font-semibold text-ink-soft">{{ goalsFor(row) }}</td>
+                        <td class="py-2 px-2 text-right font-semibold text-ink-soft">{{ goalsAgainst(row) }}</td>
                         <td class="py-2 px-2 text-right font-bold"
-                            :class="(goalsFor(row) - goalsAgainst(row)) >= 0 ? 'text-emerald-600' : 'text-rose-500'">
+                            :class="(goalsFor(row) - goalsAgainst(row)) >= 0 ? 'text-positive-600' : 'text-danger-500'">
                             {{ goalDiff(row) }}
                         </td>
-                        <td class="py-2 px-2 text-right font-black text-slate-700 text-sm">{{ row.points }}</td>
+                        <td class="py-2 px-2 text-right font-black text-ink text-sm">{{ row.points }}</td>
 
                         <!-- Forme -->
                         <td class="py-2 pl-4">
@@ -191,20 +191,20 @@ const rankIcon = (rank) => {
                                           :class="FORM_STYLE[r.label]">
                                         {{ r.label }}
                                     </span>
-                                <span v-if="!recentFormFor(row.id).length" class="text-2xs text-slate-300">—</span>
+                                <span v-if="!recentFormFor(row.id).length" class="text-2xs text-ink-ghost">—</span>
                             </div>
                         </td>
 
                         <!-- Barre progression -->
                         <td class="py-2 pl-4 w-32">
                             <div class="flex items-center gap-2">
-                                <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="flex-1 h-1.5 bg-surface-strong rounded-full overflow-hidden">
                                     <div class="h-full rounded-full transition-all"
-                                         :class="team?.id === row.id ? 'bg-teal-500' : 'bg-slate-400'"
+                                         :class="team?.id === row.id ? 'bg-accent-500' : 'bg-slate-400'"
                                          :style="{ width: (((row.points ?? 0) / maxPoints) * 100) + '%' }">
                                     </div>
                                 </div>
-                                <span class="text-2xs text-slate-400 w-4 text-right">{{ row.points }}</span>
+                                <span class="text-2xs text-ink-faint w-4 text-right">{{ row.points }}</span>
                             </div>
                         </td>
                     </tr>

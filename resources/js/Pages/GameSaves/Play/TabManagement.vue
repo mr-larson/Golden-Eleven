@@ -128,26 +128,26 @@ function resetDefaults() {
 <template>
     <div class="flex-1 flex flex-col md:flex-row gap-4 overflow-y-auto md:overflow-hidden min-h-0">
         <!-- Sidebar -->
-        <div class="md:w-1/5 shrink-0 border border-slate-200 rounded-lg bg-slate-50 p-3">
-            <h3 class="text-md font-semibold text-slate-700 mb-2">Gestion</h3>
+        <div class="md:w-1/5 shrink-0 border border-line rounded-lg bg-surface-muted p-3">
+            <h3 class="text-md font-semibold text-ink mb-2">Gestion</h3>
             <nav class="flex md:flex-col gap-1 md:gap-0 md:space-y-1 overflow-x-auto">
                 <button v-for="sec in sections" :key="sec.key" type="button"
                         @click="activeSection = sec.key"
                         :class="['shrink-0 md:w-full text-left text-sm px-2 py-1 rounded whitespace-nowrap',
-                        activeSection === sec.key ? 'bg-teal-100 text-slate-700' : 'bg-white hover:bg-slate-100 text-slate-700']">
+                        activeSection === sec.key ? 'bg-accent-100 text-ink' : 'bg-white hover:bg-surface-sunken text-ink']">
                     {{ sec.label }}
                 </button>
             </nav>
         </div>
 
         <!-- Panneau droit -->
-        <div class="flex-1 min-w-0 border border-slate-200 rounded-lg bg-slate-50 p-3 sm:p-4 flex flex-col gap-4 md:min-h-0"
+        <div class="flex-1 min-w-0 border border-line rounded-lg bg-surface-muted p-3 sm:p-4 flex flex-col gap-4 md:min-h-0"
              :class="activeSection === 'status' && clubStatus ? 'md:overflow-hidden' : 'md:overflow-y-auto'">
 
             <!-- Statut du club (page par défaut) -->
             <div v-if="activeSection === 'status' && clubStatus" class="flex-1 flex flex-col gap-3 md:min-h-0">
                 <div class="flex shrink-0 flex-wrap items-center justify-between gap-3">
-                    <h3 class="text-lg font-semibold text-slate-700">Statut du club</h3>
+                    <h3 class="text-lg font-semibold text-ink">Statut du club</h3>
                     <select :value="clubStatus.teamId" @change="emit('select-club', Number($event.target.value))"
                             aria-label="Club affiché"
                             class="w-full sm:w-64 pl-3 pr-9 py-1.5 cursor-pointer" :class="fieldClass({ shape: 'rect' })">
@@ -163,50 +163,50 @@ function resetDefaults() {
 
             <!-- Base de données -->
             <div v-else-if="activeSection === 'dataBase'" class="flex-1 flex flex-col gap-3">
-                <h3 class="text-lg font-semibold text-slate-700 mb-1">Base de données</h3>
-                <p class="text-sm text-slate-600 mb-2">Crée, édite et assigne des joueurs, contrats et équipes.</p>
+                <h3 class="text-lg font-semibold text-ink mb-1">Base de données</h3>
+                <p class="text-sm text-ink-soft mb-2">Crée, édite et assigne des joueurs, contrats et équipes.</p>
 
                 <!-- Compteurs -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                     <Card tone="white" padding="sm" as="div" class="flex flex-col items-center gap-1">
-                        <span class="text-2xl font-black text-slate-700">{{ stats.playersCount ?? '—' }}</span>
+                        <span class="text-2xl font-black text-ink">{{ stats.playersCount ?? '—' }}</span>
                         <SectionTitle as="span">Joueurs</SectionTitle>
                     </Card>
                     <Card tone="white" padding="sm" as="div" class="flex flex-col items-center gap-1">
-                        <span class="text-2xl font-black text-slate-700">{{ stats.teamsCount ?? '—' }}</span>
+                        <span class="text-2xl font-black text-ink">{{ stats.teamsCount ?? '—' }}</span>
                         <SectionTitle as="span">Équipes</SectionTitle>
                     </Card>
                     <Card tone="white" padding="sm" as="div" class="flex flex-col items-center gap-1">
-                        <span class="text-2xl font-black text-slate-700">{{ stats.activeContractsCount ?? '—' }}</span>
+                        <span class="text-2xl font-black text-ink">{{ stats.activeContractsCount ?? '—' }}</span>
                         <SectionTitle as="span">Contrats actifs</SectionTitle>
                     </Card>
                     <button type="button"
                             class="border rounded-xl p-3 flex flex-col items-center gap-1 transition-all"
                             :class="(stats.freePlayersCount ?? 0) > 0
-                                ? 'border-amber-200 bg-amber-50 hover:bg-amber-100'
-                                : 'border-slate-300 bg-white'"
+                                ? 'border-warning-200 bg-warning-50 hover:bg-warning-100'
+                                : 'border-line-strong bg-white'"
                             @click="router.get(route('game-saves.players.index', { gameSave: gameSave.id }))">
-                        <span class="text-2xl font-black" :class="(stats.freePlayersCount ?? 0) > 0 ? 'text-amber-600' : 'text-slate-700'">
+                        <span class="text-2xl font-black" :class="(stats.freePlayersCount ?? 0) > 0 ? 'text-warning-600' : 'text-ink'">
                             {{ stats.freePlayersCount ?? '—' }}
                         </span>
                         <span class="text-2xs font-bold uppercase tracking-wider"
-                              :class="(stats.freePlayersCount ?? 0) > 0 ? 'text-amber-600' : 'text-slate-400'">
+                              :class="(stats.freePlayersCount ?? 0) > 0 ? 'text-warning-600' : 'text-ink-faint'">
                             Joueurs libres
                         </span>
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="border border-slate-200 rounded-lg bg-white p-3 flex flex-col gap-2">
-                        <h4 class="text-sm font-semibold text-slate-700">Joueurs</h4>
-                        <p class="text-xs text-slate-500">Crée, édite et supprime les joueurs de la base de données.</p>
+                    <div class="border border-line rounded-lg bg-white p-3 flex flex-col gap-2">
+                        <h4 class="text-sm font-semibold text-ink">Joueurs</h4>
+                        <p class="text-xs text-ink-muted">Crée, édite et supprime les joueurs de la base de données.</p>
                         <ButtonPrimary type="button" size="sm" class="mt-2" @click="router.get(route('game-saves.players.index', { gameSave: gameSave.id }))">
                             Gérer les joueurs
                         </ButtonPrimary>
                     </div>
-                    <div class="border border-slate-200 rounded-lg bg-white p-3 flex flex-col gap-2">
-                        <h4 class="text-sm font-semibold text-slate-700">Équipes</h4>
-                        <p class="text-xs text-slate-500">Accéder à la gestion complète des équipes.</p>
+                    <div class="border border-line rounded-lg bg-white p-3 flex flex-col gap-2">
+                        <h4 class="text-sm font-semibold text-ink">Équipes</h4>
+                        <p class="text-xs text-ink-muted">Accéder à la gestion complète des équipes.</p>
                         <ButtonPrimary type="button" size="sm" class="mt-2" @click="router.get(route('game-saves.teams.index', { gameSave: gameSave.id }))">
                             Gérer les équipes
                         </ButtonPrimary>
@@ -216,22 +216,22 @@ function resetDefaults() {
 
             <!-- Profil -->
             <div v-else-if="activeSection === 'profil'" class="flex-1 flex flex-col gap-3">
-                <h3 class="text-lg font-semibold text-slate-700 mb-1">Mon profil</h3>
-                <div class="border border-slate-200 rounded-lg bg-white p-3 flex flex-col gap-2">
-                    <h4 class="text-sm font-semibold text-slate-700">Édition de mon profil</h4>
-                    <p class="text-xs text-slate-500">Accéder aux informations de ton compte (nom, email, mot de passe…).</p>
+                <h3 class="text-lg font-semibold text-ink mb-1">Mon profil</h3>
+                <div class="border border-line rounded-lg bg-white p-3 flex flex-col gap-2">
+                    <h4 class="text-sm font-semibold text-ink">Édition de mon profil</h4>
+                    <p class="text-xs text-ink-muted">Accéder aux informations de ton compte (nom, email, mot de passe…).</p>
                     <ButtonPrimary type="button" size="sm" class="mt-2" @click="router.get(route('profile.edit'))">
                         Modifier mon profil
                     </ButtonPrimary>
                 </div>
-                <div class="border border-slate-200 rounded-lg bg-white p-3 flex flex-col gap-2">
-                    <h4 class="text-sm font-semibold text-slate-700">Affichage</h4>
-                    <label class="flex items-start gap-2 text-sm text-slate-700 cursor-pointer">
+                <div class="border border-line rounded-lg bg-white p-3 flex flex-col gap-2">
+                    <h4 class="text-sm font-semibold text-ink">Affichage</h4>
+                    <label class="flex items-start gap-2 text-sm text-ink cursor-pointer">
                         <input type="checkbox" :checked="pixelArt" :disabled="savingPixelArt" @change="togglePixelArt"
-                               class="mt-0.5 rounded border-slate-300 text-teal-500 focus:ring-teal-400 disabled:opacity-40" />
+                               class="mt-0.5 rounded border-line-strong text-accent-500 focus:ring-accent-400 disabled:opacity-40" />
                         <span>
                             <span class="font-semibold">Mode Pixel</span>
-                            <span class="block text-xs text-slate-500">
+                            <span class="block text-xs text-ink-muted">
                                 Photos des joueurs en pixel art. S'applique à toutes tes parties ; les joueurs sans photo gardent la silhouette.
                             </span>
                         </span>
@@ -242,8 +242,8 @@ function resetDefaults() {
             <!-- Règles & Objectif -->
             <div v-else-if="activeSection === 'rules'" class="flex-1 flex flex-col gap-3 overflow-y-auto pr-1">
                 <div>
-                    <h3 class="text-lg font-semibold text-slate-700 mb-1">Règles & Objectif</h3>
-                    <p class="text-sm text-slate-500">Comment fonctionne le jeu, les matchs, la draft et tes objectifs de carrière.</p>
+                    <h3 class="text-lg font-semibold text-ink mb-1">Règles & Objectif</h3>
+                    <p class="text-sm text-ink-muted">Comment fonctionne le jeu, les matchs, la draft et tes objectifs de carrière.</p>
                 </div>
                 <GameRules :career="career" />
             </div>
@@ -252,8 +252,8 @@ function resetDefaults() {
             <div v-else-if="activeSection === 'config'" class="flex-1 flex flex-col gap-3 overflow-y-auto">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h3 class="text-lg font-semibold text-slate-700">Configuration du jeu</h3>
-                        <p class="text-sm text-slate-500">Paramètres appliqués à cette sauvegarde.</p>
+                        <h3 class="text-lg font-semibold text-ink">Configuration du jeu</h3>
+                        <p class="text-sm text-ink-muted">Paramètres appliqués à cette sauvegarde.</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <ButtonSecondary size="sm" @click="resetDefaults">

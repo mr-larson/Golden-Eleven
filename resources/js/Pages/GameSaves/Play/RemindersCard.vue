@@ -14,18 +14,18 @@ defineProps({
 
 const emit = defineEmits(['open']);
 
-const ROW = 'checklist-row w-full border-0 border-b border-slate-200 rounded-none bg-transparent py-2 text-[11px] leading-relaxed font-semibold text-left transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600';
+const ROW = 'checklist-row w-full border-0 border-b border-line rounded-none bg-transparent py-2 text-[11px] leading-relaxed font-semibold text-left transition-colors hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600';
 const LEVEL_ROW = {
-    action: 'checklist-row--action text-teal-800',
-    error: 'checklist-row--error text-rose-800',
-    warn: 'checklist-row--warn text-amber-800',
-    info: 'text-slate-500',
+    action: 'checklist-row--action text-accent-800',
+    error: 'checklist-row--error text-danger-800',
+    warn: 'checklist-row--warn text-warning-800',
+    info: 'text-ink-muted',
 };
 </script>
 
 <template>
-    <div class="border border-slate-200 rounded-xl shadow-card flex flex-col gap-3"
-         :class="inDashboard ? 'bg-slate-50 p-4' : 'bg-white p-3'">
+    <div class="border border-line rounded-xl shadow-card flex flex-col gap-3"
+         :class="inDashboard ? 'bg-surface-muted p-4' : 'bg-white p-3'">
         <div v-if="actions.length">
             <SectionTitle as="div" class="mb-1.5">Avant le match</SectionTitle>
             <div class="flex flex-col">
@@ -41,7 +41,7 @@ const LEVEL_ROW = {
             <div class="flex items-center justify-between gap-2 mb-1.5">
                 <SectionTitle as="span">État du onze</SectionTitle>
                 <span v-if="availability" class="text-2xs font-semibold"
-                      :class="availability.available < availability.total ? 'text-amber-600' : 'text-slate-400'"
+                      :class="availability.available < availability.total ? 'text-warning-600' : 'text-ink-faint'"
                       title="Joueurs ni blessés, ni suspendus, ni consignés">
                     {{ availability.available }}/{{ availability.total }} disponibles
                 </span>
@@ -54,7 +54,7 @@ const LEVEL_ROW = {
                     <span class="checklist-label">{{ item.text }}</span>
                 </button>
                 <span v-if="!squad.length"
-                      :class="[ROW, 'text-emerald-700']">
+                      :class="[ROW, 'text-positive-700']">
                     ✓ Onze complet, tous à leur poste, en forme
                 </span>
             </div>

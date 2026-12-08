@@ -36,9 +36,9 @@ const updatePassword = () => {
 <template>
     <section>
         <header>
-            <h2 class="text-lg font-medium text-slate-600">Mot de passe</h2>
+            <h2 class="text-lg font-medium text-ink-soft">Mot de passe</h2>
 
-            <p class="mt-1 text-sm text-slate-500">
+            <p class="mt-1 text-sm text-ink-muted">
                 Utilise un mot de passe long et aléatoire pour protéger ton compte.
             </p>
         </header>
@@ -97,7 +97,7 @@ const updatePassword = () => {
                     leave-active-class="transition ease-in-out"
                     leave-to-class="opacity-0"
                 >
-                    <p v-if="form.recentlySuccessful" class="text-sm text-slate-600">Enregistré.</p>
+                    <p v-if="form.recentlySuccessful" class="text-sm text-ink-soft">Enregistré.</p>
                 </Transition>
             </div>
         </form>

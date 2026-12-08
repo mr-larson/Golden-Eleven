@@ -36,7 +36,7 @@ defineEmits(['reset', 'update:sort', 'update:direction']);
         </EditorFilterSelect>
         <!-- Sens du tri : un seul bouton qui bascule (flèche vers le bas = décroissant). -->
         <button v-if="sort !== null && !sortNoDirection.includes(sort)" type="button"
-                class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 hover:bg-slate-50"
+                class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong bg-white text-ink-soft hover:bg-surface-muted"
                 :title="direction === 'desc' ? 'Tri décroissant (cliquer pour inverser)' : 'Tri croissant (cliquer pour inverser)'"
                 :aria-label="direction === 'desc' ? 'Tri décroissant' : 'Tri croissant'"
                 @click="$emit('update:direction', direction === 'desc' ? 'asc' : 'desc')">
@@ -45,7 +45,7 @@ defineEmits(['reset', 'update:sort', 'update:direction']);
                 <path d="M12 5v14" /><path d="m6 13 6 6 6-6" />
             </svg>
         </button>
-        <button type="button" class="inline-flex items-center justify-center p-2 text-teal-700 hover:text-teal-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-600"
+        <button type="button" class="inline-flex items-center justify-center p-2 text-accent-700 hover:text-accent-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-600"
                 title="Réinitialiser les filtres" aria-label="Réinitialiser les filtres" @click="$emit('reset')">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 10a9 9 0 1 1 2.6 8.4" />

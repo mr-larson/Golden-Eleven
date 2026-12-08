@@ -9,7 +9,7 @@ defineProps({ players: { type: Array, required: true } });
 
 <template>
     <table v-if="players.length" class="w-full table-fixed text-[11px] leading-4">
-        <thead class="text-left text-slate-400">
+        <thead class="text-left text-ink-faint">
             <tr>
                 <th class="w-9 py-1">Poste</th>
                 <th>Joueur</th>
@@ -17,11 +17,11 @@ defineProps({ players: { type: Array, required: true } });
                 <th class="w-8 text-right"><abbr title="Note globale" class="no-underline">Note</abbr></th>
             </tr>
         </thead>
-        <tbody class="divide-y divide-slate-200">
+        <tbody class="divide-y divide-line">
             <tr
                 v-for="player in players"
                 :key="player.id ?? `slot-${player.number}`"
-                :class="player.is_available === false ? 'text-slate-400' : 'text-slate-700'"
+                :class="player.is_available === false ? 'text-ink-faint' : 'text-ink'"
             >
                 <td class="py-1">
                     <span
@@ -38,10 +38,10 @@ defineProps({ players: { type: Array, required: true } });
                             >{{ player.id ? `${player.firstname} ${player.lastname}` : 'Poste vacant' }}</span
                         ><span v-for="reminder in promiseReminders(player.promises)" :key="reminder.text"
                             class="shrink-0 text-[10px]" :title="`${reminder.icon} ${reminder.text}`" :aria-label="reminder.text">{{ reminder.icon }}</span
-                        ><span v-if="player.is_captain" class="shrink-0 text-amber-600" title="Capitaine">©</span
+                        ><span v-if="player.is_captain" class="shrink-0 text-warning-600" title="Capitaine">©</span
                         ><span
                             v-if="player.is_available === false"
-                            class="shrink-0 text-rose-400"
+                            class="shrink-0 text-danger-400"
                             title="Indisponible"
                             aria-label="Indisponible"
                             >×</span
@@ -54,5 +54,5 @@ defineProps({ players: { type: Array, required: true } });
             </tr>
         </tbody>
     </table>
-    <p v-else class="py-2 text-xs text-slate-400">Aucun remplaçant.</p>
+    <p v-else class="py-2 text-xs text-ink-faint">Aucun remplaçant.</p>
 </template>

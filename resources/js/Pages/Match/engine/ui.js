@@ -458,7 +458,7 @@ function appendPromiseReminders(parent, info, live = false, iconsOnly = false) {
         const badge = document.createElement(iconsOnly ? 'button' : 'div');
         if (iconsOnly) {
             badge.type = 'button';
-            badge.className = 'status-badge group relative inline-flex h-5 w-5 items-center justify-center rounded border-0 bg-amber-50 p-0 text-xs text-amber-800 cursor-help focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500';
+            badge.className = 'status-badge group relative inline-flex h-5 w-5 items-center justify-center rounded border-0 bg-warning-50 p-0 text-xs text-warning-800 cursor-help focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500';
             badge.setAttribute('aria-label', reminder.text);
             const icon = document.createElement('span');
             icon.textContent = reminder.icon;
@@ -469,7 +469,7 @@ function appendPromiseReminders(parent, info, live = false, iconsOnly = false) {
             tooltip.setAttribute('aria-hidden', 'true');
             badge.append(icon, tooltip);
         } else {
-            badge.className = 'mt-1 rounded bg-amber-50 px-1.5 py-1 text-[10px] leading-tight text-amber-800';
+            badge.className = 'mt-1 rounded bg-warning-50 px-1.5 py-1 text-[10px] leading-tight text-warning-800';
             badge.textContent = `${reminder.icon} ${reminder.text}`;
         }
         parent.appendChild(badge);
@@ -538,7 +538,7 @@ export function updateSideCard(prefix, team, slotNumber) {
         // 🤕 Indisponible (inséré en premier = apparaît à gauche)
         if (info?.isAvailable === false) {
             const b = document.createElement('div');
-            b.className = 'status-badge whitespace-nowrap rounded px-1 text-3xs font-black bg-rose-500 py-px text-white';
+            b.className = 'status-badge whitespace-nowrap rounded px-1 text-3xs font-black bg-danger-500 py-px text-white';
             b.textContent = totalYellows >= 2 ? '🚫' : '🤕';
             b.title = totalYellows >= 2 ? 'Expulsé' : 'Blessé / Indisponible';
             statusBar.insertBefore(b, statusBar.firstChild);
@@ -557,7 +557,7 @@ export function updateSideCard(prefix, team, slotNumber) {
         if (info?.isCaptain) {
             const rerolls = _state?.captainReroll?.[team]?.rerollsRemaining ?? 0;
             const b = document.createElement('div');
-            b.className = 'status-badge whitespace-nowrap rounded px-1 text-3xs font-black cursor-default bg-amber-500 px-[5px] py-px text-white';
+            b.className = 'status-badge whitespace-nowrap rounded px-1 text-3xs font-black cursor-default bg-warning-500 px-[5px] py-px text-white';
             b.setAttribute('data-captain-reroll', team);
             b.textContent = `👑 ${rerolls}`;
             b.title = `Capitaine — ${rerolls} relance(s) restante(s)`;
@@ -633,7 +633,7 @@ export function updateSideCard(prefix, team, slotNumber) {
 
         const panel = document.createElement('div');
         panel.id = `${prefix}-sub-panel`;
-        panel.className = 'sub-panel hidden absolute right-1 top-8 z-[80] min-w-[180px] flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-lg max-h-[calc(100%-2.25rem)] [&:not(.hidden)]:flex';
+        panel.className = 'sub-panel hidden absolute right-1 top-8 z-[80] min-w-[180px] flex-col overflow-hidden rounded-[10px] border border-line bg-white shadow-lg max-h-[calc(100%-2.25rem)] [&:not(.hidden)]:flex';
 
         const header = document.createElement('div');
         header.className = 'shrink-0 bg-sky-500 px-2.5 py-1.5 text-2xs font-bold text-white';
@@ -653,20 +653,20 @@ export function updateSideCard(prefix, team, slotNumber) {
 
         subs.forEach(({ slot, info: subInfo }) => {
             const { rating, endurance, pct } = playerMetrics(slot, subInfo);
-            const color  = pct >= 75 ? 'text-emerald-500' : pct >= 50 ? 'text-amber-500' : 'text-rose-500';
+            const color  = pct >= 75 ? 'text-positive-500' : pct >= 50 ? 'text-warning-500' : 'text-danger-500';
             const rank   = fitRank(subInfo);
-            const fitTag = rank === 0 ? '<span class="text-emerald-600">même poste</span>'
-                : rank === 1 ? '<span class="text-amber-600">poste secondaire</span>'
-                : '<span class="text-rose-500">hors poste</span>';
+            const fitTag = rank === 0 ? '<span class="text-positive-600">même poste</span>'
+                : rank === 1 ? '<span class="text-warning-600">poste secondaire</span>'
+                : '<span class="text-danger-500">hors poste</span>';
 
             const item = document.createElement('button');
             item.type = 'button';
-            item.className = 'w-full cursor-pointer border-0 border-b border-slate-200 bg-transparent px-2.5 py-1.5 text-left text-[11px] hover:bg-sky-50';
+            item.className = 'w-full cursor-pointer border-0 border-b border-line bg-transparent px-2.5 py-1.5 text-left text-[11px] hover:bg-sky-50';
             item.innerHTML = `
             <div class="font-bold" data-sub-name></div>
-            <div class="text-3xs text-slate-500"><span data-sub-position></span> · ${fitTag}</div>
+            <div class="text-3xs text-ink-muted"><span data-sub-position></span> · ${fitTag}</div>
             <div class="mt-0.5 flex flex-wrap gap-x-2 text-3xs font-semibold">
-                <span class="text-slate-600">${rating}</span>
+                <span class="text-ink-soft">${rating}</span>
                 <span class="${color}">${endurance}</span>
             </div>`;
             appendPromiseReminders(item, subInfo, true);

@@ -42,7 +42,7 @@ const emit = defineEmits(['make-promise', 'make-declaration']);
                 <template v-if="$slots.actions" #actions><slot name="actions" /></template>
                 <template #footer>
                     <slot name="footer" />
-                    <p v-if="player.description" class="mt-2 text-xs text-slate-500 italic">{{ player.description }}</p>
+                    <p v-if="player.description" class="mt-2 text-xs text-ink-muted italic">{{ player.description }}</p>
                 </template>
             </PlayerIdentityCard>
 
@@ -68,7 +68,7 @@ const emit = defineEmits(['make-promise', 'make-declaration']);
                                  :editable="chemistryEditable" />
         </template>
 
-        <div v-else class="flex items-center justify-center rounded-xl border border-dashed border-slate-200 p-10 text-slate-400 text-sm">
+        <div v-else class="flex items-center justify-center rounded-xl border border-dashed border-line p-10 text-ink-faint text-sm">
             {{ emptyText }}
         </div>
     </div>

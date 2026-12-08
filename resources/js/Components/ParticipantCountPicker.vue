@@ -30,7 +30,7 @@ defineProps({
         <ConfigRange v-model="count" :id="id" :label="label" :min="min" :max="max" :step="step" class="max-w-md" value-width="w-24">
             <template #value>{{ allLabel && count >= max ? allLabel : `${count} ${unit}` }}</template>
         </ConfigRange>
-        <p v-if="hint" class="text-xs text-slate-400">{{ hint }}</p>
-        <p v-if="error" class="text-xs text-rose-500">{{ error }}</p>
+        <p v-if="hint" class="text-xs text-ink-faint">{{ hint }}</p>
+        <p v-if="error" class="text-xs text-danger-500">{{ error }}</p>
     </div>
 </template>

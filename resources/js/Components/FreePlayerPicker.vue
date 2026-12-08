@@ -57,12 +57,12 @@ function sign(player) {
 </script>
 
 <template>
-    <section class="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4" aria-label="Ajouter un joueur">
-        <h3 class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">Joueurs libres</h3>
+    <section class="min-w-0 rounded-xl border border-line bg-surface-muted p-3 sm:p-4" aria-label="Ajouter un joueur">
+        <h3 class="mb-3 text-xs font-bold uppercase tracking-wider text-ink-muted">Joueurs libres</h3>
         <div class="mb-3 flex flex-wrap items-center gap-2">
             <input v-model="query" type="search" placeholder="Rechercher un joueur libre…" aria-label="Rechercher un joueur libre"
-                   class="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm" />
-            <select v-model="position" aria-label="Poste" class="rounded-full border border-slate-300 bg-white py-1.5 pl-3 pr-7 text-sm">
+                   class="min-w-0 flex-1 rounded-full border border-line-strong bg-white px-4 py-1.5 text-sm" />
+            <select v-model="position" aria-label="Poste" class="rounded-full border border-line-strong bg-white py-1.5 pl-3 pr-7 text-sm">
                 <option value="ALL">Tous les postes</option>
                 <option value="Goalkeeper">Gardiens</option>
                 <option value="Defender">Défenseurs</option>
@@ -70,23 +70,23 @@ function sign(player) {
                 <option value="Forward">Attaquants</option>
             </select>
         </div>
-        <p class="mb-2 text-xs text-slate-500">{{ players === null ? 'Chargement…' : `${filtered.length} joueur(s) libre(s)` }}</p>
-        <p v-if="error" class="mb-2 text-xs text-rose-600" role="alert">{{ error }}</p>
+        <p class="mb-2 text-xs text-ink-muted">{{ players === null ? 'Chargement…' : `${filtered.length} joueur(s) libre(s)` }}</p>
+        <p v-if="error" class="mb-2 text-xs text-danger-600" role="alert">{{ error }}</p>
 
-        <ul v-if="players !== null" class="max-h-[32rem] divide-y divide-slate-200 overflow-y-auto rounded-lg border border-slate-200 bg-white">
+        <ul v-if="players !== null" class="max-h-[32rem] divide-y divide-line overflow-y-auto rounded-lg border border-line bg-white">
             <li v-for="p in filtered.slice(0, SHOWN)" :key="p.id" class="flex items-center gap-2 px-3 py-2 text-sm">
                 <span v-if="p.position" :class="positionBadgeClass(p.position)" class="w-11 shrink-0 rounded-full px-2 py-0.5 text-center text-2xs font-bold">{{ positionShort(p.position) }}</span>
                 <button type="button" class="min-w-0 flex-1 text-left" :title="`Voir la fiche de ${p.name}`" @click="detailPlayer = p">
-                    <span class="block truncate font-medium text-slate-700 hover:text-teal-700">{{ p.name }}</span>
-                    <span class="block truncate text-2xs text-slate-500">{{ p.nationality ?? '—' }} · {{ p.salary }} / sem.</span>
+                    <span class="block truncate font-medium text-ink hover:text-accent-700">{{ p.name }}</span>
+                    <span class="block truncate text-2xs text-ink-muted">{{ p.nationality ?? '—' }} · {{ p.salary }} / sem.</span>
                 </button>
-                <span v-if="p.ovr" class="w-10 shrink-0 text-right text-xs font-semibold tabular-nums text-slate-600">{{ Number(p.ovr).toFixed(1) }}</span>
-                <button type="button" :disabled="signing !== null" class="shrink-0 rounded-full border border-teal-500 px-3 py-1 text-xs font-bold text-teal-700 hover:bg-teal-50 disabled:opacity-50" @click="sign(p)">
+                <span v-if="p.ovr" class="w-10 shrink-0 text-right text-xs font-semibold tabular-nums text-ink-soft">{{ Number(p.ovr).toFixed(1) }}</span>
+                <button type="button" :disabled="signing !== null" class="shrink-0 rounded-full border border-accent-500 px-3 py-1 text-xs font-bold text-accent-700 hover:bg-accent-50 disabled:opacity-50" @click="sign(p)">
                     {{ signing === p.id ? '…' : 'Signer' }}
                 </button>
             </li>
-            <li v-if="!filtered.length" class="px-3 py-6 text-center text-sm italic text-slate-500">Aucun joueur libre ne correspond.</li>
-            <li v-else-if="filtered.length > SHOWN" class="px-3 py-2 text-center text-xs text-slate-500">Affine la recherche pour voir les {{ filtered.length - SHOWN }} autres.</li>
+            <li v-if="!filtered.length" class="px-3 py-6 text-center text-sm italic text-ink-muted">Aucun joueur libre ne correspond.</li>
+            <li v-else-if="filtered.length > SHOWN" class="px-3 py-2 text-center text-xs text-ink-muted">Affine la recherche pour voir les {{ filtered.length - SHOWN }} autres.</li>
         </ul>
     <PlayerDetailModal :player="detailPlayer" @close="detailPlayer = null" />
     </section>

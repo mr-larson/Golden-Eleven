@@ -18,7 +18,7 @@ const morale = computed(() => moraleState(props.player.morale));
                     <span aria-hidden="true">{{ morale.emoji }}</span>
                     Moral · {{ morale.label }} · {{ player.morale }}/100
                 </p>
-                <p v-if="player.description" class="mt-2 text-xs italic text-slate-500">{{ player.description }}</p>
+                <p v-if="player.description" class="mt-2 text-xs italic text-ink-muted">{{ player.description }}</p>
             </template>
         </PlayerIdentityCard>
         <StatBars :player="player" highlight-position />

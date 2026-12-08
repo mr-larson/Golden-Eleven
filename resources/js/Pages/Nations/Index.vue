@@ -56,7 +56,7 @@
                 <template #item="{ item }">
                     <NationFlag :url="item.flag_url" :name="item.name" />
                     <span class="flex-1 truncate text-sm font-medium">{{ item.name }}</span>
-                    <span v-if="item.eleven" class="text-2xs font-semibold tabular-nums text-slate-500 shrink-0">{{ Number(item.eleven.ovr).toFixed(1) }}</span>
+                    <span v-if="item.eleven" class="text-2xs font-semibold tabular-nums text-ink-muted shrink-0">{{ Number(item.eleven.ovr).toFixed(1) }}</span>
                 </template>
 
                 <template #badges>
@@ -66,15 +66,15 @@
 
                 <Card as="div" class="sm:p-6">
                     <PlayerStatsPreview v-if="eleven" :stats="eleven.stats" :player-id="form.id" />
-                    <p v-if="eleven" class="-mt-2 mb-4 text-[11px] text-slate-400">
+                    <p v-if="eleven" class="-mt-2 mb-4 text-[11px] text-ink-faint">
                         Moyenne par stat des {{ eleven.size }} titulaires que l'IA aligne (OVR {{ Number(eleven.ovr).toFixed(1) }}).
                     </p>
-                    <p v-else class="mb-4 text-sm text-slate-400">
+                    <p v-else class="mb-4 text-sm text-ink-faint">
                         Pas assez de joueurs éligibles pour aligner un onze : pas de statistiques à afficher.
                     </p>
 
                     <form @submit.prevent="submit">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 text-slate-700">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 text-ink">
                             <FormField layout="grid" label="Style tactique" for="tactical_style" :error="form.errors.tactical_style">
                                 <select id="tactical_style" v-model="form.tactical_style" :class="selectClass">
                                     <option v-for="style in TACTICAL_STYLES" :key="style" :value="style">

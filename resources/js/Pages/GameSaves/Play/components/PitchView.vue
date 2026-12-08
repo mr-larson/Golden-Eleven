@@ -43,9 +43,9 @@ const ZONE_NAMES  = ['gardien', 'défenseur', 'milieu défensif', 'milieu offens
 
 // Pendant la prise : adéquation du joueur soulevé à chaque autre poste.
 const HALO = {
-    primary:   'ring-emerald-400 bg-emerald-400/25',
-    secondary: 'ring-amber-300 bg-amber-300/25',
-    off:       'ring-rose-500 bg-rose-500/25',
+    primary:   'ring-positive-400 bg-positive-400/25',
+    secondary: 'ring-warning-300 bg-warning-300/25',
+    off:       'ring-danger-500 bg-danger-500/25',
 };
 const HALO_TITLE = { primary: 'À son poste', secondary: 'Poste secondaire', off: 'Hors poste' };
 const pickFit = (slot, slotDef) => {
@@ -106,28 +106,28 @@ watch(openSlot, (v) => {
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
 
 const MASTERY_CHIP = {
-    primary:   { label: 'Poste', class: 'bg-emerald-100 text-emerald-700' },
-    secondary: { label: 'Secondaire', class: 'bg-amber-100 text-amber-700' },
-    off:       { label: 'Hors poste', class: 'bg-rose-100 text-rose-700' },
+    primary:   { label: 'Poste', class: 'bg-positive-100 text-positive-700' },
+    secondary: { label: 'Secondaire', class: 'bg-warning-100 text-warning-700' },
+    off:       { label: 'Hors poste', class: 'bg-danger-100 text-danger-700' },
 };
 </script>
 
 <template>
     <div class="h-[280px] border rounded-xl overflow-hidden"
-         :class="whiteboard ? 'border-slate-300 shadow-[0_4px_14px_rgba(15,23,42,0.12)]' : 'border-slate-200 shadow-sm'">
+         :class="whiteboard ? 'border-line-strong shadow-[0_4px_14px_rgba(15,23,42,0.12)]' : 'border-line shadow-sm'">
         <div class="relative w-full h-full">
             <div class="absolute inset-0" :class="whiteboard ? 'bg-white' : 'bg-gradient-to-r from-green-800 via-green-700 to-green-800'"></div>
             <template v-if="!whiteboard">
                 <div v-for="i in 8" :key="i" class="absolute top-0 h-full bg-green-900/15" :style="{ left:((i-1)*12.5)+'%', width:'12.5%' }"></div>
             </template>
-            <div class="absolute inset-2 pointer-events-none" :class="whiteboard ? 'text-slate-700/40' : 'text-white/40'">
+            <div class="absolute inset-2 pointer-events-none" :class="whiteboard ? 'text-ink/40' : 'text-white/40'">
                 <div class="absolute inset-0 border border-current rounded"></div>
                 <div class="absolute top-0 bottom-0 left-1/2 w-px bg-current"></div>
                 <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border border-current"></div>
                 <div class="absolute left-0 top-1/2 -translate-y-1/2 border border-current w-[9%] h-[55%]"></div>
                 <div class="absolute right-0 top-1/2 -translate-y-1/2 border border-current w-[9%] h-[55%]"></div>
-                <div class="absolute left-0 top-1/2 -translate-y-1/2 border border-current w-[2%] h-[22%]" :class="whiteboard ? 'bg-slate-100' : 'bg-white/15'"></div>
-                <div class="absolute right-0 top-1/2 -translate-y-1/2 border border-current w-[2%] h-[22%]" :class="whiteboard ? 'bg-slate-100' : 'bg-white/15'"></div>
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 border border-current w-[2%] h-[22%]" :class="whiteboard ? 'bg-surface-sunken' : 'bg-white/15'"></div>
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 border border-current w-[2%] h-[22%]" :class="whiteboard ? 'bg-surface-sunken' : 'bg-white/15'"></div>
             </div>
 
             <template v-if="formationData">
@@ -162,9 +162,9 @@ const MASTERY_CHIP = {
                          class="flex flex-col items-center transition-transform duration-150 hover:scale-110"
                          :class="pickedPlayer ? 'scale-110' : ''">
                         <div class="w-8 h-8 rounded-full border-2 border-dashed flex items-center justify-center font-black text-sm shadow-sm"
-                             :class="pickedPlayer ? 'border-amber-400 bg-amber-100 text-slate-700 animate-pulse' : whiteboard ? 'border-slate-400 bg-slate-50 text-slate-700' : 'border-white/80 bg-black/25 text-white'">+</div>
+                             :class="pickedPlayer ? 'border-warning-400 bg-warning-100 text-ink animate-pulse' : whiteboard ? 'border-slate-400 bg-surface-muted text-ink' : 'border-white/80 bg-black/25 text-white'">+</div>
                         <div class="mt-0.5 px-1 rounded text-3xs font-semibold leading-tight pointer-events-none"
-                             :class="[whiteboard ? 'bg-slate-100 text-slate-700' : whiteboard ? 'bg-slate-100 text-slate-700' : 'bg-black/60 text-white']">
+                             :class="[whiteboard ? 'bg-surface-sunken text-ink' : whiteboard ? 'bg-surface-sunken text-ink' : 'bg-black/60 text-white']">
                             {{ ZONE_LABELS[slotDef.zone] ?? slot }} vide
                         </div>
                     </div>
@@ -177,12 +177,12 @@ const MASTERY_CHIP = {
                         <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center overflow-hidden shadow-md transition-all"
                              :class="[
                                 isPickedUp(playerForSlot(slot))
-                                    ? 'border-amber-300 ring-4 ring-amber-300/60 animate-pulse'
+                                    ? 'border-warning-300 ring-4 ring-warning-300/60 animate-pulse'
                                     : selectedSlot === Number(slot)
-                                        ? 'border-teal-300 ring-2 ring-teal-200'
-                                        : statusOf(playerForSlot(slot)) ? 'border-rose-500 ring-2 ring-rose-500/70'
+                                        ? 'border-accent-300 ring-2 ring-accent-200'
+                                        : statusOf(playerForSlot(slot)) ? 'border-danger-500 ring-2 ring-danger-500/70'
                                         : 'border-white/70',
-                                slotDef.zone===0?'bg-amber-500':slotDef.zone===1?'bg-blue-500':slotDef.zone===2?'bg-emerald-500':slotDef.zone===3?'bg-orange-500':'bg-rose-500'
+                                slotDef.zone===0?'bg-warning-500':slotDef.zone===1?'bg-blue-500':slotDef.zone===2?'bg-positive-500':slotDef.zone===3?'bg-orange-500':'bg-danger-500'
                             ]">
                             <PlayerPhoto :zoomable="false" v-if="playerForSlot(slot) && playerPhotoUrl(playerForSlot(slot))"
                                  :src="playerPhotoUrl(playerForSlot(slot))" class="w-full h-full object-cover pointer-events-none" alt=""/>
@@ -203,39 +203,39 @@ const MASTERY_CHIP = {
                              :title="statusOf(playerForSlot(slot)).label">{{ statusOf(playerForSlot(slot)).icon }}</div>
                         <!-- Capitaine (coin bas droit de la photo) -->
                         <div v-if="playerForSlot(slot)?.is_captain"
-                             class="absolute top-5 -right-1.5 w-3.5 h-3.5 rounded-sm bg-amber-400 border border-white text-[8px] leading-[11px] text-slate-700 text-center font-black pointer-events-none"
+                             class="absolute top-5 -right-1.5 w-3.5 h-3.5 rounded-sm bg-warning-400 border border-white text-[8px] leading-[11px] text-ink text-center font-black pointer-events-none"
                              title="Capitaine">C</div>
                         <!-- Endurance -->
                         <StaminaBar v-if="playerForSlot(slot)" :value="staminaOf(playerForSlot(slot))"
                                     class="mt-0.5 h-[3px] w-8 pointer-events-none"
-                                    :class="whiteboard ? 'bg-slate-200' : 'bg-black/40'"
+                                    :class="whiteboard ? 'bg-surface-strong' : 'bg-black/40'"
                                     :title="`Endurance ${staminaOf(playerForSlot(slot))}`" />
                         <template v-if="slotMastery">
                             <div v-if="slotMastery(slot, slotDef) === 'off'"
-                                 class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-rose-500 border border-white text-[8px] leading-[12px] text-white text-center font-bold pointer-events-none"
+                                 class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-danger-500 border border-white text-[8px] leading-[12px] text-white text-center font-bold pointer-events-none"
                                  title="Hors poste : malus appliqué en match">!</div>
                             <div v-else-if="slotMastery(slot, slotDef) === 'secondary'"
-                                 class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-400 border border-white text-[8px] leading-[12px] text-slate-700 text-center font-bold pointer-events-none"
+                                 class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-warning-400 border border-white text-[8px] leading-[12px] text-ink text-center font-bold pointer-events-none"
                                  title="Poste secondaire : bonus réduit">2</div>
                         </template>
                         <div class="mt-0.5 px-1 rounded text-3xs font-semibold leading-tight text-center max-w-[64px] truncate pointer-events-none"
                              :title="ZONE_NAMES[slotDef.zone]"
                              :class="[isPickedUp(playerForSlot(slot))
-                                ? 'bg-amber-300 text-slate-700'
-                                : selectedSlot === Number(slot) ? 'bg-teal-100 text-teal-800'
-                                : statusOf(playerForSlot(slot)) ? 'bg-rose-600/90 text-white' : whiteboard ? 'bg-slate-100 text-slate-700' : 'bg-black/60 text-white']">
+                                ? 'bg-warning-300 text-ink'
+                                : selectedSlot === Number(slot) ? 'bg-accent-100 text-accent-800'
+                                : statusOf(playerForSlot(slot)) ? 'bg-danger-600/90 text-white' : whiteboard ? 'bg-surface-sunken text-ink' : 'bg-black/60 text-white']">
                             {{ playerForSlot(slot)?.lastname ?? '—' }}
                         </div>
                     </div>
                 </div>
 
                 <div v-if="pickedPlayer"
-                     class="absolute bottom-1 left-1/2 -translate-x-1/2 max-w-[95%] flex items-center gap-2 bg-amber-400/95 text-slate-700 text-2xs font-bold pl-3 pr-1 py-0.5 rounded-full shadow-md pointer-events-none whitespace-nowrap">
+                     class="absolute bottom-1 left-1/2 -translate-x-1/2 max-w-[95%] flex items-center gap-2 bg-warning-400/95 text-ink text-2xs font-bold pl-3 pr-1 py-0.5 rounded-full shadow-md pointer-events-none whitespace-nowrap">
                     <span class="truncate">⚡ {{ pickupHint }}</span>
                     <span v-if="masteryFor" class="shrink-0 flex items-center gap-1 text-3xs font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>poste
-                        <span class="w-2 h-2 rounded-full bg-amber-300 ml-1"></span>2nd
-                        <span class="w-2 h-2 rounded-full bg-rose-500 ml-1"></span>hors
+                        <span class="w-2 h-2 rounded-full bg-positive-400"></span>poste
+                        <span class="w-2 h-2 rounded-full bg-warning-300 ml-1"></span>2nd
+                        <span class="w-2 h-2 rounded-full bg-danger-500 ml-1"></span>hors
                     </span>
                     <button type="button" @click.stop="emit('cancel-pickup')"
                             class="shrink-0 px-1.5 rounded-full bg-white/60 hover:bg-white text-2xs pointer-events-auto"
@@ -246,27 +246,27 @@ const MASTERY_CHIP = {
                 <div v-if="openSlot && openSlotDef"
                      class="absolute inset-2 z-10 bg-white/95 rounded-lg shadow-xl flex flex-col overflow-hidden"
                      @click.stop>
-                    <div class="flex items-center justify-between px-3 py-1.5 border-b border-slate-200 shrink-0">
-                        <span class="text-[11px] font-bold text-slate-700">
+                    <div class="flex items-center justify-between px-3 py-1.5 border-b border-line shrink-0">
+                        <span class="text-[11px] font-bold text-ink">
                             Poste {{ ZONE_LABELS[openSlotDef.zone] }} vide — qui faire entrer ?
                         </span>
                         <button type="button" @click="openSlot = null"
-                                class="text-2xs font-bold text-slate-400 hover:text-slate-700 px-1.5">✕</button>
+                                class="text-2xs font-bold text-ink-faint hover:text-ink px-1.5">✕</button>
                     </div>
                     <div class="flex-1 overflow-y-auto p-1.5 space-y-1">
                         <button v-for="c in openSlotCandidates" :key="c.player.id" type="button"
                                 @click="chooseCandidate(c.player)"
                                 class="w-full flex items-center gap-2 px-2 py-1 rounded-md border text-left transition-all"
-                                :class="c.unavailable ? 'border-slate-300 bg-slate-50 opacity-60 hover:opacity-100' : 'border-slate-300 bg-white hover:bg-teal-50 hover:border-teal-300'">
+                                :class="c.unavailable ? 'border-line-strong bg-surface-muted opacity-60 hover:opacity-100' : 'border-line-strong bg-white hover:bg-accent-50 hover:border-accent-300'">
                             <PlayerPhoto :zoomable="false" v-if="playerPhotoUrl(c.player)" :src="playerPhotoUrl(c.player)" class="w-6 h-6 rounded-full object-cover" alt="" />
-                            <span class="flex-1 min-w-0 text-xs font-semibold text-slate-700 truncate">{{ c.player.lastname }}</span>
+                            <span class="flex-1 min-w-0 text-xs font-semibold text-ink truncate">{{ c.player.lastname }}</span>
                             <span v-if="c.unavailable" class="text-[11px]" :title="c.unavailable">{{ c.unavailableIcon }}</span>
                             <span v-if="c.mastery" class="px-1.5 py-0.5 rounded-full text-3xs font-bold" :class="MASTERY_CHIP[c.mastery].class">
                                 {{ MASTERY_CHIP[c.mastery].label }}
                             </span>
-                            <span class="w-8 text-right text-2xs font-bold text-slate-400" title="Endurance">{{ c.player.stamina ?? c.player.stats?.stamina ?? '—' }}</span>
+                            <span class="w-8 text-right text-2xs font-bold text-ink-faint" title="Endurance">{{ c.player.stamina ?? c.player.stats?.stamina ?? '—' }}</span>
                         </button>
-                        <p v-if="!openSlotCandidates.length" class="text-xs text-slate-500 italic text-center py-4">
+                        <p v-if="!openSlotCandidates.length" class="text-xs text-ink-muted italic text-center py-4">
                             Aucun remplaçant disponible.
                         </p>
                     </div>

@@ -25,9 +25,9 @@ const form = useForm({
 <template>
     <section>
         <header>
-            <h2 class="text-lg font-medium text-slate-600">Informations du profil</h2>
+            <h2 class="text-lg font-medium text-ink-soft">Informations du profil</h2>
 
-            <p class="mt-1 text-sm text-slate-500">
+            <p class="mt-1 text-sm text-ink-muted">
                 Mets à jour le nom et l'adresse e-mail de ton compte.
             </p>
         </header>
@@ -65,13 +65,13 @@ const form = useForm({
             </div>
 
             <div v-if="mustVerifyEmail && user.email_verified_at === null">
-                <p class="text-sm mt-2 text-slate-700">
+                <p class="text-sm mt-2 text-ink">
                     Ton adresse e-mail n'est pas vérifiée.
                     <Link
                         :href="route('verification.send')"
                         method="post"
                         as="button"
-                        class="underline text-sm text-slate-600 hover:text-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500"
+                        class="underline text-sm text-ink-soft hover:text-ink rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-500"
                     >
                         Clique ici pour renvoyer l'e-mail de vérification.
                     </Link>
@@ -79,7 +79,7 @@ const form = useForm({
 
                 <div
                     v-show="status === 'verification-link-sent'"
-                    class="mt-2 font-medium text-sm text-emerald-600"
+                    class="mt-2 font-medium text-sm text-positive-600"
                 >
                     Un nouveau lien de vérification a été envoyé à ton adresse e-mail.
                 </div>
@@ -94,7 +94,7 @@ const form = useForm({
                     leave-active-class="transition ease-in-out"
                     leave-to-class="opacity-0"
                 >
-                    <p v-if="form.recentlySuccessful" class="text-sm text-slate-600">Enregistré.</p>
+                    <p v-if="form.recentlySuccessful" class="text-sm text-ink-soft">Enregistré.</p>
                 </Transition>
             </div>
         </form>

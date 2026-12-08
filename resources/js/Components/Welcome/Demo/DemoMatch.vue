@@ -67,12 +67,12 @@ onBeforeUnmount(() => clearInterval(intro));
 const VERDICTS = {
     defense: {
         result: 'failed', text: `Passe interceptée par ${defender.lastname} !`,
-        banner: '✅ Passe interceptée : le ballon est à toi.', tone: 'bg-emerald-50 text-emerald-700',
+        banner: '✅ Passe interceptée : le ballon est à toi.', tone: 'bg-positive-50 text-positive-700',
         followUp: () => Object.assign(FOLLOW_UP, action(10, 'internal', 'pass-success', 'success', `${defender.lastname} relance proprement vers l'avant.`, defender, 3)),
     },
     attack: {
         result: 'success', text: `La passe de ${attacker.lastname} passe, l'attaque se poursuit.`,
-        banner: "❌ La passe passe : l'adversaire garde le ballon.", tone: 'bg-rose-50 text-rose-600',
+        banner: "❌ La passe passe : l'adversaire garde le ballon.", tone: 'bg-danger-50 text-danger-600',
         followUp: () => Object.assign(FOLLOW_UP, action(10, 'external', 'dribble-success', 'success', `${attacker.lastname} se présente devant ton but !`, attacker, 4)),
     },
     tie: { result: 'neutral', text: 'Duel équilibré, le ballon reste au milieu.', banner: '⚖️ Duel équilibré.', tone: 'bg-slate-100 text-slate-600', followUp: null },
@@ -125,10 +125,10 @@ function retry() {
             <ul class="mt-2 grid grid-cols-3 gap-2" aria-label="Défenses possibles">
                 <li v-for="o in DEFENSE_OPTIONS" :key="o.key">
                     <button type="button" :data-demo="`duel-${o.key}`" :disabled="phase !== 'choose'" @click="choose(o.key)"
-                            class="w-full rounded-lg border px-2 py-1.5 text-center text-2xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                            class="w-full rounded-lg border px-2 py-1.5 text-center text-2xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
                             :class="[
-                                choice === o.key ? 'border-teal-400 bg-teal-50 text-teal-700' : 'border-slate-200 bg-white text-slate-600',
-                                phase === 'choose' ? 'cursor-pointer hover:border-teal-300 hover:bg-slate-50' : 'cursor-default',
+                                choice === o.key ? 'border-accent-400 bg-accent-50 text-accent-700' : 'border-slate-200 bg-white text-slate-600',
+                                phase === 'choose' ? 'cursor-pointer hover:border-accent-300 hover:bg-slate-50' : 'cursor-default',
                                 phase !== 'choose' && choice !== o.key ? 'opacity-50' : '',
                             ]">
                         <span class="block text-base" aria-hidden="true">{{ o.icon }}</span>{{ o.label }}
@@ -136,7 +136,7 @@ function retry() {
                 </li>
             </ul>
             <p class="mt-2 text-3xs leading-4 text-slate-500">
-                <strong class="text-teal-700">Intercepter</strong> est le bon contre face à une passe : +{{ GOOD_COUNTER_BONUS }} pour ta défense. Un mauvais choix donne ce bonus à l'attaque.
+                <strong class="text-accent-700">Intercepter</strong> est le bon contre face à une passe : +{{ GOOD_COUNTER_BONUS }} pour ta défense. Un mauvais choix donne ce bonus à l'attaque.
             </p>
 
             <dl class="mt-3 space-y-1.5 text-xs">
@@ -148,17 +148,17 @@ function retry() {
                     </dd>
                 </div>
                 <div class="rounded-lg bg-slate-50 px-3 py-1.5">
-                    <dt class="flex justify-between font-semibold text-slate-600"><span>{{ defender.lastname }} <span class="font-normal text-slate-400">(toi)</span></span><span class="font-mono text-teal-700">{{ revealed ? fmt(defenseTotal) : '–' }}</span></dt>
+                    <dt class="flex justify-between font-semibold text-slate-600"><span>{{ defender.lastname }} <span class="font-normal text-slate-400">(toi)</span></span><span class="font-mono text-accent-700">{{ revealed ? fmt(defenseTotal) : '–' }}</span></dt>
                     <dd class="font-mono text-2xs text-slate-400">
                         {{ defender.defense }} + dé <span class="duel-die">{{ dice.def || '?' }}</span> ÷ 2
-                        <span v-if="revealed && good" class="text-teal-600">+ {{ GOOD_COUNTER_BONUS }} bon contre</span>
+                        <span v-if="revealed && good" class="text-accent-600">+ {{ GOOD_COUNTER_BONUS }} bon contre</span>
                     </dd>
                 </div>
             </dl>
             <p v-if="revealed" class="mt-2 rounded-lg px-3 py-1.5 text-xs font-bold" :class="verdict.tone" aria-live="polite">{{ verdict.banner }}</p>
             <div v-if="revealed" class="mt-auto flex flex-wrap gap-2 pt-3">
                 <button type="button" class="rounded-full border border-slate-200 px-3 py-1 text-2xs font-semibold text-slate-600 hover:bg-slate-50" @click="retry">↻ Rejouer le duel</button>
-                <button type="button" data-demo="duel-back" class="rounded-full bg-teal-500 px-3 py-1 text-2xs font-bold text-white hover:bg-teal-400" @click="$emit('exit')">Retour au tableau de bord</button>
+                <button type="button" data-demo="duel-back" class="rounded-full bg-accent-500 px-3 py-1 text-2xs font-bold text-white hover:bg-accent-400" @click="$emit('exit')">Retour au tableau de bord</button>
             </div>
         </Card>
     </div>

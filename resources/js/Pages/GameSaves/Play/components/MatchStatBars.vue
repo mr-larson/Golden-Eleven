@@ -17,15 +17,15 @@ const statBarWidth = (value, other) => value + other ? value / (value + other) *
 </script>
 
 <template>
-            <div ref="root" class="border border-slate-200 rounded-xl bg-slate-50 p-4 shadow-card">
+            <div ref="root" class="border border-line rounded-xl bg-surface-muted p-4 shadow-card">
                 <SectionTitle class="mb-3">Comparatif équipes</SectionTitle>
                 <div class="space-y-2">
                     <div v-for="bar in bars" :key="bar.label">
-                        <div class="text-2xs text-slate-400 text-center mb-0.5">{{ bar.label }}</div>
+                        <div class="text-2xs text-ink-faint text-center mb-0.5">{{ bar.label }}</div>
                         <div class="flex items-center gap-2">
                             <div class="w-8 text-right text-xs font-black"
-                                 :class="bar.home > bar.away ? 'text-blue-600' : 'text-slate-500'">{{ animatedCount(bar, 'home') }}</div>
-                            <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                 :class="bar.home > bar.away ? 'text-blue-600' : 'text-ink-muted'">{{ animatedCount(bar, 'home') }}</div>
+                            <div class="flex-1 h-2.5 bg-surface-sunken rounded-full overflow-hidden">
                                 <div class="h-full flex origin-center" :style="{ transform: `scaleX(${animatedValue(bar.label) / 100})` }">
                                 <div class="h-full bg-blue-500"
                                      :style="{ width: statBarWidth(bar.home, bar.away) + '%' }"></div>
@@ -34,7 +34,7 @@ const statBarWidth = (value, other) => value + other ? value / (value + other) *
                                 </div>
                             </div>
                             <div class="w-8 text-left text-xs font-black"
-                                 :class="bar.away > bar.home ? 'text-orange-500' : 'text-slate-500'">{{ animatedCount(bar, 'away') }}</div>
+                                 :class="bar.away > bar.home ? 'text-orange-500' : 'text-ink-muted'">{{ animatedCount(bar, 'away') }}</div>
                         </div>
                     </div>
                 </div>

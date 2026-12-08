@@ -413,7 +413,7 @@ onMounted(() => {
             <H2>Draft — Saison {{ gameSave.season }}</H2>
         </template>
 
-        <div class="min-h-full bg-slate-50 p-2 sm:p-4">
+        <div class="min-h-full bg-surface-muted p-2 sm:p-4">
             <div class="max-w-7xl mx-auto">
 
                 <!-- ══════ PICK ANIMATION OVERLAY ══════ -->
@@ -422,8 +422,8 @@ onMounted(() => {
                 <!-- ══════ DRAFT TERMINÉ ══════ -->
                 <div v-if="draftCompleted" class="text-center py-16">
                     <div class="text-5xl mb-4">🏆</div>
-                    <h2 class="text-2xl font-black text-slate-700 mb-2">Draft terminé !</h2>
-                    <p class="text-sm text-slate-500 mb-2">
+                    <h2 class="text-2xl font-black text-ink mb-2">Draft terminé !</h2>
+                    <p class="text-sm text-ink-muted mb-2">
                         {{ pickLog.length }} joueurs ont été sélectionnés.
                         Ton équipe compte {{ myRosterCount }} joueurs.
                     </p>
@@ -444,8 +444,8 @@ onMounted(() => {
                                 <div class="flex items-center gap-2 mb-2">
                                     <TeamLogo :team="myTeam" size="md" shape="rounded" fallback="none" />
                                     <div>
-                                        <div class="text-xs font-bold text-teal-700">{{ myTeam?.name }}</div>
-                                        <div class="text-2xs text-teal-500">{{ myRosterCount }}/18 joueurs • Budget draft {{ myBudget }} <GameBanknote /></div>
+                                        <div class="text-xs font-bold text-accent-700">{{ myTeam?.name }}</div>
+                                        <div class="text-2xs text-accent-500">{{ myRosterCount }}/18 joueurs • Budget draft {{ myBudget }} <GameBanknote /></div>
                                     </div>
                                 </div>
                                 <TeamStyleBadges :team="myTeam" size="sm" />
@@ -460,7 +460,7 @@ onMounted(() => {
 
                                 <!-- Sélecteur équipe -->
                                 <select v-model="inspectedTeamId"
-                                        class="w-full px-2 py-1 mb-2" :class="fieldClass({ shape: 'rect', size: 'sm', border: 'border-slate-300' })">
+                                        class="w-full px-2 py-1 mb-2" :class="fieldClass({ shape: 'rect', size: 'sm', border: 'border-line-strong' })">
                                     <option v-for="t in draftOrderTeams" :key="t.id" :value="t.id">
                                         {{ t.name }} ({{ t.rosterCount }})
                                     </option>
@@ -469,13 +469,13 @@ onMounted(() => {
                                 <!-- Liste des joueurs piochés -->
                                 <div class="max-h-[200px] overflow-y-auto space-y-1">
                                     <div v-for="pick in inspectedRoster" :key="pick.player_id"
-                                         class="flex items-center gap-2 px-2 py-1 rounded-lg bg-slate-50 text-[11px]">
+                                         class="flex items-center gap-2 px-2 py-1 rounded-lg bg-surface-muted text-[11px]">
                                         <PlayerAvatar :player="pick" size="xs" />
-                                        <span class="flex-1 font-semibold text-slate-700 truncate">{{ pick.player_name }}</span>
+                                        <span class="flex-1 font-semibold text-ink truncate">{{ pick.player_name }}</span>
                                         <PositionBadge :position="pick.position" />
-                                        <span class="text-3xs text-slate-400">{{ pick.cost }} <GameBanknote /></span>
+                                        <span class="text-3xs text-ink-faint">{{ pick.cost }} <GameBanknote /></span>
                                     </div>
-                                    <p v-if="!inspectedRoster.length" class="text-2xs text-slate-500 italic text-center py-2">
+                                    <p v-if="!inspectedRoster.length" class="text-2xs text-ink-muted italic text-center py-2">
                                         Aucun joueur pioché
                                     </p>
                                 </div>
@@ -495,10 +495,10 @@ onMounted(() => {
 
                             <Card tone="white" padding="none" as="div" class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
                                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                                    <h1 class="text-sm font-bold text-slate-700">
+                                    <h1 class="text-sm font-bold text-ink">
                                         Tour {{ draft?.round ?? 1 }} — Pick {{ (draft?.current_pick_index ?? 0) + 1 }} / {{ draft?.order?.length ?? 0 }}
                                     </h1>
-                                    <p class="text-xs text-slate-500">{{ availablePlayers.length }} joueurs disponibles</p>
+                                    <p class="text-xs text-ink-muted">{{ availablePlayers.length }} joueurs disponibles</p>
                                 </div>
                                 <div role="status">
                                     <div v-if="isProcessing && !isMyTurn" class="flex items-center gap-2">
@@ -506,12 +506,12 @@ onMounted(() => {
                                             <TeamLogo :team="currentTeam" size="md" />
                                             <PixelLoader class="absolute -bottom-1 -right-1 bg-white p-0.5" size="sm" />
                                         </div>
-                                        <span class="text-sm font-bold text-slate-600">
+                                        <span class="text-sm font-bold text-ink-soft">
                                             {{ currentTeam?.name ?? '—' }} est en train de choisir...
                                         </span>
                                     </div>
                                     <div v-else-if="aiStalled && !isMyTurn" class="flex flex-wrap items-center gap-2">
-                                        <span class="text-sm font-bold text-rose-600">
+                                        <span class="text-sm font-bold text-danger-600">
                                             Le draft de {{ currentTeam?.name ?? 'l\'IA' }} ne progresse plus.
                                         </span>
                                         <button type="button" @click="retryAiPicks"
@@ -519,7 +519,7 @@ onMounted(() => {
                                             Réessayer
                                         </button>
                                     </div>
-                                    <div v-else-if="isMyTurn" class="text-sm font-bold text-teal-700">
+                                    <div v-else-if="isMyTurn" class="text-sm font-bold text-accent-700">
                                         🎯 <span v-if="humanTeamIds.length > 1">{{ myTeam?.name }} — à toi de piocher !</span>
                                         <span v-else>C'est ton tour ! Choisis un joueur.</span>
                                     </div>
@@ -527,12 +527,12 @@ onMounted(() => {
                             </Card>
                             <!-- Bouton terminer le draft (à partir de 14 joueurs, ou plus rien d'abordable) -->
                             <div v-if="isMyTurn && canFinishDraft" class="mb-4 text-center">
-                                <p v-if="myRosterCount < MIN_SQUAD" class="mb-2 text-sm text-teal-700">
+                                <p v-if="myRosterCount < MIN_SQUAD" class="mb-2 text-sm text-accent-700">
                                     Plus aucun joueur n'est dans ton budget : tu peux terminer ton draft avec {{ myRosterCount }} joueurs.
                                 </p>
                                 <button @click="finishMyDraft"
                                         :disabled="isProcessing"
-                                        class="px-6 py-2.5 rounded-xl text-sm font-bold border-2 border-teal-500 text-teal-600 bg-teal-50 hover:bg-teal-500 hover:text-white transition-all disabled:opacity-50">
+                                        class="px-6 py-2.5 rounded-xl text-sm font-bold border-2 border-accent-500 text-accent-600 bg-accent-50 hover:bg-accent-500 hover:text-white transition-all disabled:opacity-50">
                                     ✅ Terminer mon draft ({{ myRosterCount }} joueurs)
                                 </button>
                             </div>
@@ -557,7 +557,7 @@ onMounted(() => {
                                                     <PlayerCompareButton v-model="comparison" :player="player" />
                                                 </template>
                                             </RecruitRow>
-                                            <p v-if="!filteredPlayers.length" class="p-3 text-xs text-slate-500">Aucun joueur ne correspond aux filtres.</p>
+                                            <p v-if="!filteredPlayers.length" class="p-3 text-xs text-ink-muted">Aucun joueur ne correspond aux filtres.</p>
                                         </div>
                                     </div>
                                 </Card>
@@ -567,12 +567,12 @@ onMounted(() => {
                                         <PlayerIdentityCard :player="inspectedPlayer" :show-captain-badge="false"
                                                             :subtitle="`${positionLabel(inspectedPlayer.position)} · Note au poste ${positionRating(inspectedPlayer)}`">
                                             <template #footer>
-                                                <p v-if="inspectedPlayer.description" class="mt-2 text-xs italic text-slate-500">{{ inspectedPlayer.description }}</p>
+                                                <p v-if="inspectedPlayer.description" class="mt-2 text-xs italic text-ink-muted">{{ inspectedPlayer.description }}</p>
                                             </template>
                                         </PlayerIdentityCard>
                                         <Card tone="white" padding="sm" as="div" class="flex flex-wrap items-center justify-between gap-2 text-xs">
                                             <span>Moral <strong :class="moraleState(inspectedPlayer.morale).text">{{ inspectedPlayer.morale ?? 60 }}/100</strong></span>
-                                            <span>Coût draft <strong class="text-teal-700">{{ draftCost(inspectedPlayer) }} <GameBanknote /></strong></span>
+                                            <span>Coût draft <strong class="text-accent-700">{{ draftCost(inspectedPlayer) }} <GameBanknote /></strong></span>
                                             <ButtonPrimary type="button" size="sm" :disabled="isProcessing || !canAfford(inspectedPlayer)" @click="pickPlayer(inspectedPlayer)">
                                                 {{ canAfford(inspectedPlayer) ? 'Piocher' : 'Budget insuffisant' }}
                                             </ButtonPrimary>
@@ -586,16 +586,16 @@ onMounted(() => {
 
                             <!-- Pas mon tour → derniers picks -->
                             <div v-else-if="!draftCompleted"
-                                 class="border border-dashed border-slate-200 rounded-xl p-6 text-slate-400">
+                                 class="border border-dashed border-line rounded-xl p-6 text-ink-faint">
                                 <p class="text-center text-xs mb-4">Les autres équipes sont en train de piocher... Tu pourras choisir quand ce sera ton tour.</p>
 
                                 <div v-if="pickLog.length" class="flex flex-col gap-2 max-w-md mx-auto">
                                     <div v-for="pick in recentPicks" :key="pick.player_id"
-                                         class="flex items-center gap-3 bg-white border border-slate-200 rounded-lg px-3 py-2">
+                                         class="flex items-center gap-3 bg-white border border-line rounded-lg px-3 py-2">
                                         <TeamLogo :team="teamsById.get(pick.team_id) ?? { name: pick.team_name }" size="md" />
                                         <div class="flex-1 text-left">
-                                            <p class="text-sm font-semibold text-slate-700">{{ pick.player_name }}</p>
-                                            <p class="text-2xs text-slate-400">{{ pick.team_name }}</p>
+                                            <p class="text-sm font-semibold text-ink">{{ pick.player_name }}</p>
+                                            <p class="text-2xs text-ink-faint">{{ pick.team_name }}</p>
                                         </div>
                                         <PositionBadge :position="pick.position" size="sm" />
                                     </div>
@@ -611,14 +611,14 @@ onMounted(() => {
         <Modal :show="!!rosterModalTeam" max-width="2xl" @close="rosterModalTeamId = null"
                :title="`${rosterModalTeam?.name ?? ''} · ${rosterModalPicks.length} joueur${rosterModalPicks.length > 1 ? 's' : ''} pioché${rosterModalPicks.length > 1 ? 's' : ''}`">
                 <div v-if="rosterModalPicks.length" class="grid gap-3 sm:grid-cols-2">
-                    <div class="max-h-[55vh] space-y-1 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-2 shadow-card">
+                    <div class="max-h-[55vh] space-y-1 overflow-y-auto rounded-xl border border-line bg-surface-muted p-2 shadow-card">
                         <button v-for="pick in rosterModalPicks" :key="pick.player_id" type="button"
                                 class="block w-full rounded-lg border px-2 py-2 text-left text-xs"
-                                :class="rosterModalPick?.player_id === pick.player_id ? 'border-teal-300 bg-teal-50' : 'border-slate-300 bg-white hover:border-slate-300'"
+                                :class="rosterModalPick?.player_id === pick.player_id ? 'border-accent-300 bg-accent-50' : 'border-line-strong bg-white hover:border-line-strong'"
                                 :aria-pressed="rosterModalPick?.player_id === pick.player_id"
                                 @click="rosterModalPlayerId = pick.player_id">
-                            <span class="block font-semibold text-slate-700">{{ pick.player_name }}</span>
-                            <span class="text-2xs text-slate-500">{{ positionLabel(pick.position) }} · Tour {{ pick.round }} · {{ pick.total_cost ?? pick.cost }} <GameBanknote /></span>
+                            <span class="block font-semibold text-ink">{{ pick.player_name }}</span>
+                            <span class="text-2xs text-ink-muted">{{ positionLabel(pick.position) }} · Tour {{ pick.round }} · {{ pick.total_cost ?? pick.cost }} <GameBanknote /></span>
                         </button>
                     </div>
                     <div v-if="rosterModalPlayer" class="min-w-0 space-y-2">
@@ -626,9 +626,9 @@ onMounted(() => {
                                             :subtitle="`${positionLabel(rosterModalPlayer.position)} · Moral ${rosterModalPlayer.morale ?? 60}/100`" />
                         <StatBars :player="rosterModalPlayer" highlight-position />
                     </div>
-                    <p v-else class="text-xs text-slate-500">La fiche détaillée de ce joueur est indisponible.</p>
+                    <p v-else class="text-xs text-ink-muted">La fiche détaillée de ce joueur est indisponible.</p>
                 </div>
-                <p v-else class="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">Cette équipe n’a encore pioché aucun joueur.</p>
+                <p v-else class="rounded-xl bg-surface-muted p-4 text-sm text-ink-muted">Cette équipe n’a encore pioché aucun joueur.</p>
         </Modal>
     </AuthenticatedLayout>
 </template>

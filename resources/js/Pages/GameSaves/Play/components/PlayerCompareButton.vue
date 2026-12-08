@@ -18,8 +18,8 @@ function toggle() {
 
 <template>
     <button type="button"
-            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border bg-white hover:border-teal-500 focus-visible:ring-2 focus-visible:ring-teal-500"
-            :class="selected ? 'border-teal-500 text-teal-700 ring-1 ring-teal-500' : 'border-slate-300 text-slate-500'"
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border bg-white hover:border-accent-500 focus-visible:ring-2 focus-visible:ring-accent-500"
+            :class="selected ? 'border-accent-500 text-accent-700 ring-1 ring-accent-500' : 'border-line-strong text-ink-muted'"
             :aria-pressed="selected"
             :aria-label="`${label} · ${player.firstname} ${player.lastname}`"
             :title="label"

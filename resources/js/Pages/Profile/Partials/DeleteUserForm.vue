@@ -40,9 +40,9 @@ const closeModal = () => {
 <template>
     <section class="space-y-6">
         <header>
-            <h2 class="text-lg font-medium text-rose-600">Supprimer le compte</h2>
+            <h2 class="text-lg font-medium text-danger-600">Supprimer le compte</h2>
 
-            <p class="mt-1 text-sm text-slate-500">
+            <p class="mt-1 text-sm text-ink-muted">
                 Une fois ton compte supprimé, toutes ses données seront définitivement effacées. Avant de le supprimer,
                 télécharge les informations que tu souhaites conserver.
             </p>
@@ -52,11 +52,11 @@ const closeModal = () => {
 
         <Modal :show="confirmingUserDeletion" @close="closeModal">
             <div class="p-6">
-                <h2 class="text-lg font-medium text-slate-700">
+                <h2 class="text-lg font-medium text-ink">
                     Veux-tu vraiment supprimer ton compte ?
                 </h2>
 
-                <p class="mt-1 text-sm text-slate-600">
+                <p class="mt-1 text-sm text-ink-soft">
                     Une fois ton compte supprimé, toutes ses données seront définitivement effacées. Saisis ton mot
                     de passe pour confirmer la suppression définitive.
                 </p>

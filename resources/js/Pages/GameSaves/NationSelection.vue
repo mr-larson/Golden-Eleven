@@ -167,13 +167,13 @@ function launch() {
         <div class="p-2 sm:p-4">
             <div v-if="!squad" class="max-w-9xl mx-auto">
                 <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <p class="text-sm text-slate-400">
-                        Partie : <span class="font-semibold text-slate-600">{{ label || 'Nouvelle Coupe Nation' }}</span>
-                        &nbsp;•&nbsp; <span class="font-semibold text-teal-600">🌍 {{ form.participant_count }} sélections</span>
-                        <span class="text-slate-400"> · {{ SIZE_HINTS[form.participant_count] }}</span>
+                    <p class="text-sm text-ink-faint">
+                        Partie : <span class="font-semibold text-ink-soft">{{ label || 'Nouvelle Coupe Nation' }}</span>
+                        &nbsp;•&nbsp; <span class="font-semibold text-accent-600">🌍 {{ form.participant_count }} sélections</span>
+                        <span class="text-ink-faint"> · {{ SIZE_HINTS[form.participant_count] }}</span>
                     </p>
                     <Link :href="route('game-saves.create')"
-                          class="px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all">
+                          class="px-4 py-2 rounded-full text-sm font-semibold border border-line bg-white text-ink-soft hover:bg-surface-muted transition-all">
                         ← Retour
                     </Link>
                 </div>
@@ -187,13 +187,13 @@ function launch() {
                             <span class="text-xl leading-none shrink-0"><NationFlag :flag="nation.flag" :url="nation.flag_url" :name="nation.name" /></span>
                             <span class="truncate">{{ nation.name }}</span>
                             <span v-if="nation.rating" class="ml-auto shrink-0 px-1.5 py-0.5 rounded-md text-2xs font-black tabular-nums"
-                                  :class="active ? 'bg-white/90 text-teal-700' : 'bg-slate-100 text-slate-600'"
+                                  :class="active ? 'bg-white/90 text-accent-700' : 'bg-surface-sunken text-ink-soft'"
                                   title="Note moyenne du onze de départ">{{ Math.round(nation.rating) }}</span>
-                            <span v-else-if="!nation.playable" class="ml-auto shrink-0 text-2xs text-rose-400">incomplet</span>
+                            <span v-else-if="!nation.playable" class="ml-auto shrink-0 text-2xs text-danger-400">incomplet</span>
                             <span v-if="seatOf(nation.name)"
-                                  class="shrink-0 w-5 h-5 rounded-full bg-white/90 text-teal-700 text-2xs font-black flex items-center justify-center">{{ seatOf(nation.name) }}</span>
+                                  class="shrink-0 w-5 h-5 rounded-full bg-white/90 text-accent-700 text-2xs font-black flex items-center justify-center">{{ seatOf(nation.name) }}</span>
                             <span v-else-if="isOpponent(nation.name)"
-                                  class="shrink-0 px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-2xs font-black">VS</span>
+                                  class="shrink-0 px-1.5 py-0.5 rounded-full bg-warning-500 text-white text-2xs font-black">VS</span>
                         </template>
                     </SelectionList>
 
@@ -220,23 +220,23 @@ function launch() {
                             <!-- Récap : managers, adversaires imposés -->
                             <HumanManagersPanel :managers="(form.nation ? [form.nation, ...form.co_nations] : []).map(name => ({ key: name, name }))"
                                                 empty-text="Choisis une nation puis clique sur « Jouer avec ».">
-                                <p class="mb-2 text-center text-xs font-semibold text-slate-600">
+                                <p class="mb-2 text-center text-xs font-semibold text-ink-soft">
                                     {{ form.opponents.length }} adversaire(s) imposé(s) · les {{ Math.max(0, form.participant_count - humans - form.opponents.length) }} autres sont tirés au sort
                                 </p>
-                                <p v-for="error in errors" :key="error" class="mb-2 text-xs text-rose-500">{{ error }}</p>
+                                <p v-for="error in errors" :key="error" class="mb-2 text-xs text-danger-500">{{ error }}</p>
                             </HumanManagersPanel>
                         </div>
 
                         <!-- Effectif de la nation affichée (même composant que pour une équipe de Ligue) -->
                         <Card as="div" tone="white" class="col-span-1 lg:col-span-9 flex flex-col">
-                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 shrink-0">
+                            <h3 class="text-xs font-bold text-ink-faint uppercase tracking-wider mb-3 shrink-0">
                                 Joueurs de {{ selected.name }} ({{ preview.length }})
                             </h3>
-                            <p v-if="!selected.playable" class="text-sm italic text-slate-500">Cette nation n'a pas encore assez de joueurs pour concourir.</p>
+                            <p v-if="!selected.playable" class="text-sm italic text-ink-muted">Cette nation n'a pas encore assez de joueurs pour concourir.</p>
                             <SelectionRoster v-else :players="preview" :empty-text="previewLoading ? 'Chargement…' : 'Aucun joueur'" />
                         </Card>
                     </div>
-                    <div v-else class="col-span-1 lg:col-span-10 min-h-[400px] border border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center text-slate-400">
+                    <div v-else class="col-span-1 lg:col-span-10 min-h-[400px] border border-dashed border-line rounded-xl flex flex-col items-center justify-center text-ink-faint">
                         <div class="text-4xl mb-3">🌍</div>
                         <p class="font-semibold">Sélectionne une nation pour voir son effectif</p>
                     </div>
@@ -246,16 +246,16 @@ function launch() {
             <form v-else class="min-w-0" @submit.prevent="launch">
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <!-- Un onglet par manager humain -->
-                    <div v-if="squads.length > 1" class="flex flex-wrap gap-2 rounded-xl bg-slate-200 p-1">
+                    <div v-if="squads.length > 1" class="flex flex-wrap gap-2 rounded-xl bg-surface-strong p-1">
                         <button v-for="(s, i) in squads" :key="s.name" type="button" @click="active = i"
                                 class="px-3 py-2 rounded-lg text-xs font-semibold"
-                                :class="active === i ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+                                :class="active === i ? 'bg-white text-accent-700 shadow-sm' : 'text-ink-muted hover:text-ink'">
                             <span v-if="squads.length > 1">Siège {{ i + 1 }} · </span>{{ s.name }}
-                            <span :class="validSquads[i] ? 'text-emerald-600' : 'text-rose-500'">{{ validSquads[i] ? '✓' : '!' }}</span>
+                            <span :class="validSquads[i] ? 'text-positive-600' : 'text-danger-500'">{{ validSquads[i] ? '✓' : '!' }}</span>
                         </button>
                     </div>
                     <Link :href="route('game-saves.setup')"
-                          class="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                          class="rounded-full border border-line-strong bg-white px-4 py-2 text-xs font-semibold text-ink-soft hover:bg-surface-muted">
                         ← Choix du pays
                     </Link>
                 </div>
@@ -268,13 +268,13 @@ function launch() {
 
                 <Card tone="white" as="div" class="sticky bottom-2 z-10 mt-4 flex flex-wrap items-center justify-between gap-3">
                     <div aria-live="polite">
-                        <p class="text-sm font-semibold text-slate-700">
+                        <p class="text-sm font-semibold text-ink">
                             {{ idsOf(squads[active]).length }} / {{ squads[active].maxPlayers }} joueurs convoqués
                         </p>
-                        <p v-if="!canLaunch" class="text-sm text-rose-700">
+                        <p v-if="!canLaunch" class="text-sm text-danger-700">
                             Chaque manager doit convoquer {{ squads[0].minPlayers }} à {{ squads[0].maxPlayers }} joueurs, dont un gardien.
                         </p>
-                        <p v-for="error in errors" :key="error" class="text-sm text-rose-700">{{ error }}</p>
+                        <p v-for="error in errors" :key="error" class="text-sm text-danger-700">{{ error }}</p>
                     </div>
                     <ButtonPrimary type="submit" tone="teal" :disabled="!canLaunch || form.processing">
                         {{ form.processing ? 'Création…' : 'Lancer la Coupe Nation' }}

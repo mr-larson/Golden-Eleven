@@ -49,21 +49,21 @@ export class LogEntry {
     toHTML() {
         const pad     = n => String(n).padStart(2, '0');
         const isGold  = this._cfg.color === 'gold';
-        const badgeBg = isGold ? 'from-amber-600 to-amber-700' : 'from-slate-500 to-slate-600';
+        const badgeBg = isGold ? 'from-warning-600 to-warning-700' : 'from-slate-500 to-slate-600';
         const badge   = `<span class="log-turn-badge inline-flex h-[18px] w-7 shrink-0 items-center justify-center rounded-[5px] bg-gradient-to-br ${badgeBg} text-3xs font-extrabold tracking-[0.3px] text-white shadow">T${pad(this.turn)}</span>`;
         const dotBg   = this.team === 'internal' ? 'bg-blue-500 shadow-[0_0_4px_rgba(59,130,246,0.6)]' : 'bg-orange-500 shadow-[0_0_4px_rgba(249,115,22,0.6)]';
         const dot     = this.team
             ? `<span class="h-[5px] w-[5px] shrink-0 rounded-full ${dotBg}"></span>`
             : '';
         const dice    = this.diceTag
-            ? `<span class="whitespace-nowrap rounded bg-slate-400/20 px-1 font-mono text-3xs text-slate-600">${this.diceTag}</span>`
+            ? `<span class="whitespace-nowrap rounded bg-slate-400/20 px-1 font-mono text-3xs text-ink-soft">${this.diceTag}</span>`
             : '';
         const detail  = this.details.length
-            ? `<div class="truncate text-2xs text-slate-500">${this.details.join(' · ')}</div>`
+            ? `<div class="truncate text-2xs text-ink-muted">${this.details.join(' · ')}</div>`
             : '';
         const clickable = this.breakdown ? ' log-entry--clickable group' : '';
         const infoIcon  = this.breakdown
-            ? '<span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center self-center rounded-full bg-slate-400/15 text-3xs not-italic text-slate-400 transition-colors group-hover:bg-blue-500/20 group-hover:text-blue-600" title="Voir le détail">ℹ</span>'
+            ? '<span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center self-center rounded-full bg-slate-400/15 text-3xs not-italic text-ink-faint transition-colors group-hover:bg-blue-500/20 group-hover:text-blue-600" title="Voir le détail">ℹ</span>'
             : '';
 
         return `<li class="log-entry log-result-${this.result} log-${this._cfg.color}${clickable}" data-log-id="${this.id}">
@@ -71,7 +71,7 @@ export class LogEntry {
             <div class="flex min-w-0 flex-1 items-start gap-1.5">
                 <span class="log-icon mt-px shrink-0 text-[13px] leading-none">${this._cfg.icon}</span>
                 <div class="flex min-w-0 flex-1 flex-col gap-px">
-                    <div class="flex flex-wrap items-baseline gap-1 font-semibold text-slate-700"><span>${this.mainText}</span>${dice}</div>
+                    <div class="flex flex-wrap items-baseline gap-1 font-semibold text-ink"><span>${this.mainText}</span>${dice}</div>
                     ${detail}
                 </div>
             </div>

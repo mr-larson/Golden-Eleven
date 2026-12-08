@@ -7,12 +7,12 @@ import H2 from '@ui/H2.vue';
 const isAdmin = computed(() => !!usePage().props.auth?.user?.is_admin);
 
 const sections = [
-    { label: 'Mon profil',  desc: 'Modifier mes informations',     icon: '👤', route: 'profile.edit',   admin: false, color: 'border-slate-200 hover:border-teal-300 hover:bg-teal-50' },
-    { label: 'Joueurs',     desc: 'Gérer les joueurs de la DB',    icon: '⚽', route: 'players.index',   admin: true,  color: 'border-slate-200 hover:border-teal-300 hover:bg-teal-50' },
-    { label: 'Équipes',     desc: 'Gérer les équipes de la DB',    icon: '🏟️', route: 'teams.index',     admin: true,  color: 'border-slate-200 hover:border-teal-300 hover:bg-teal-50' },
-    { label: 'Pays',        desc: 'Style et philosophie des nations', icon: '🌍', route: 'nations.index',   admin: true,  color: 'border-slate-200 hover:border-teal-300 hover:bg-teal-50' },
-    { label: 'Contrats',    desc: 'Gérer les contrats de la DB',   icon: '📋', route: 'contracts.index', admin: true,  color: 'border-slate-200 hover:border-teal-300 hover:bg-teal-50' },
-    { label: 'Utilisateurs', desc: 'Voir tous les comptes',        icon: '👥', route: 'users.index',     admin: true,  color: 'border-slate-200 hover:border-teal-300 hover:bg-teal-50' },
+    { label: 'Mon profil',  desc: 'Modifier mes informations',     icon: '👤', route: 'profile.edit',   admin: false, color: 'border-line hover:border-accent-300 hover:bg-accent-50' },
+    { label: 'Joueurs',     desc: 'Gérer les joueurs de la DB',    icon: '⚽', route: 'players.index',   admin: true,  color: 'border-line hover:border-accent-300 hover:bg-accent-50' },
+    { label: 'Équipes',     desc: 'Gérer les équipes de la DB',    icon: '🏟️', route: 'teams.index',     admin: true,  color: 'border-line hover:border-accent-300 hover:bg-accent-50' },
+    { label: 'Pays',        desc: 'Style et philosophie des nations', icon: '🌍', route: 'nations.index',   admin: true,  color: 'border-line hover:border-accent-300 hover:bg-accent-50' },
+    { label: 'Contrats',    desc: 'Gérer les contrats de la DB',   icon: '📋', route: 'contracts.index', admin: true,  color: 'border-line hover:border-accent-300 hover:bg-accent-50' },
+    { label: 'Utilisateurs', desc: 'Voir tous les comptes',        icon: '👥', route: 'users.index',     admin: true,  color: 'border-line hover:border-accent-300 hover:bg-accent-50' },
 ];
 
 // Les sections d'administration ne sont visibles que pour les admins.
@@ -42,11 +42,11 @@ const visibleSections = computed(() => sections.filter(s => !s.admin || isAdmin.
 
                         <!-- Titre -->
                         <div>
-                            <div class="text-xs font-bold text-teal-500 uppercase tracking-widest mb-2">Administration</div>
-                            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-700 leading-tight">
-                                Éditer les<br><span class="text-teal-500">données</span>
+                            <div class="text-xs font-bold text-accent-500 uppercase tracking-widest mb-2">Administration</div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold text-ink leading-tight">
+                                Éditer les<br><span class="text-accent-500">données</span>
                             </h1>
-                            <p class="text-slate-400 text-sm mt-2">Gère les équipes, joueurs et contrats de la base.</p>
+                            <p class="text-ink-faint text-sm mt-2">Gère les équipes, joueurs et contrats de la base.</p>
                         </div>
 
                         <!-- Grille boutons -->
@@ -55,20 +55,20 @@ const visibleSections = computed(() => sections.filter(s => !s.admin || isAdmin.
                                   :href="route(s.route)"
                                   class="group flex items-center gap-3 px-4 py-3.5 bg-white rounded-xl border transition-all shadow-sm active:scale-[0.98]"
                                   :class="s.color">
-                                <div class="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-lg shrink-0">
+                                <div class="w-9 h-9 rounded-lg bg-surface-sunken flex items-center justify-center text-lg shrink-0">
                                     {{ s.icon }}
                                 </div>
                                 <div class="min-w-0">
-                                    <div class="text-sm font-bold text-slate-700">{{ s.label }}</div>
-                                    <div class="text-[11px] text-slate-400">{{ s.desc }}</div>
+                                    <div class="text-sm font-bold text-ink">{{ s.label }}</div>
+                                    <div class="text-[11px] text-ink-faint">{{ s.desc }}</div>
                                 </div>
-                                <div class="ml-auto text-slate-300 group-hover:text-teal-400 transition-all shrink-0">→</div>
+                                <div class="ml-auto text-ink-ghost group-hover:text-accent-400 transition-all shrink-0">→</div>
                             </Link>
                         </div>
 
                         <!-- Retour -->
                         <Link :href="route('mainMenu')"
-                              class="flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-500 text-sm font-semibold rounded-xl border border-slate-200 transition-all">
+                              class="flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-surface-muted text-ink-muted text-sm font-semibold rounded-xl border border-line transition-all">
                             ← Retour au menu principal
                         </Link>
                     </div>

@@ -3,9 +3,9 @@
 
 /** Classes du badge de résultat (V / N / D). */
 export const FORM_STYLE = {
-    V: 'bg-emerald-500 text-white',
-    N: 'bg-slate-300 text-slate-700',
-    D: 'bg-rose-500 text-white',
+    V: 'bg-positive-500 text-white',
+    N: 'bg-slate-300 text-ink',
+    D: 'bg-danger-500 text-white',
 };
 
 const ROUND_SHORT = {

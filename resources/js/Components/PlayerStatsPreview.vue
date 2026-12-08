@@ -29,17 +29,17 @@ const { root, value: animatedValue, width: animatedWidth } = useAnimatedStats(
 </script>
 
 <template>
-    <div ref="root" v-if="bars.length" class="mb-4 border border-slate-200 rounded-xl bg-white p-3 shadow-card">
+    <div ref="root" v-if="bars.length" class="mb-4 border border-line rounded-xl bg-white p-3 shadow-card">
         <div class="flex flex-wrap items-baseline justify-between gap-1 mb-2">
-            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider">{{ editable ? 'Statistiques' : 'Aperçu des statistiques' }}</h4>
-            <p v-if="editable" class="text-[11px] text-slate-400">Clique sur une valeur pour la modifier.</p>
+            <h4 class="text-xs font-bold text-ink-muted uppercase tracking-wider">{{ editable ? 'Statistiques' : 'Aperçu des statistiques' }}</h4>
+            <p v-if="editable" class="text-[11px] text-ink-faint">Clique sur une valeur pour la modifier.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5">
             <div v-for="stat in bars" :key="stat.key" class="min-w-0">
                 <div class="flex items-center gap-2">
-                    <label v-if="editable" :for="`stat-${stat.key}`" class="w-16 text-[11px] text-slate-500 shrink-0">{{ stat.short ?? stat.label }}</label>
-                    <span v-else class="w-16 text-[11px] text-slate-500 shrink-0">{{ stat.short ?? stat.label }}</span>
-                    <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <label v-if="editable" :for="`stat-${stat.key}`" class="w-16 text-[11px] text-ink-muted shrink-0">{{ stat.short ?? stat.label }}</label>
+                    <span v-else class="w-16 text-[11px] text-ink-muted shrink-0">{{ stat.short ?? stat.label }}</span>
+                    <div class="flex-1 h-2 bg-surface-strong rounded-full overflow-hidden">
                         <div class="h-full rounded-full" :class="stat.color"
                              :style="{ width: animatedWidth(stat.key) }"></div>
                     </div>
@@ -47,13 +47,13 @@ const { root, value: animatedValue, width: animatedWidth } = useAnimatedStats(
                            :value="stats[stat.key] ?? 0" :aria-label="stat.label"
                            :aria-invalid="!!statError(stat.key)" :aria-describedby="statError(stat.key) ? `stat-error-${stat.key}` : undefined"
                            :title="`Modifier : ${stat.label}`"
-                           class="stat-value w-12 shrink-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-right text-[11px] font-bold text-slate-700 hover:border-slate-300 focus:border-teal-500 focus:bg-white focus:ring-1 focus:ring-teal-500"
-                           :class="{ 'border-rose-400': statError(stat.key) }"
+                           class="stat-value w-12 shrink-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-right text-[11px] font-bold text-ink hover:border-line-strong focus:border-accent-500 focus:bg-white focus:ring-1 focus:ring-accent-500"
+                           :class="{ 'border-danger-400': statError(stat.key) }"
                            @input="updateStat(stat.key, $event)" @focus="$event.target.select()"
                            @keydown.enter.prevent="$event.target.blur()" />
-                    <span v-else class="w-7 text-right text-[11px] font-bold text-slate-700">{{ animatedValue(stat.key) }}</span>
+                    <span v-else class="w-7 text-right text-[11px] font-bold text-ink">{{ animatedValue(stat.key) }}</span>
                 </div>
-                <p v-if="editable && statError(stat.key)" :id="`stat-error-${stat.key}`" class="mt-1 text-xs text-rose-600">{{ statError(stat.key) }}</p>
+                <p v-if="editable && statError(stat.key)" :id="`stat-error-${stat.key}`" class="mt-1 text-xs text-danger-600">{{ statError(stat.key) }}</p>
             </div>
         </div>
     </div>

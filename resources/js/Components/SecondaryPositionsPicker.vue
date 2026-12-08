@@ -3,12 +3,12 @@
         <label
             v-for="p in positions"
             :key="p"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm select-none focus-within:ring-2 focus-within:ring-teal-300"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm select-none focus-within:ring-2 focus-within:ring-accent-300"
             :class="p === position
-                ? 'border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed'
+                ? 'border-line-strong bg-surface-sunken text-ink-faint cursor-not-allowed'
                 : (model.includes(p)
-                    ? 'border-teal-500 bg-teal-50 text-teal-700 cursor-pointer'
-                    : 'border-slate-300 bg-white text-slate-600 hover:bg-white cursor-pointer')"
+                    ? 'border-accent-500 bg-accent-50 text-accent-700 cursor-pointer'
+                    : 'border-line-strong bg-white text-ink-soft hover:bg-white cursor-pointer')"
         >
             <input
                 type="checkbox"

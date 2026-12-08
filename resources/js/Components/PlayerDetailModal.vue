@@ -31,61 +31,61 @@ const { overallOf, playerPhotoUrl, nationalityFlag, moraleState, moraleMatchEffe
         <div v-if="player" class="p-5 space-y-4">
             <div class="flex items-start gap-4">
                 <div class="relative shrink-0">
-                    <div class="w-20 h-20 rounded-xl overflow-hidden bg-slate-200 border border-slate-200">
+                    <div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-strong border border-line">
                         <PlayerPhoto :src="playerPhotoUrl(player)" class="w-full h-full object-cover" alt="" />
-                        <div v-if="!playerPhotoUrl(player)" class="w-full h-full flex items-center justify-center text-slate-400 text-2xl">👤</div>
+                        <div v-if="!playerPhotoUrl(player)" class="w-full h-full flex items-center justify-center text-ink-faint text-2xl">👤</div>
                     </div>
                     <span v-if="nationalityFlag(player)"
-                          class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center text-xs shadow-sm"
+                          class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-white border border-line flex items-center justify-center text-xs shadow-sm"
                           :title="player.nationality">{{ nationalityFlag(player) }}</span>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3 class="text-lg font-bold text-slate-700">{{ player.firstname }} {{ player.lastname }}</h3>
+                    <h3 class="text-lg font-bold text-ink">{{ player.firstname }} {{ player.lastname }}</h3>
                     <div class="flex flex-wrap items-center gap-1.5 mt-1">
                         <span class="px-1.5 py-0.5 rounded text-2xs font-black uppercase tracking-wide" :class="posBadgeClass(player.position)">
                             {{ positionLabel(player.position) }}
                         </span>
                         <SecondaryPositions :player="player" />
                     </div>
-                    <p v-if="player.description" class="mt-2 text-xs text-slate-500 italic">{{ player.description }}</p>
+                    <p v-if="player.description" class="mt-2 text-xs text-ink-muted italic">{{ player.description }}</p>
                 </div>
                 <div class="flex flex-col items-center gap-0.5 shrink-0">
                     <div class="w-12 h-12 rounded-full flex items-center justify-center text-sm font-black border-2"
                          :class="overallBadgeClass(overallOf(player))">{{ overallOf(player) }}</div>
-                    <span class="text-[8px] font-bold uppercase text-slate-400 tracking-wider">Note</span>
+                    <span class="text-[8px] font-bold uppercase text-ink-faint tracking-wider">Note</span>
                 </div>
                 <button type="button" @click="emit('close')" aria-label="Fermer"
-                        class="shrink-0 -mt-1 -mr-1 w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100">✕</button>
+                        class="shrink-0 -mt-1 -mr-1 w-8 h-8 rounded-full text-ink-faint hover:text-ink-soft hover:bg-surface-sunken">✕</button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Moral -->
                 <Card tone="muted" padding="sm" as="div" v-if="player.morale_preview != null">
                     <div class="flex items-center justify-between text-xs mb-1.5">
-                        <span class="font-bold text-slate-500 uppercase tracking-wider text-2xs">Moral</span>
+                        <span class="font-bold text-ink-muted uppercase tracking-wider text-2xs">Moral</span>
                         <span class="font-black" :class="moraleState(player.morale_preview).text">
                             {{ moraleState(player.morale_preview).emoji }} {{ moraleState(player.morale_preview).label }} · {{ player.morale_preview }}
                         </span>
                     </div>
-                    <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-2 bg-surface-strong rounded-full overflow-hidden">
                         <div class="h-full rounded-full" :class="moraleState(player.morale_preview).bar"
                              :style="{ width: Math.min(player.morale_preview, 100) + '%' }"></div>
                     </div>
-                    <p class="mt-1.5 text-2xs text-slate-500">
+                    <p class="mt-1.5 text-2xs text-ink-muted">
                         Effet en match : {{ moraleMatchEffect(player.morale_preview)?.pct ?? 'aucun' }}
                     </p>
                 </Card>
                 <!-- Endurance -->
                 <Card tone="muted" padding="sm" as="div">
                     <div class="flex items-center justify-between text-xs mb-1.5">
-                        <span class="font-bold text-slate-500 uppercase tracking-wider text-2xs">Endurance</span>
+                        <span class="font-bold text-ink-muted uppercase tracking-wider text-2xs">Endurance</span>
                         <span class="font-black" :class="staminaText(statValue(player, 'stamina'))">{{ statValue(player, 'stamina') }}</span>
                     </div>
-                    <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-2 bg-surface-strong rounded-full overflow-hidden">
                         <div class="h-full rounded-full" :class="staminaBar(statValue(player, 'stamina'))"
                              :style="{ width: Math.min(statValue(player, 'stamina'), 100) + '%' }"></div>
                     </div>
-                    <p class="mt-1.5 text-2xs text-slate-500">Plus elle est haute, plus il tient le match et enchaîne les actions.</p>
+                    <p class="mt-1.5 text-2xs text-ink-muted">Plus elle est haute, plus il tient le match et enchaîne les actions.</p>
                 </Card>
             </div>
 

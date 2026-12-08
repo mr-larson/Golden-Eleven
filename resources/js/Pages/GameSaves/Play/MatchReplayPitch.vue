@@ -272,9 +272,9 @@ function actionIcon(ev) {
 
 function resultBadgeClass(ev) {
     if (!ev) return 'bg-slate-300';
-    if (isGoalEvent(ev)) return 'bg-amber-500';
+    if (isGoalEvent(ev)) return 'bg-warning-500';
     const outcome = eventOutcome(ev);
-    return outcome === 'success' ? 'bg-emerald-500' : outcome === 'failed' ? 'bg-rose-500' : 'bg-slate-400';
+    return outcome === 'success' ? 'bg-positive-500' : outcome === 'failed' ? 'bg-danger-500' : 'bg-slate-400';
 }
 
 // ==========================
@@ -402,7 +402,7 @@ defineExpose({ seek });
         </div>
 
         <!-- Terrain -->
-        <div class="relative rounded-xl overflow-hidden border border-emerald-900/30 bg-gradient-to-r from-emerald-700 via-emerald-600 to-emerald-700 shadow-inner"
+        <div class="relative rounded-xl overflow-hidden border border-positive-900/30 bg-gradient-to-r from-positive-700 via-positive-600 to-positive-700 shadow-inner"
              :class="hasSquads ? 'h-56' : 'h-28'">
             <!-- bandes de terrain -->
             <div class="absolute inset-0 grid grid-cols-5">
@@ -429,7 +429,7 @@ defineExpose({ seek });
                          :class="[
                             p.side === 'internal' ? 'bg-blue-500' : 'bg-orange-500',
                             p.isActor
-                                ? 'w-6 h-6 text-2xs ring-2 ring-amber-300 scale-110'
+                                ? 'w-6 h-6 text-2xs ring-2 ring-warning-300 scale-110'
                                 : 'w-5 h-5 text-3xs ring-1 ring-white/50 opacity-90',
                          ]"
                          :title="`N°${p.number ?? '?'} ${p.lastname}`">
@@ -437,7 +437,7 @@ defineExpose({ seek });
                     </div>
                     <div v-if="p.isActor"
                          class="mt-0.5 px-1 rounded text-[7px] font-bold leading-tight whitespace-nowrap"
-                         :class="p.actorRole === 'attacker' ? 'bg-amber-300 text-slate-700' : 'bg-white/90 text-slate-700'">
+                         :class="p.actorRole === 'attacker' ? 'bg-warning-300 text-slate-700' : 'bg-white/90 text-slate-700'">
                         {{ p.lastname }}
                     </div>
                 </div>
@@ -446,7 +446,7 @@ defineExpose({ seek });
             <!-- ballon -->
             <div class="absolute -translate-y-1/2 -translate-x-1/2 transition-all duration-700 ease-out z-10"
                  :style="{ left: ballPosition + '%', top: ballLane + '%' }">
-                <div class="w-5 h-5 rounded-full bg-white shadow-lg flex items-center justify-center text-2xs ring-2 ring-amber-400">
+                <div class="w-5 h-5 rounded-full bg-white shadow-lg flex items-center justify-center text-2xs ring-2 ring-warning-400">
                     ⚽
                 </div>
             </div>
@@ -474,12 +474,12 @@ defineExpose({ seek });
                 <!-- Acteurs du duel (logs structurés) -->
                 <div v-if="currentActors" class="mt-1 flex flex-wrap items-center gap-1.5">
                     <span v-if="currentActors.attacker"
-                          class="text-2xs px-1.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-700">
+                          class="text-2xs px-1.5 py-0.5 rounded-full font-bold bg-positive-100 text-positive-700">
                         N°{{ currentActors.attacker.number ?? '?' }} {{ currentActors.attacker.name }}
                     </span>
                     <span v-if="currentActors.attacker && currentActors.defender" class="text-2xs text-slate-400">⚔️</span>
                     <span v-if="currentActors.defender"
-                          class="text-2xs px-1.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-700">
+                          class="text-2xs px-1.5 py-0.5 rounded-full font-bold bg-danger-100 text-danger-700">
                         N°{{ currentActors.defender.number ?? '?' }} {{ currentActors.defender.name }}
                     </span>
                 </div>
@@ -496,7 +496,7 @@ defineExpose({ seek });
             <div class="relative flex-1">
                 <input type="range" min="0" :max="totalSteps" :value="cursor"
                        @input="seek($event.target.value)"
-                       class="w-full accent-emerald-600 h-1.5"/>
+                       class="w-full accent-positive-600 h-1.5"/>
                 <!-- Buts sur la timeline (cliquables) -->
                 <button v-for="g in goalSteps" :key="g" type="button"
                         @click="seek(g)"
@@ -518,7 +518,7 @@ defineExpose({ seek });
                     class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-xs transition-all"
                     title="Action précédente">◀</button>
             <button type="button" @click="togglePlay"
-                    class="w-11 h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center text-base shadow-md transition-all">
+                    class="w-11 h-11 rounded-full bg-positive-600 hover:bg-positive-700 text-white flex items-center justify-center text-base shadow-md transition-all">
                 {{ playing ? '⏸' : '▶' }}
             </button>
             <button type="button" @click="stepForward"
@@ -529,7 +529,7 @@ defineExpose({ seek });
                     title="But suivant">⚽ ⏭</button>
             <button type="button" @click="highlightsOnly = !highlightsOnly"
                     class="px-2 h-8 rounded-full flex items-center justify-center text-[11px] font-bold transition-all"
-                    :class="highlightsOnly ? 'bg-amber-400 text-slate-700' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'"
+                    :class="highlightsOnly ? 'bg-warning-400 text-slate-700' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'"
                     :title="`Lecture des seuls temps forts (${keySteps.length} actions : buts, tirs, gestes spéciaux, cartons)`">
                 🔥 Temps forts
             </button>

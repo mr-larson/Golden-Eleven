@@ -43,9 +43,9 @@ watch(() => page.props.errors, (errors) => {
 onBeforeUnmount(() => timers.forEach(clearTimeout));
 
 const STYLES = {
-    success: 'bg-emerald-50 border-emerald-300 text-emerald-800',
+    success: 'bg-positive-50 border-positive-300 text-positive-800',
     info:    'bg-sky-50 border-sky-300 text-sky-800',
-    error:   'bg-rose-50 border-rose-300 text-rose-800',
+    error:   'bg-danger-50 border-danger-300 text-danger-800',
 };
 const ICONS = { success: '✓', info: 'ℹ', error: '⚠' };
 </script>

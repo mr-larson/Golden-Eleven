@@ -19,7 +19,7 @@
                     <div
                         id="score-strip"
                         class="lg:col-span-2 grid grid-cols-[auto_1fr_auto] sm:grid-cols-3 items-center gap-2 rounded-xl px-3 py-4 sm:px-6 sm:py-6 text-neutral-800 shadow-md text-sm bg-white/90 shadow-md
-                   border border-slate-200/70"
+                   border border-line/70"
                     >
                         <!-- Left: actions -->
                         <div class="flex items-center gap-3 justify-start">
@@ -37,7 +37,7 @@
                                 <button
                                     id="btn-finish-match"
                                     type="button"
-                                    class="bg-gradient-to-br from-teal-400 to-teal-500 hover:from-teal-500 hover:to-teal-600
+                                    class="bg-gradient-to-br from-accent-400 to-accent-500 hover:from-accent-500 hover:to-accent-600
                          font-semibold text-white py-1 px-5 border border-white/30 rounded-full drop-shadow-md"
                                 >
                                     Suite
@@ -103,26 +103,26 @@
                             <div class="flex items-center gap-2">
                                 <svg id="match-clock" width="36" height="36" viewBox="0 0 36 36" class="shrink-0">
                                     <!-- Fond -->
-                                    <circle class="stroke-slate-200 fill-white" cx="18" cy="18" r="15" stroke-width="1.5"/>
+                                    <circle class="stroke-line fill-white" cx="18" cy="18" r="15" stroke-width="1.5"/>
                                     <!-- Graduations (statiques) -->
-                                    <line class="stroke-slate-300" x1="18" y1="4"  x2="18" y2="6"  stroke-width="1"/>
-                                    <line class="stroke-slate-300" x1="32" y1="18" x2="30" y2="18" stroke-width="1"/>
-                                    <line class="stroke-slate-300" x1="18" y1="32" x2="18" y2="30" stroke-width="1"/>
-                                    <line class="stroke-slate-300" x1="4"  y1="18" x2="6"  y2="18" stroke-width="1"/>
+                                    <line class="stroke-line-strong" x1="18" y1="4"  x2="18" y2="6"  stroke-width="1"/>
+                                    <line class="stroke-line-strong" x1="32" y1="18" x2="30" y2="18" stroke-width="1"/>
+                                    <line class="stroke-line-strong" x1="18" y1="32" x2="18" y2="30" stroke-width="1"/>
+                                    <line class="stroke-line-strong" x1="4"  y1="18" x2="6"  y2="18" stroke-width="1"/>
                                     <!-- Arc de progression -->
                                     <circle id="clock-arc" cx="18" cy="18" r="11"
                                             fill="none" stroke-width="2.5"
                                             stroke-linecap="round"
                                             stroke-dasharray="0 69.1"
                                             transform="rotate(-90 18 18)"
-                                            class="stroke-teal-500 transition-[stroke-dasharray] duration-300 ease-in-out"/>
+                                            class="stroke-accent-500 transition-[stroke-dasharray] duration-300 ease-in-out"/>
                                     <!-- Aiguille -->
                                     <line class="stroke-slate-700" id="clock-hand" x1="18" y1="18" x2="18" y2="9"
                                           stroke-width="1.5" stroke-linecap="round"/>
                                     <!-- Centre -->
                                     <circle class="fill-slate-700" cx="18" cy="18" r="1.5"/>
                                 </svg>
-                                <span id="turns-display" class="tabular-nums font-black text-sm text-slate-700">00'</span>
+                                <span id="turns-display" class="tabular-nums font-black text-sm text-ink">00'</span>
                             </div>
                         </div>
                     </div>
@@ -133,13 +133,13 @@
                     <div
                         id="control-panel"
                         class="lg:col-span-1 h-full rounded-xl bg-white/90 shadow-md px-4 py-3 flex items-center justify-center
-                   border border-slate-200/70"
+                   border border-line/70"
                     >
                         <div class="flex items-center gap-3 justify-center">
                             <!-- ⚠️ ID utilisé par engine.js -->
                             <button
                                 id="mode-one-player"
-                                class="rounded-full px-5 py-2 text-xs font-semibold shadow-sm bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200 active:translate-y-px"
+                                class="rounded-full px-5 py-2 text-xs font-semibold shadow-sm bg-surface-sunken border border-line-strong text-ink hover:bg-surface-strong active:translate-y-px"
                             >
                                 Mode 2 joueurs
                             </button>
@@ -158,7 +158,7 @@
                             </select>
 
                             <a :href="route('guide') + '#match'" target="_blank" rel="noopener"
-                               class="whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-slate-500 border border-slate-200 hover:text-teal-600 hover:border-teal-300"
+                               class="whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-ink-muted border border-line hover:text-accent-600 hover:border-accent-300"
                                title="Règles du match (nouvel onglet)">❔ Aide</a>
                         </div>
                     </div>
@@ -184,16 +184,16 @@
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
                                     id="home-portrait"
-                                    class="shrink-0 h-16 w-16 rounded shadow-md bg-gradient-to-br from-slate-100 via-slate-200 to-slate-400 relative overflow-hidden"
+                                    class="shrink-0 h-16 w-16 rounded shadow-md bg-gradient-to-br from-surface-sunken via-surface-strong to-slate-400 relative overflow-hidden"
                                 ></div>
                                 <div class="min-w-0 flex-1 text-xs space-y-0.5">
                                     <div id="home-name" class="text-sm font-bold leading-tight line-clamp-2 break-words">—</div>
-                                    <div class="text-slate-500"><span id="home-role" class="font-semibold">—</span> · n°<span id="home-number" class="font-semibold">—</span></div>
-                                    <div class="text-slate-500 truncate"><span id="home-team" class="font-semibold">{{ homeName }}</span></div>
+                                    <div class="text-ink-muted"><span id="home-role" class="font-semibold">—</span> · n°<span id="home-number" class="font-semibold">—</span></div>
+                                    <div class="text-ink-muted truncate"><span id="home-team" class="font-semibold">{{ homeName }}</span></div>
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-2 grid-rows-5 gap-x-3 gap-y-1 rounded-xl bg-slate-100 p-2 text-[11px] ring-1 ring-black/5">
+                            <div class="grid grid-cols-2 grid-rows-5 gap-x-3 gap-y-1 rounded-xl bg-surface-sunken p-2 text-[11px] ring-1 ring-black/5">
                                 <div class="flex justify-between"><span>Tir :</span> <strong id="home-stat-shot">—</strong></div>
                                 <div class="flex justify-between"><span>Contre :</span> <strong id="home-stat-block">—</strong></div>
                                 <div class="flex justify-between"><span>Passe :</span> <strong id="home-stat-pass">—</strong></div>
@@ -209,7 +209,7 @@
                             </div>
 
                             <div class="space-y-1">
-                                <div class="flex justify-between text-[11px] text-slate-500"><span>Endurance</span><strong id="home-energy-value" class="text-slate-700">—</strong></div>
+                                <div class="flex justify-between text-[11px] text-ink-muted"><span>Endurance</span><strong id="home-energy-value" class="text-ink">—</strong></div>
                                 <div class="h-2.5 w-full overflow-hidden rounded-full bg-gradient-to-r from-blue-200 to-white shadow-inner ring-1 ring-black/5">
                                     <div id="home-energy-fill" class="h-full w-full e-high"></div>
                                 </div>
@@ -228,16 +228,16 @@
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
                                     id="away-portrait"
-                                    class="shrink-0 h-16 w-16 rounded shadow-md bg-gradient-to-br from-slate-100 via-slate-200 to-slate-400 relative overflow-hidden"
+                                    class="shrink-0 h-16 w-16 rounded shadow-md bg-gradient-to-br from-surface-sunken via-surface-strong to-slate-400 relative overflow-hidden"
                                 ></div>
                                 <div class="min-w-0 flex-1 text-xs space-y-0.5">
                                     <div id="away-name" class="text-sm font-bold leading-tight line-clamp-2 break-words">—</div>
-                                    <div class="text-slate-500"><span id="away-role" class="font-semibold">—</span> · n°<span id="away-number" class="font-semibold">—</span></div>
-                                    <div class="text-slate-500 truncate"><span id="away-team" class="font-semibold">{{ awayName }}</span></div>
+                                    <div class="text-ink-muted"><span id="away-role" class="font-semibold">—</span> · n°<span id="away-number" class="font-semibold">—</span></div>
+                                    <div class="text-ink-muted truncate"><span id="away-team" class="font-semibold">{{ awayName }}</span></div>
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-2 grid-rows-5 gap-x-3 gap-y-1 rounded-xl bg-slate-100 p-2 text-[11px] ring-1 ring-black/5">
+                            <div class="grid grid-cols-2 grid-rows-5 gap-x-3 gap-y-1 rounded-xl bg-surface-sunken p-2 text-[11px] ring-1 ring-black/5">
                                 <div class="flex justify-between"><span>Tir :</span> <strong id="away-stat-shot">—</strong></div>
                                 <div class="flex justify-between"><span>Contre :</span> <strong id="away-stat-block">—</strong></div>
                                 <div class="flex justify-between"><span>Passe :</span> <strong id="away-stat-pass">—</strong></div>
@@ -253,8 +253,8 @@
                             </div>
 
                             <div class="space-y-1">
-                                <div class="flex justify-between text-[11px] text-slate-500"><span>Endurance</span><strong id="away-energy-value" class="text-slate-700">—</strong></div>
-                                <div class="h-2.5 w-full overflow-hidden rounded-full bg-gradient-to-r from-rose-100 to-white shadow-inner ring-1 ring-black/5">
+                                <div class="flex justify-between text-[11px] text-ink-muted"><span>Endurance</span><strong id="away-energy-value" class="text-ink">—</strong></div>
+                                <div class="h-2.5 w-full overflow-hidden rounded-full bg-gradient-to-r from-danger-100 to-white shadow-inner ring-1 ring-black/5">
                                     <div id="away-energy-fill" class="h-full w-full e-high"></div>
                                 </div>
                             </div>
@@ -326,21 +326,21 @@
                             <!-- ✅ shrink-0 : empêche l’entête de “manger” la place scroll -->
                             <div id="log-current" class="shrink-0">
                                 <div class="flex items-center justify-between gap-2">
-                                    <div class="text-2xs uppercase tracking-widest font-bold text-slate-600 whitespace-nowrap">ACTION</div>
+                                    <div class="text-2xs uppercase tracking-widest font-bold text-ink-soft whitespace-nowrap">ACTION</div>
                                     <button id="dice-anim-toggle" type="button" class="dice-anim-toggle" title="Vitesse d'animation des dés : normale, rapide ou sans animation (ne change pas le résultat)"></button>
                                 </div>
                                 <div class="mt-2 flex items-center justify-between gap-2">
-                                    <div id="current-action-title" class="font-bold text-slate-700 truncate min-w-0">–</div>
+                                    <div id="current-action-title" class="font-bold text-ink truncate min-w-0">–</div>
                                     <div id="duel-dice-display" class="dice-chip shrink-0"></div>
                                 </div>
-                                <div id="current-action-detail" class="text-slate-600">Les duels et détails apparaîtront ici.</div>
+                                <div id="current-action-detail" class="text-ink-soft">Les duels et détails apparaîtront ici.</div>
                             </div>
 
                             <div class="shrink-0 h-px w-full bg-black/10"></div>
 
                             <!-- ✅ zone scroll : height calculable car parent = flex-1 min-h-0 -->
                             <div id="log-history" class="flex-1 min-h-0 overflow-y-auto">
-                                <div class="text-[8px] uppercase tracking-widest font-bold text-slate-600 mb-2 whitespace-nowrap">
+                                <div class="text-[8px] uppercase tracking-widest font-bold text-ink-soft mb-2 whitespace-nowrap">
                                     HISTORIQUE
                                 </div>
                                 <ul id="history-list" class="flex min-h-px flex-col gap-1 py-0.5"></ul>
@@ -357,11 +357,11 @@
                     <!-- Invite de tour (écrite par engine.js) : qui doit agir, juste au-dessus des cartes. -->
                     <Card id="message-panel" aria-live="polite" tone="white" padding="none" as="div"
                          class="mx-auto flex w-full flex-wrap items-baseline justify-center gap-x-2 px-4 py-2 text-center">
-                        <span id="message-main" class="text-sm font-bold text-slate-700"></span>
-                        <span id="message-sub" class="text-xs font-semibold text-teal-600"></span>
+                        <span id="message-main" class="text-sm font-bold text-ink"></span>
+                        <span id="message-sub" class="text-xs font-semibold text-accent-600"></span>
                     </Card>
                     <div id="action-bar" class="mx-auto block w-full rounded-2xl border border-black/5 bg-white/85 p-3 shadow-xl max-lg:max-h-[45vh] max-lg:overflow-y-auto"></div>
-                    <div id="info-text" class="text-xs text-slate-700/75"></div>
+                    <div id="info-text" class="text-xs text-ink/75"></div>
                 </div>
 
             </div>

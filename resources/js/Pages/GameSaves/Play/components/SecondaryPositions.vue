@@ -20,7 +20,7 @@ const secondaries = computed(() => {
 
 <template>
     <div v-if="secondaries.length" class="flex flex-wrap items-center gap-1">
-        <span class="text-2xs font-bold text-slate-400 uppercase tracking-wide mr-0.5"
+        <span class="text-2xs font-bold text-ink-faint uppercase tracking-wide mr-0.5"
               title="Postes où ce joueur peut aussi évoluer (bonus de poste réduit)">
             Aussi
         </span>

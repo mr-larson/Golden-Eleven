@@ -48,7 +48,7 @@ const teams = computed(() => {
                 :aria-selected="activeTeam === index"
                 :aria-controls="`prematch-team-${index}`"
                 class="flex-1 rounded-lg px-3 py-2 text-sm font-bold"
-                :class="activeTeam === index ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'"
+                :class="activeTeam === index ? 'bg-accent-600 text-white' : 'bg-surface-sunken text-ink-soft'"
                 @click="activeTeam = index"
             >
                 {{ team.venue }} · {{ team.name }}
@@ -60,17 +60,17 @@ const teams = computed(() => {
                 :id="`prematch-team-${index}`"
                 :key="team.id"
                 :aria-label="team.venue"
-                class="min-w-0 overflow-hidden rounded-xl border border-slate-200"
+                class="min-w-0 overflow-hidden rounded-xl border border-line"
                 :class="activeTeam === index ? '' : 'hidden xl:block'"
             >
                 <h4
-                    class="border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold uppercase tracking-wider text-teal-700"
+                    class="border-b border-line bg-surface-muted px-3 py-2 text-xs font-bold uppercase tracking-wider text-accent-700"
                 >
                     {{ team.venue }}
                 </h4>
                 <div class="grid grid-cols-2">
-                    <div class="min-w-0 border-r border-slate-200">
-                        <div class="bg-gradient-to-br from-slate-50 to-teal-50 p-3">
+                    <div class="min-w-0 border-r border-line">
+                        <div class="bg-gradient-to-br from-surface-muted to-accent-50 p-3">
                             <div class="flex items-center gap-3">
                                 <div
                                     class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm"
@@ -84,22 +84,22 @@ const teams = computed(() => {
                                     <span v-else class="text-2xl" aria-hidden="true">⚽</span>
                                 </div>
                                 <div class="min-w-0">
-                                    <p class="text-xs font-semibold uppercase tracking-wider text-teal-700">
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-accent-700">
                                         {{ team.formation }}
                                     </p>
-                                    <h5 class="mt-0.5 text-base font-extrabold text-slate-800">{{ team.name }}</h5>
-                                    <p class="mt-1 text-xs text-slate-600">
+                                    <h5 class="mt-0.5 text-base font-extrabold text-ink-strong">{{ team.name }}</h5>
+                                    <p class="mt-1 text-xs text-ink-soft">
                                         <template v-if="team.rank">{{ team.rank }}{{ team.rank === 1 ? 'er' : 'e' }} au classement · </template>
                                         Note du onze : <strong>{{ team.overall ?? '—' }}</strong>
                                     </p>
                                 </div>
                             </div>
-                            <p class="mt-2 line-clamp-2 text-xs leading-4 text-slate-600" :title="team.description">
+                            <p class="mt-2 line-clamp-2 text-xs leading-4 text-ink-soft" :title="team.description">
                                 {{ team.description || 'Aucune description disponible.' }}
                             </p>
                         </div>
                         <div class="p-3">
-                            <h5 class="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                            <h5 class="mb-1 text-[10px] font-bold uppercase tracking-wider text-ink-muted">
                                 Remplaçants <span class="font-normal">({{ team.substitutes.length }})</span>
                             </h5>
                             <PreMatchRoster
@@ -112,12 +112,12 @@ const teams = computed(() => {
                             />
                             <div
                                 v-if="team.substitutes.length > benchPageSize"
-                                class="mt-2 flex items-center justify-between text-[10px] text-slate-500"
+                                class="mt-2 flex items-center justify-between text-[10px] text-ink-muted"
                             >
                                 <button
                                     type="button"
                                     :disabled="benchPages[index] === 0"
-                                    class="rounded px-2 py-1 hover:bg-slate-100 disabled:opacity-30"
+                                    class="rounded px-2 py-1 hover:bg-surface-sunken disabled:opacity-30"
                                     aria-label="Remplaçants précédents"
                                     @click="benchPages[index]--"
                                 >
@@ -130,7 +130,7 @@ const teams = computed(() => {
                                 <button
                                     type="button"
                                     :disabled="(benchPages[index] + 1) * benchPageSize >= team.substitutes.length"
-                                    class="rounded px-2 py-1 hover:bg-slate-100 disabled:opacity-30"
+                                    class="rounded px-2 py-1 hover:bg-surface-sunken disabled:opacity-30"
                                     aria-label="Remplaçants suivants"
                                     @click="benchPages[index]++"
                                 >
@@ -140,7 +140,7 @@ const teams = computed(() => {
                         </div>
                     </div>
                     <div class="min-w-0 p-3">
-                        <h5 class="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        <h5 class="mb-1 text-[10px] font-bold uppercase tracking-wider text-ink-muted">
                             Onze titulaires <span class="font-normal">({{ team.starters.length }})</span>
                         </h5>
                         <PreMatchRoster :players="team.starters" />

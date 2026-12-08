@@ -23,7 +23,7 @@ const LUCK_STAT = { label: 'Chance', key: 'luck', color: STAT_COLORS.luck };
 
 const GK_STATS = [
     { label: 'Vitesse',  key: 'speed',      color: 'bg-sky-400' },
-    { label: 'Endurance',  key: 'stamina',    color: 'bg-emerald-400' },
+    { label: 'Endurance',  key: 'stamina',    color: 'bg-positive-400' },
     LUCK_STAT,
     { label: 'Attaque',  key: 'attack',     color: 'bg-orange-400' },
     { label: 'Défense',  key: 'defense',    color: 'bg-blue-400' },
@@ -35,12 +35,12 @@ const GK_STATS = [
 
 const FIELD_STATS = [
     { label: 'Vitesse', key: 'speed',     color: 'bg-sky-400' },
-    { label: 'Endurance', key: 'stamina',   color: 'bg-emerald-400' },
+    { label: 'Endurance', key: 'stamina',   color: 'bg-positive-400' },
     LUCK_STAT,
     { label: 'Attaque', key: 'attack',    color: 'bg-orange-400' },
     { label: 'Défense', key: 'defense',   color: 'bg-blue-400' },
     { label: 'Tir',     key: 'shot',      color: 'bg-red-400' },
-    { label: 'Passe',   key: 'pass',      color: 'bg-teal-400' },
+    { label: 'Passe',   key: 'pass',      color: 'bg-accent-400' },
     { label: 'Centre',  key: 'cross',     color: STAT_COLORS.pass },
     { label: 'Dribble', key: 'dribble',   color: 'bg-yellow-400' },
     { label: 'Contre',  key: 'block',     color: 'bg-indigo-400' },
@@ -69,8 +69,8 @@ const { root, value: animatedValue, width: animatedWidth } = useAnimatedStats(
     <Card ref="root" padding="sm" title="Statistiques">
         <div class="space-y-1.5" aria-live="off">
             <div v-for="stat in stats" :key="stat.key" class="flex items-center gap-2 text-xs">
-                <span class="w-16 shrink-0 text-[11px]" :class="keyStats.includes(stat.key) ? 'font-bold text-teal-700' : 'text-slate-500'">{{ stat.label }}</span>
-                <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden relative">
+                <span class="w-16 shrink-0 text-[11px]" :class="keyStats.includes(stat.key) ? 'font-bold text-accent-700' : 'text-ink-muted'">{{ stat.label }}</span>
+                <div class="flex-1 h-1.5 bg-surface-strong rounded-full overflow-hidden relative">
                     <div v-if="comparePlayer"
                          class="absolute h-full rounded-full opacity-30 bg-slate-500"
                          :style="{ width: Math.min(comparePlayer[stat.key] ?? comparePlayer.stats?.[stat.key] ?? 0, 100) + '%' }">
@@ -79,15 +79,15 @@ const { root, value: animatedValue, width: animatedWidth } = useAnimatedStats(
                          :style="{ width: animatedWidth(stat.key) }">
                     </div>
                 </div>
-                <span class="w-6 text-right font-bold text-slate-700 text-[11px]">
+                <span class="w-6 text-right font-bold text-ink text-[11px]">
                     {{ valueOf(stat.key) == null ? '—' : animatedValue(stat.key) }}
                 </span>
-                <span v-if="comparePlayer" class="w-5 text-right text-2xs text-slate-400">
+                <span v-if="comparePlayer" class="w-5 text-right text-2xs text-ink-faint">
                     {{ comparePlayer[stat.key] ?? comparePlayer.stats?.[stat.key] ?? '—' }}
                 </span>
             </div>
         </div>
-        <p v-if="comparePlayer && compareLabel" class="text-3xs text-slate-400 mt-2">
+        <p v-if="comparePlayer && compareLabel" class="text-3xs text-ink-faint mt-2">
             Comparé à {{ compareLabel }}
         </p>
     </Card>

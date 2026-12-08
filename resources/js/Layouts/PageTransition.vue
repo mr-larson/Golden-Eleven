@@ -9,7 +9,7 @@ const pageKey = computed(() => `${page.component}:${page.url.split(/[?#]/, 1)[0]
 </script>
 
 <template>
-    <ContentTransition :panel-key="pageKey" panel-class="bg-slate-100">
+    <ContentTransition :panel-key="pageKey" panel-class="bg-surface-sunken">
         <slot />
     </ContentTransition>
 </template>

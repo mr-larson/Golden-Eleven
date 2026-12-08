@@ -73,17 +73,17 @@ const selectedItem = ref(items[2]);
                     <Card title="Palette" tone="white">
                         <div class="space-y-3">
                             <div v-for="row in palette" :key="row.name" class="flex flex-wrap items-center gap-3">
-                                <div class="w-28 shrink-0 text-xs text-slate-500"><span class="font-semibold text-slate-700">{{ row.name }}</span> · {{ row.note }}</div>
+                                <div class="w-28 shrink-0 text-xs text-ink-muted"><span class="font-semibold text-ink">{{ row.name }}</span> · {{ row.note }}</div>
                                 <div class="flex flex-wrap gap-1">
-                                    <span v-for="s in row.shades" :key="s" class="h-8 w-8 rounded-md border border-slate-200 shadow-card" :class="s" :title="s"></span>
+                                    <span v-for="s in row.shades" :key="s" class="h-8 w-8 rounded-md border border-line shadow-card" :class="s" :title="s"></span>
                                 </div>
                             </div>
                         </div>
                     </Card>
                     <Card title="Typographie" tone="white">
-                        <p class="text-2xl font-extrabold text-slate-700">Titre de page — Figtree 800</p>
-                        <p class="mt-1 text-sm text-slate-500">Texte courant (text-sm, slate-500). Les écrans denses descendent à <code>text-2xs</code> (10 px) et <code>text-3xs</code> (9 px).</p>
-                        <p class="mt-2 text-2xs font-bold uppercase tracking-wider text-slate-400">Titre de section (2xs, majuscules)</p>
+                        <p class="text-2xl font-extrabold text-ink">Titre de page — Figtree 800</p>
+                        <p class="mt-1 text-sm text-ink-muted">Texte courant (text-sm, slate-500). Les écrans denses descendent à <code>text-2xs</code> (10 px) et <code>text-3xs</code> (9 px).</p>
+                        <p class="mt-2 text-2xs font-bold uppercase tracking-wider text-ink-faint">Titre de section (2xs, majuscules)</p>
                     </Card>
                 </template>
 
@@ -121,20 +121,20 @@ const selectedItem = ref(items[2]);
                 <!-- CARTES -->
                 <template v-if="active === 'cards'">
                     <div class="grid gap-3 md:grid-cols-3">
-                        <Card title="Muted (défaut)"><p class="text-sm text-slate-500">Fond slate-50, bordure slate-200.</p></Card>
-                        <Card title="White" tone="white"><p class="text-sm text-slate-500">Pour une carte sur fond gris.</p></Card>
-                        <Card title="Amber" tone="amber"><p class="text-sm text-amber-700">Information à mettre en avant.</p></Card>
+                        <Card title="Muted (défaut)"><p class="text-sm text-ink-muted">Fond slate-50, bordure slate-200.</p></Card>
+                        <Card title="White" tone="white"><p class="text-sm text-ink-muted">Pour une carte sur fond gris.</p></Card>
+                        <Card title="Amber" tone="amber"><p class="text-sm text-warning-700">Information à mettre en avant.</p></Card>
                     </div>
                     <div class="grid gap-3 md:grid-cols-3">
                         <Card title="Actions d'en-tête" tone="white" padding="sm">
                             <template #header-actions><span>Voir tout →</span></template>
-                            <p class="text-sm text-slate-500">padding="sm" + slot header-actions.</p>
+                            <p class="text-sm text-ink-muted">padding="sm" + slot header-actions.</p>
                         </Card>
                         <Card as="button" type="button" interactive tone="white" title="Interactive">
-                            <p class="text-sm text-slate-500">as="button" : survol teal.</p>
+                            <p class="text-sm text-ink-muted">as="button" : survol teal.</p>
                         </Card>
                         <Card scroll tone="white" title="Corps défilant" class="h-40">
-                            <p v-for="i in 12" :key="i" class="text-sm text-slate-500">Ligne {{ i }}</p>
+                            <p v-for="i in 12" :key="i" class="text-sm text-ink-muted">Ligne {{ i }}</p>
                         </Card>
                     </div>
                 </template>
@@ -142,13 +142,13 @@ const selectedItem = ref(items[2]);
                 <!-- ÉDITION AU CLIC -->
                 <template v-if="active === 'inline'">
                     <Card title="InlineEdit" tone="white">
-                        <div class="space-y-3 text-sm text-slate-600">
-                            <p class="text-xs text-slate-400">Clique sur une valeur. Entrée ou clic ailleurs enregistre, Échap annule.</p>
+                        <div class="space-y-3 text-sm text-ink-soft">
+                            <p class="text-xs text-ink-faint">Clique sur une valeur. Entrée ou clic ailleurs enregistre, Échap annule.</p>
                             <div class="flex flex-wrap items-center gap-2">Nom : <InlineEdit v-model="text" label="Nom" required class="font-semibold" @commit="lastCommit = `nom = ${$event}`" /></div>
                             <div class="flex flex-wrap items-center gap-2">Vitesse (0–100) : <InlineEdit v-model="stat" type="number" :min="0" :max="100" label="Vitesse" class="w-16" @commit="lastCommit = `vitesse = ${$event}`" /></div>
                             <div class="flex flex-wrap items-center gap-2">Note (facultative) : <InlineEdit v-model="note" placeholder="Ajouter une note" label="Note" @commit="lastCommit = `note = ${$event}`" /></div>
                             <div class="flex flex-wrap items-center gap-2">Verrouillé : <InlineEdit model-value="Non modifiable" disabled /></div>
-                            <p class="text-xs text-slate-400">Dernier enregistrement : <span class="font-semibold text-slate-600">{{ lastCommit }}</span></p>
+                            <p class="text-xs text-ink-faint">Dernier enregistrement : <span class="font-semibold text-ink-soft">{{ lastCommit }}</span></p>
                         </div>
                     </Card>
                 </template>
@@ -158,9 +158,9 @@ const selectedItem = ref(items[2]);
                     <Card title="ProgressBar" tone="white">
                         <div class="space-y-2">
                             <input v-model.number="gauge" type="range" min="0" max="100" class="w-full" aria-label="Valeur de la jauge" />
-                            <div class="flex items-center gap-3"><span class="w-24 text-xs text-slate-500">auto ({{ gauge }})</span><ProgressBar :value="gauge" class="h-2 flex-1 bg-slate-200" /></div>
-                            <div class="flex items-center gap-3"><span class="w-24 text-xs text-slate-500">accent</span><ProgressBar :value="gauge" tone="accent" class="h-2 flex-1 bg-slate-200" /></div>
-                            <div class="flex items-center gap-3"><span class="w-24 text-xs text-slate-500">max = 20</span><ProgressBar :value="gauge / 5" :max="20" tone="positive" class="h-2 flex-1 bg-slate-200" /></div>
+                            <div class="flex items-center gap-3"><span class="w-24 text-xs text-ink-muted">auto ({{ gauge }})</span><ProgressBar :value="gauge" class="h-2 flex-1 bg-surface-strong" /></div>
+                            <div class="flex items-center gap-3"><span class="w-24 text-xs text-ink-muted">accent</span><ProgressBar :value="gauge" tone="accent" class="h-2 flex-1 bg-surface-strong" /></div>
+                            <div class="flex items-center gap-3"><span class="w-24 text-xs text-ink-muted">max = 20</span><ProgressBar :value="gauge / 5" :max="20" tone="positive" class="h-2 flex-1 bg-surface-strong" /></div>
                         </div>
                     </Card>
                     <Card title="Badge" tone="white">
@@ -178,22 +178,22 @@ const selectedItem = ref(items[2]);
                         <TabBar v-model="demoTab" :tabs="demoTabs" />
                     </Card>
                     <Card title="SplitLayout + ScrollPane" tone="white">
-                        <p class="mb-2 text-xs text-slate-400">Sur grand écran, deux colonnes à hauteur d'écran où seuls les ScrollPane défilent. Ici la hauteur est bornée à 18 rem pour la démo (<code>--ui-chrome-h</code>).</p>
+                        <p class="mb-2 text-xs text-ink-faint">Sur grand écran, deux colonnes à hauteur d'écran où seuls les ScrollPane défilent. Ici la hauteur est bornée à 18 rem pour la démo (<code>--ui-chrome-h</code>).</p>
                         <div style="--ui-chrome-h: 0px" class="h-72">
                             <SplitLayout class="!h-full !min-h-0">
                                 <Card tone="muted" padding="none" class="flex min-h-0 flex-col lg:w-56 lg:shrink-0">
                                     <ScrollPane as="ul" padding="sm" class="space-y-1">
                                         <li v-for="item in items" :key="item">
                                             <button type="button" class="w-full rounded-lg px-2 py-1 text-left text-xs transition-colors"
-                                                    :class="item === selectedItem ? 'bg-teal-100 font-semibold text-teal-700' : 'text-slate-600 hover:bg-white'"
+                                                    :class="item === selectedItem ? 'bg-accent-100 font-semibold text-accent-700' : 'text-ink-soft hover:bg-white'"
                                                     @click="selectedItem = item">{{ item }}</button>
                                         </li>
                                     </ScrollPane>
                                 </Card>
                                 <Card tone="white" padding="none" class="flex min-h-0 min-w-0 flex-1 flex-col">
                                     <ScrollPane padding="md">
-                                        <p class="text-sm font-semibold text-slate-700">{{ selectedItem }}</p>
-                                        <p v-for="i in 20" :key="i" class="text-sm text-slate-500">Contenu long de la fiche, ligne {{ i }}.</p>
+                                        <p class="text-sm font-semibold text-ink">{{ selectedItem }}</p>
+                                        <p v-for="i in 20" :key="i" class="text-sm text-ink-muted">Contenu long de la fiche, ligne {{ i }}.</p>
                                     </ScrollPane>
                                 </Card>
                             </SplitLayout>

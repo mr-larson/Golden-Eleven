@@ -62,7 +62,7 @@ const headToHead = computed(() => played.value
               && [m.home_team_id, m.away_team_id].includes(opponent.value?.id))
     .sort((a, b) => a.week - b.week));
 
-const FORM_CLASS = { V: 'bg-emerald-500 text-white', N: 'bg-slate-300 text-slate-700', D: 'bg-rose-500 text-white' };
+const FORM_CLASS = { V: 'bg-positive-500 text-white', N: 'bg-slate-300 text-ink', D: 'bg-danger-500 text-white' };
 
 const canPrepare = computed(() => props.myTeamId && Number(props.myTeamId) === Number(props.team.id));
 </script>
@@ -73,34 +73,34 @@ const canPrepare = computed(() => props.myTeamId && Number(props.myTeamId) === N
             <SectionTitle>
                 Avant-match · {{ label }} · {{ isHome ? '🏠 à domicile' : '✈️ à l\'extérieur' }}
             </SectionTitle>
-            <button type="button" @click="emit('close')" class="text-[11px] text-slate-400 hover:text-slate-700">✕</button>
+            <button type="button" @click="emit('close')" class="text-[11px] text-ink-faint hover:text-ink">✕</button>
         </div>
 
         <div class="grid grid-cols-2 gap-4">
             <div v-for="(s, i) in sides" :key="i" class="flex flex-col items-center gap-2 text-center">
                 <template v-if="s">
-                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-slate-200">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-line">
                         <TeamLogoImage v-if="teamLogoUrl(s.team)" :src="teamLogoUrl(s.team)" class="w-full h-full" alt=""/>
                     </div>
-                    <div class="text-sm font-bold text-slate-700">{{ s.team.name }}</div>
-                    <div class="text-xs text-slate-500">
-                        <span v-if="s.rank" class="font-bold text-slate-700">{{ s.rank }}<sup>e</sup></span>
+                    <div class="text-sm font-bold text-ink">{{ s.team.name }}</div>
+                    <div class="text-xs text-ink-muted">
+                        <span v-if="s.rank" class="font-bold text-ink">{{ s.rank }}<sup>e</sup></span>
                         <span v-if="s.rank"> · </span>{{ s.points }} pts
                     </div>
-                    <div class="text-[11px] text-slate-500">{{ s.record }} · buts {{ s.goals }}</div>
+                    <div class="text-[11px] text-ink-muted">{{ s.record }} · buts {{ s.goals }}</div>
                     <div class="flex items-center gap-1" title="5 derniers matchs (du plus ancien au plus récent)">
                         <span v-for="(r, k) in s.form" :key="k"
                               class="w-5 h-5 rounded-full flex items-center justify-center text-3xs font-black"
                               :class="FORM_CLASS[r]">{{ r }}</span>
-                        <span v-if="!s.form.length" class="text-2xs text-slate-500 italic">Pas encore joué</span>
+                        <span v-if="!s.form.length" class="text-2xs text-ink-muted italic">Pas encore joué</span>
                     </div>
                 </template>
             </div>
         </div>
 
-        <div v-if="headToHead.length" class="border-t border-slate-200 pt-3">
+        <div v-if="headToHead.length" class="border-t border-line pt-3">
             <SectionTitle as="div" class="mb-1.5">Déjà joué cette saison</SectionTitle>
-            <div v-for="m in headToHead" :key="m.id" class="text-xs text-slate-600">
+            <div v-for="m in headToHead" :key="m.id" class="text-xs text-ink-soft">
                 S{{ m.week }} : {{ teamById[m.home_team_id]?.name }}
                 <span class="font-black">{{ m.home_score }} - {{ m.away_score }}</span>
                 {{ teamById[m.away_team_id]?.name }}

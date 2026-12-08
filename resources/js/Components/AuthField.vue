@@ -45,7 +45,7 @@ const helpId = computed(() => `${props.id}-help`);
             v-bind="inputAttrs"
             @update:model-value="$emit('update:modelValue', $event)"
         />
-        <p v-if="help" :id="helpId" class="mt-1 text-xs text-slate-500">{{ help }}</p>
+        <p v-if="help" :id="helpId" class="mt-1 text-xs text-ink-muted">{{ help }}</p>
         <slot />
         <InputError :class="compact ? 'mt-1' : 'mt-2'" :message="error" />
     </div>

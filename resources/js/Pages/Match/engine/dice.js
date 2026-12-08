@@ -511,18 +511,18 @@ function formatBreakdownHTML(b) {
     const winnerLabel = winner === "attack"  ? "✓ Attaque gagne"
         : winner === "defense" ? "✗ Défense gagne"
             : "= Égalité";
-    const winnerClass = winner === "attack"  ? "text-emerald-500"
-        : winner === "defense" ? "text-rose-500"
-            : "text-slate-400";
+    const winnerClass = winner === "attack"  ? "text-positive-500"
+        : winner === "defense" ? "text-danger-500"
+            : "text-ink-faint";
 
     const resultLine = b.result?.critWinner
         ? `<span class="${winnerClass} font-bold">CRITIQUE — ${winnerLabel}</span>`
         : `<span class="${winnerClass} font-bold">${winnerLabel}</span>`
-        + ` <span class="text-slate-400">(diff: ${Number(b.result?.diff ?? 0).toFixed(1)})</span>`;
+        + ` <span class="text-ink-faint">(diff: ${Number(b.result?.diff ?? 0).toFixed(1)})</span>`;
 
     // Badge captain reroll
     const rerollBadge = b.captainReroll
-        ? `<div class="mb-1.5 rounded bg-amber-500 px-2 py-0.5 text-center text-3xs font-bold tracking-wider text-white">👑 CAPTAIN REROLL — 2d20 Avantage</div>`
+        ? `<div class="mb-1.5 rounded bg-warning-500 px-2 py-0.5 text-center text-3xs font-bold tracking-wider text-white">👑 CAPTAIN REROLL — 2d20 Avantage</div>`
         : "";
 
     // Contexte joueurs
@@ -531,13 +531,13 @@ function formatBreakdownHTML(b) {
         const a   = b.meta.attacker;
         const d   = b.meta.defender;
         const fmt = (x) => [
-            x?.number != null ? `<span class="text-slate-400">#${x.number}</span>` : null,
+            x?.number != null ? `<span class="text-ink-faint">#${x.number}</span>` : null,
             x?.name ? `<b>${escapeHTML(x.name)}</b>` : null,
-            x?.actionLabel ? `<span class="text-slate-500"> — ${escapeHTML(x.actionLabel)}</span>` : null,
+            x?.actionLabel ? `<span class="text-ink-muted"> — ${escapeHTML(x.actionLabel)}</span>` : null,
         ].filter(Boolean).join(" ");
         contextHTML = section("👤 Joueurs", [
             row("Attaquant", fmt(a)),
-            row("Défenseur", d ? fmt(d) : `<span class="text-slate-400">—</span>`),
+            row("Défenseur", d ? fmt(d) : `<span class="text-ink-faint">—</span>`),
         ].join(""));
     }
 
@@ -602,10 +602,10 @@ export function showDuelDice(attackScore, defenseScore, aRoll, dRoll, breakdown)
 
         // Chip compact — juste les scores
         const winnerLabel = winner === 'attack' ? '✓ Attaque' : winner === 'defense' ? '✗ Défense' : '= Égalité';
-        const winnerClass = winner === 'attack' ? 'text-emerald-500' : winner === 'defense' ? 'text-rose-500' : 'text-slate-400';
+        const winnerClass = winner === 'attack' ? 'text-positive-500' : winner === 'defense' ? 'text-danger-500' : 'text-ink-faint';
 
         duelDiceEl.textContent = `${aTag} vs ${dTag} — ${winnerLabel}`;
-        duelDiceEl.classList.remove('text-emerald-500', 'text-rose-500', 'text-slate-400');
+        duelDiceEl.classList.remove('text-positive-500', 'text-danger-500', 'text-ink-faint');
         duelDiceEl.classList.add(winnerClass, 'font-bold');
         duelDiceEl.classList.add("visible", "pop");
         setTimeout(() => duelDiceEl.classList.remove("pop"), 500);
@@ -639,8 +639,8 @@ export function showSimulationRoll(roll, threshold, success, breakdown) {
         const reveal = () => {
             if (token === _chipToken) {
                 el.textContent = `🎭 ${roll} · Seuil > ${threshold} · ${success ? "Réussite" : "Échec"}`;
-                el.classList.remove("text-emerald-500", "text-rose-500", "text-slate-400");
-                el.classList.add("visible", success ? "text-emerald-500" : "text-rose-500");
+                el.classList.remove("text-positive-500", "text-danger-500", "text-ink-faint");
+                el.classList.add("visible", success ? "text-positive-500" : "text-danger-500");
             }
             done();
         };

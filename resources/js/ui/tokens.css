@@ -10,6 +10,8 @@
     --ui-accent-500: 20 184 166;
     --ui-accent-600: 13 148 136;
     --ui-accent-700: 15 118 110;
+    --ui-accent-800: 17 94 89;
+    --ui-accent-900: 19 78 74;
     /* danger (rose) */
     --ui-danger-50: 255 241 242;
     --ui-danger-100: 255 228 230;
@@ -19,6 +21,8 @@
     --ui-danger-500: 244 63 94;
     --ui-danger-600: 225 29 72;
     --ui-danger-700: 190 18 60;
+    --ui-danger-800: 159 18 57;
+    --ui-danger-900: 136 19 55;
     /* positive (emerald) */
     --ui-positive-50: 236 253 245;
     --ui-positive-100: 209 250 229;
@@ -28,6 +32,8 @@
     --ui-positive-500: 16 185 129;
     --ui-positive-600: 5 150 105;
     --ui-positive-700: 4 120 87;
+    --ui-positive-800: 6 95 70;
+    --ui-positive-900: 6 78 59;
     /* warning (amber) */
     --ui-warning-50: 255 251 235;
     --ui-warning-100: 254 243 199;
@@ -37,11 +43,15 @@
     --ui-warning-500: 245 158 11;
     --ui-warning-600: 217 119 6;
     --ui-warning-700: 180 83 9;
+    --ui-warning-800: 146 64 14;
+    --ui-warning-900: 120 53 15;
     /* Neutres : texte (ink), fonds (surface), traits (line) */
     --ui-ink: 51 65 85;
+    --ui-ink-strong: 30 41 59;
     --ui-ink-soft: 71 85 105;
     --ui-ink-muted: 100 116 139;
     --ui-ink-faint: 148 163 184;
+    --ui-ink-ghost: 203 213 225;
     --ui-surface-muted: 248 250 252;
     --ui-surface-sunken: 241 245 249;
     --ui-surface-strong: 226 232 240;

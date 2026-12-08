@@ -82,36 +82,36 @@ const ROW = 'w-full flex items-center justify-between gap-2 px-2 py-1 rounded-lg
             <div v-if="lockerRoomWatch.length" class="flex flex-col -mx-2">
                 <button v-for="w in lockerRoomWatch.slice(0, MAX_ROWS)" :key="w.player.id" type="button"
                         :class="ROW" @click="emit('open-player', w.player)" title="Voir la fiche du joueur">
-                    <span class="font-semibold text-slate-700 truncate">{{ moraleState(w.morale).emoji }} {{ w.player.lastname }}</span>
+                    <span class="font-semibold text-ink truncate">{{ moraleState(w.morale).emoji }} {{ w.player.lastname }}</span>
                     <span class="text-[11px] text-orange-600 shrink-0">{{ w.reasons.join(' · ') }}</span>
                 </button>
-                <span v-if="lockerRoomWatch.length > MAX_ROWS" class="px-2 text-[11px] text-slate-400">
+                <span v-if="lockerRoomWatch.length > MAX_ROWS" class="px-2 text-[11px] text-ink-faint">
                     + {{ lockerRoomWatch.length - MAX_ROWS }} autre(s)
                 </span>
             </div>
-            <p v-else class="text-xs text-emerald-600">✓ Aucun joueur mécontent ni en froid avec toi</p>
+            <p v-else class="text-xs text-positive-600">✓ Aucun joueur mécontent ni en froid avec toi</p>
         </Card>
 
         <!-- Contrats -->
         <Card as="div">
             <div class="flex items-center justify-between mb-2">
                 <SectionTitle>Contrats</SectionTitle>
-                <span class="text-2xs text-slate-400">d'ici la semaine {{ week + CONTRACT_WINDOW }}</span>
+                <span class="text-2xs text-ink-faint">d'ici la semaine {{ week + CONTRACT_WINDOW }}</span>
             </div>
             <div v-if="expiring.length" class="flex flex-col -mx-2">
                 <button v-for="c in expiring.slice(0, MAX_ROWS)" :key="c.player.id" type="button"
                         :class="ROW" @click="emit('open-player', c.player)" title="Voir la fiche du joueur">
-                    <span class="font-semibold text-slate-700 truncate">{{ c.player.lastname }}</span>
+                    <span class="font-semibold text-ink truncate">{{ c.player.lastname }}</span>
                     <span class="text-[11px] shrink-0 font-semibold"
-                          :class="c.left <= 1 ? 'text-rose-600' : 'text-amber-600'">
+                          :class="c.left <= 1 ? 'text-danger-600' : 'text-warning-600'">
                         fin S{{ c.endWeek }} · {{ leftLabel(c.left) }}
                     </span>
                 </button>
-                <span v-if="expiring.length > MAX_ROWS" class="px-2 text-[11px] text-slate-400">
+                <span v-if="expiring.length > MAX_ROWS" class="px-2 text-[11px] text-ink-faint">
                     + {{ expiring.length - MAX_ROWS }} autre(s)
                 </span>
             </div>
-            <p v-else class="text-xs text-emerald-600">✓ Aucun contrat n'arrive à échéance</p>
+            <p v-else class="text-xs text-positive-600">✓ Aucun contrat n'arrive à échéance</p>
         </Card>
 
         <!-- Meilleurs joueurs -->
@@ -122,17 +122,17 @@ const ROW = 'w-full flex items-center justify-between gap-2 px-2 py-1 rounded-lg
                         { title: '⚽ Buteurs', rows: topScorers },
                         { title: '💪 Duels gagnés', rows: topDuelists },
                     ]" :key="col.title" class="min-w-0">
-                    <div class="text-[11px] font-semibold text-slate-500 mb-1">{{ col.title }}</div>
+                    <div class="text-[11px] font-semibold text-ink-muted mb-1">{{ col.title }}</div>
                     <button v-for="r in col.rows" :key="r.player.id" type="button"
-                            class="w-full flex items-center justify-between gap-1 text-xs py-0.5 hover:text-teal-600 transition-colors"
+                            class="w-full flex items-center justify-between gap-1 text-xs py-0.5 hover:text-accent-600 transition-colors"
                             @click="emit('open-player', r.player)" title="Voir la fiche du joueur">
-                        <span class="truncate text-slate-700">{{ r.player.lastname }}</span>
-                        <span class="font-black text-slate-700 tabular-nums shrink-0">{{ r.value }}</span>
+                        <span class="truncate text-ink">{{ r.player.lastname }}</span>
+                        <span class="font-black text-ink tabular-nums shrink-0">{{ r.value }}</span>
                     </button>
-                    <span v-if="!col.rows.length" class="text-[11px] text-slate-400">—</span>
+                    <span v-if="!col.rows.length" class="text-[11px] text-ink-faint">—</span>
                 </div>
             </div>
-            <p v-else class="text-xs text-slate-500 italic">Pas encore de match joué cette saison</p>
+            <p v-else class="text-xs text-ink-muted italic">Pas encore de match joué cette saison</p>
         </Card>
     </div>
 </template>

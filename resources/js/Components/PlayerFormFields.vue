@@ -49,7 +49,7 @@ const stats = computed(() => (props.statsKey ? props.form[props.statsKey] : prop
 
 const containerClass = computed(() => (props.layout === 'grid'
     ? 'grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4'
-    : 'flex flex-col md:grid lg:grid-cols-2 gap-4 text-slate-700'));
+    : 'flex flex-col md:grid lg:grid-cols-2 gap-4 text-ink'));
 const wideClass = computed(() => (props.layout === 'grid' ? 'sm:col-span-2' : 'lg:col-span-2'));
 const fullClass = computed(() => (props.layout === 'grid' ? 'sm:col-span-3' : 'lg:col-span-2'));
 </script>
@@ -124,7 +124,7 @@ const fullClass = computed(() => (props.layout === 'grid' ? 'sm:col-span-3' : 'l
                     <PlayerPhoto :src="src" class="h-full w-full object-cover" alt="Photo joueur" />
                 </template>
 
-                <label v-if="removablePhoto" class="flex items-center gap-2 text-sm text-slate-600">
+                <label v-if="removablePhoto" class="flex items-center gap-2 text-sm text-ink-soft">
                     <input type="checkbox" v-model="form.remove_photo" />
                     Supprimer la photo actuelle
                 </label>
@@ -132,9 +132,9 @@ const fullClass = computed(() => (props.layout === 'grid' ? 'sm:col-span-3' : 'l
         </FormField>
 
         <div v-if="layout === 'grid'" class="flex items-start sm:pt-6">
-            <div class="h-28 w-28 shrink-0 overflow-hidden rounded border border-slate-200 bg-white flex items-center justify-center">
+            <div class="h-28 w-28 shrink-0 overflow-hidden rounded border border-line bg-white flex items-center justify-center">
                 <PlayerPhoto v-if="displayedPhoto" :src="displayedPhoto" class="h-full w-full object-contain" alt="Photo du joueur" />
-                <span v-else class="text-xs text-slate-400">Aucune photo</span>
+                <span v-else class="text-xs text-ink-faint">Aucune photo</span>
             </div>
         </div>
 

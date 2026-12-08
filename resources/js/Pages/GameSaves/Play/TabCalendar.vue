@@ -199,7 +199,7 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                     </select>
                     <button v-if="myTeamId && Number(calendarTeam.id) !== Number(myTeamId)" type="button"
                             @click="onTeamChange(myTeamId)"
-                            class="shrink-0 px-2 py-1.5 rounded-lg text-[11px] font-bold border border-teal-300 text-teal-600 bg-white hover:bg-teal-50"
+                            class="shrink-0 px-2 py-1.5 rounded-lg text-[11px] font-bold border border-accent-300 text-accent-600 bg-white hover:bg-accent-50"
                             title="Revenir au calendrier de mon équipe">🏠 Mon équipe</button>
                 </div>
 
@@ -208,12 +208,12 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                          :data-week="match.week"
                          class="flex items-center gap-2 px-3 py-2 rounded-lg border transition-all"
                          :class="[
-                            isByeMatch(match) ? 'bg-slate-50 border-slate-200 opacity-50' :
+                            isByeMatch(match) ? 'bg-surface-muted border-line opacity-50' :
                             isPlayable(match) || isUpcoming(match)
-                                ? 'bg-white border-slate-200 cursor-pointer hover:border-teal-300 hover:bg-teal-50'
-                                : 'bg-white border-slate-200',
-                            (previewMatch ? previewMatch.id === match.id : String(selectedMatchId) === String(match.id)) ? 'border-teal-400 bg-teal-50 shadow-sm' : '',
-                            currentWeek && Number(match.week) === Number(currentWeek) ? 'ring-2 ring-inset ring-amber-400 !bg-amber-50 shadow-sm' : ''
+                                ? 'bg-white border-line cursor-pointer hover:border-accent-300 hover:bg-accent-50'
+                                : 'bg-white border-line',
+                            (previewMatch ? previewMatch.id === match.id : String(selectedMatchId) === String(match.id)) ? 'border-accent-400 bg-accent-50 shadow-sm' : '',
+                            currentWeek && Number(match.week) === Number(currentWeek) ? 'ring-2 ring-inset ring-warning-400 !bg-warning-50 shadow-sm' : ''
                         ]"
                          :title="isUpcoming(match) ? 'Voir l\'avant-match' : isPlayable(match) ? 'Ouvrir le match' : undefined"
                          @click="openRow(match)">
@@ -221,24 +221,24 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                         <!-- Tour (Coupe Nation) ou semaine (ligue) -->
                         <div class="w-8 text-center shrink-0" :title="roundTitle(match)">
                             <div class="text-2xs font-bold"
-                                 :class="currentWeek && Number(match.week) === Number(currentWeek) ? 'text-amber-600' : 'text-slate-400'">{{ roundShort(match) }}</div>
+                                 :class="currentWeek && Number(match.week) === Number(currentWeek) ? 'text-warning-600' : 'text-ink-faint'">{{ roundShort(match) }}</div>
                             <div v-if="currentWeek && Number(match.week) === Number(currentWeek)"
-                                 class="text-3xs font-black uppercase text-amber-600 leading-none">▶ en cours</div>
+                                 class="text-3xs font-black uppercase text-warning-600 leading-none">▶ en cours</div>
                         </div>
 
                         <!-- Résultat badge -->
                         <div class="w-6 h-6 rounded-full flex items-center justify-center text-2xs font-black shrink-0"
-                             :class="isByeMatch(match) ? 'bg-slate-200 text-slate-400' :
+                             :class="isByeMatch(match) ? 'bg-surface-strong text-ink-faint' :
                                     matchResult(match, calendarTeam.id)
                                         ? FORM_STYLE[matchResult(match, calendarTeam.id).label]
-                                        : 'bg-slate-100 text-slate-400'">
+                                        : 'bg-surface-sunken text-ink-faint'">
                             {{ isByeMatch(match) ? '—' : (matchResult(match, calendarTeam.id)?.label ?? '?') }}
                         </div>
 
                         <!-- Adversaire -->
                         <div class="flex items-center gap-2 flex-1 min-w-0">
                             <TeamLogo v-if="!isByeMatch(match)" :team="opponentTeam(match, calendarTeam.id)" size="xs" fallback="none" :bordered="false" />
-                            <span class="text-xs font-medium text-slate-700 truncate">
+                            <span class="text-xs font-medium text-ink truncate">
                                 {{ isByeMatch(match) ? 'Repos' : opponentNameForTeam(match, calendarTeam.id) }}
                             </span>
                         </div>
@@ -251,21 +251,21 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                         </div>
 
                         <!-- Score -->
-                        <div class="text-xs font-black text-slate-700 w-12 text-right shrink-0">
+                        <div class="text-xs font-black text-ink w-12 text-right shrink-0">
                             <template v-if="!isByeMatch(match) && match.status === 'played'">
-                                <span :class="(scoreFor(match, calendarTeam.id)?.scored ?? 0) > (scoreFor(match, calendarTeam.id)?.against ?? 0) ? 'text-emerald-600' : (scoreFor(match, calendarTeam.id)?.scored ?? 0) < (scoreFor(match, calendarTeam.id)?.against ?? 0) ? 'text-rose-500' : 'text-slate-500'">
+                                <span :class="(scoreFor(match, calendarTeam.id)?.scored ?? 0) > (scoreFor(match, calendarTeam.id)?.against ?? 0) ? 'text-positive-600' : (scoreFor(match, calendarTeam.id)?.scored ?? 0) < (scoreFor(match, calendarTeam.id)?.against ?? 0) ? 'text-danger-500' : 'text-ink-muted'">
                                     {{ scoreFor(match, calendarTeam.id)?.scored }}
                                 </span>
-                                <span class="text-slate-300 mx-0.5">-</span>
+                                <span class="text-ink-ghost mx-0.5">-</span>
                                 <span>{{ scoreFor(match, calendarTeam.id)?.against }}</span>
                             </template>
-                            <span v-else-if="!isByeMatch(match)" class="text-slate-300 text-2xs">vs</span>
+                            <span v-else-if="!isByeMatch(match)" class="text-ink-ghost text-2xs">vs</span>
                         </div>
 
                         <!-- Icône stats dispo -->
                         <div class="w-4 shrink-0">
                             <PixelLoader v-if="loadingMatchId === match.id" size="sm" />
-                            <span v-else-if="match.status === 'played' && match.has_stats" class="text-teal-400 text-xs">📊</span>
+                            <span v-else-if="match.status === 'played' && match.has_stats" class="text-accent-400 text-xs">📊</span>
                         </div>
                     </div>
                 </div>
@@ -294,29 +294,29 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                 <Card v-else>
                     <div class="flex items-center justify-between gap-2 mb-3">
                         <button type="button" :disabled="journeeWeek <= 1" @click="journeeWeek--"
-                                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40">◀</button>
+                                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-line-strong bg-white text-ink-soft hover:bg-surface-sunken disabled:opacity-40">◀</button>
                         <div class="text-center">
                             <SectionTitle as="div">Journée</SectionTitle>
-                            <div class="text-sm font-black text-slate-700">
+                            <div class="text-sm font-black text-ink">
                                 Semaine {{ journeeWeek }}
-                                <span v-if="Number(journeeWeek) === Number(currentWeek)" class="ml-1 text-2xs font-bold text-amber-600">en cours</span>
+                                <span v-if="Number(journeeWeek) === Number(currentWeek)" class="ml-1 text-2xs font-bold text-warning-600">en cours</span>
                             </div>
                         </div>
                         <button type="button" :disabled="journeeWeek >= maxWeek" @click="journeeWeek++"
-                                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40">▶</button>
+                                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-line-strong bg-white text-ink-soft hover:bg-surface-sunken disabled:opacity-40">▶</button>
                     </div>
 
                     <div class="space-y-1.5">
                         <div v-for="m in journeeMatches" :key="m.id"
                              class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 rounded-lg border bg-white transition-all"
                              :class="[
-                                isPlayable(m) || isUpcoming(m) ? 'cursor-pointer hover:border-teal-300 hover:bg-teal-50' : '',
-                                isMine(m) ? 'border-teal-300 ring-1 ring-teal-200' : 'border-slate-200',
+                                isPlayable(m) || isUpcoming(m) ? 'cursor-pointer hover:border-accent-300 hover:bg-accent-50' : '',
+                                isMine(m) ? 'border-accent-300 ring-1 ring-accent-200' : 'border-line',
                              ]"
                              :title="isPlayable(m) ? 'Ouvrir le match' : isUpcoming(m) ? 'Voir l\'avant-match' : undefined"
                              @click="openRow(m, teamById[m.home_team_id])">
                             <div class="flex items-center justify-end gap-2 min-w-0">
-                                <span class="text-xs font-semibold text-slate-700 truncate"
+                                <span class="text-xs font-semibold text-ink truncate"
                                       :class="m.status === 'played' && m.home_score > m.away_score ? 'font-black' : ''">{{ teamById[m.home_team_id]?.name }}</span>
                                 <TeamLogoImage v-if="teamLogoUrl(teamById[m.home_team_id])" :src="teamLogoUrl(teamById[m.home_team_id])" class="w-5 h-5 shrink-0" alt=""/>
                             </div>
@@ -324,20 +324,20 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                                 <span v-if="m.status === 'played'" class="px-2 py-0.5 rounded bg-slate-700 text-white text-xs font-black tabular-nums">
                                     {{ m.home_score }} - {{ m.away_score }}
                                 </span>
-                                <span v-else class="text-[11px] text-slate-400 font-semibold">vs</span>
-                                <div v-if="m.round" class="text-3xs text-slate-400 mt-0.5">{{ roundTitle(m) }}</div>
+                                <span v-else class="text-[11px] text-ink-faint font-semibold">vs</span>
+                                <div v-if="m.round" class="text-3xs text-ink-faint mt-0.5">{{ roundTitle(m) }}</div>
                                 <PixelLoader v-if="loadingMatchId === m.id" class="mx-auto mt-0.5" size="sm" />
                             </div>
                             <div class="flex items-center gap-2 min-w-0">
                                 <TeamLogoImage v-if="teamLogoUrl(teamById[m.away_team_id])" :src="teamLogoUrl(teamById[m.away_team_id])" class="w-5 h-5 shrink-0" alt=""/>
-                                <span class="text-xs font-semibold text-slate-700 truncate"
+                                <span class="text-xs font-semibold text-ink truncate"
                                       :class="m.status === 'played' && m.away_score > m.home_score ? 'font-black' : ''">{{ teamById[m.away_team_id]?.name }}</span>
                             </div>
                         </div>
-                        <p v-if="!journeeMatches.length" class="text-xs text-slate-500 italic text-center py-6">Aucun match cette semaine.</p>
+                        <p v-if="!journeeMatches.length" class="text-xs text-ink-muted italic text-center py-6">Aucun match cette semaine.</p>
                     </div>
 
-                    <p v-if="journeeMatches.length && journeeRest.length && !journeeMatches.some(m => m.round)" class="mt-3 text-[11px] text-slate-400">
+                    <p v-if="journeeMatches.length && journeeRest.length && !journeeMatches.some(m => m.round)" class="mt-3 text-[11px] text-ink-faint">
                         Au repos : {{ journeeRest.map(t => t.name).join(', ') }}
                     </p>
                 </Card>
@@ -349,55 +349,55 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                         <TabBar v-model="leaderTab" :tabs="LEADER_TABS" size="sm" icons-only stretch surface="muted" label="Classements de la semaine" />
                     </div>
 
-                    <h4 class="mb-3 text-sm font-semibold text-slate-700" aria-live="polite">
+                    <h4 class="mb-3 text-sm font-semibold text-ink" aria-live="polite">
                         {{ LEADER_TABS.find(t => t.key === leaderTab)?.label }}
                     </h4>
                     <div v-if="leadersLoading && !leaders" class="py-6 flex justify-center">
                         <PixelLoader />
                     </div>
                     <div v-else-if="leadersError" class="py-6 text-center">
-                        <p class="text-xs text-slate-500 mb-2">Impossible de charger les classements.</p>
+                        <p class="text-xs text-ink-muted mb-2">Impossible de charger les classements.</p>
                         <ButtonSecondary size="sm" @click="loadLeaders()">Réessayer</ButtonSecondary>
                     </div>
                     <div v-else-if="leaderRows.length" class="space-y-1">
                         <button v-for="(r, i) in leaderRows" :key="`${r.player_id}-${r.match_id}`" type="button"
                                 @click="selectedLeader = r" aria-haspopup="dialog"
-                                class="w-full flex items-center gap-3 px-3 py-2 rounded-lg border border-slate-300 bg-white text-left hover:border-teal-300 hover:bg-teal-50 transition-all"
+                                class="w-full flex items-center gap-3 px-3 py-2 rounded-lg border border-line-strong bg-white text-left hover:border-accent-300 hover:bg-accent-50 transition-all"
                                 title="Voir la fiche du joueur">
-                            <span v-if="leaderTab !== 'fouls'" class="w-6 text-center text-sm shrink-0" :class="i > 2 ? 'text-xs font-bold text-slate-400' : ''">
+                            <span v-if="leaderTab !== 'fouls'" class="w-6 text-center text-sm shrink-0" :class="i > 2 ? 'text-xs font-bold text-ink-faint' : ''">
                                 {{ MEDALS[i] ?? i + 1 }}
                             </span>
                             <PlayerAvatar :player="r" :zoomable="false" />
                             <span class="min-w-0 flex-1">
-                                <span class="block text-xs font-bold text-slate-700 truncate">{{ r.firstname }} {{ r.lastname }}</span>
-                                <span class="flex items-center gap-1 text-2xs text-slate-400 truncate">
+                                <span class="block text-xs font-bold text-ink truncate">{{ r.firstname }} {{ r.lastname }}</span>
+                                <span class="flex items-center gap-1 text-2xs text-ink-faint truncate">
                                     <TeamLogoImage v-if="teamLogoUrl(teamById[r.team_id])" :src="teamLogoUrl(teamById[r.team_id])" class="w-3.5 h-3.5" alt=""/>
                                     {{ teamById[r.team_id]?.name ?? '—' }}
                                     <template v-if="(leaderTab === 'motm' || leaderTab === 'fouls') && r.detail"> · {{ r.detail }}</template>
                                 </span>
                             </span>
                             <span class="text-right shrink-0">
-                                <span class="block text-sm font-black text-slate-700 tabular-nums">{{ r.value }}</span>
-                                <span class="block text-2xs text-slate-400">
+                                <span class="block text-sm font-black text-ink tabular-nums">{{ r.value }}</span>
+                                <span class="block text-2xs text-ink-faint">
                                     {{ leaderUnit(r.value) }}<template v-if="leaderTab === 'duels' && r.detail"> · {{ r.detail }}</template>
                                 </span>
                             </span>
                         </button>
                     </div>
-                    <p v-else class="text-xs text-slate-500 italic text-center py-6">
+                    <p v-else class="text-xs text-ink-muted italic text-center py-6">
                         {{ leaderTab === 'fouls' ? 'Aucun carton ni blessure cette semaine.' : 'Personne dans cette catégorie cette semaine.' }}
                     </p>
                 </Card>
             </div>
         </div>
 
-        <div v-if="!calendarTeam" class="flex items-center justify-center rounded-xl border border-dashed border-slate-200 p-10 text-slate-400 text-sm">
+        <div v-if="!calendarTeam" class="flex items-center justify-center rounded-xl border border-dashed border-line p-10 text-ink-faint text-sm">
             Aucune équipe à afficher
         </div>
         <Modal :show="!!selectedLeader" max-width="lg" title="Fiche du joueur" @close="selectedLeader = null">
             <template v-if="selectedLeader">
                 <PlayerDetailContent v-if="leaderPlayer" :player="leaderPlayer" />
-                <p v-else class="text-sm text-slate-600">
+                <p v-else class="text-sm text-ink-soft">
                     La fiche de {{ selectedLeader.firstname }} {{ selectedLeader.lastname }} est indisponible.
                 </p>
             </template>

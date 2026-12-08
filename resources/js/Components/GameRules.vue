@@ -52,80 +52,80 @@ const verdictOutcomeLabel = (o) => ({
 
         <!-- ÉTAT LIVE : mandat de la saison en cours (uniquement en partie) -->
         <div v-if="career" class="border rounded-xl bg-white p-4 shadow-card"
-             :class="career.alert ? 'border-rose-300 ring-1 ring-rose-100' : 'border-slate-200'">
+             :class="career.alert ? 'border-danger-300 ring-1 ring-danger-100' : 'border-line'">
             <div class="flex items-center justify-between mb-3">
-                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Objectif de la saison</h4>
+                <h4 class="text-[11px] font-bold text-ink-faint uppercase tracking-wider">Objectif de la saison</h4>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full"
-                      :class="career.status === 'won' ? 'bg-emerald-100 text-emerald-700'
-                          : career.status === 'fired' ? 'bg-rose-100 text-rose-700'
-                          : 'bg-slate-100 text-slate-600'">
+                      :class="career.status === 'won' ? 'bg-positive-100 text-positive-700'
+                          : career.status === 'fired' ? 'bg-danger-100 text-danger-700'
+                          : 'bg-surface-sunken text-ink-soft'">
                     Difficulté · {{ career.difficulty_label }}
                 </span>
             </div>
 
             <div v-if="career.mandate" class="flex items-baseline gap-2 mb-1 flex-wrap">
                 <span class="text-lg">🎯</span>
-                <span class="text-base font-bold text-slate-700">{{ career.mandate.label }}</span>
-                <span class="text-xs text-slate-400">
+                <span class="text-base font-bold text-ink">{{ career.mandate.label }}</span>
+                <span class="text-xs text-ink-faint">
                     (classement attendu : {{ career.mandate.expected_rank }}<sup>e</sup> / {{ career.mandate.team_count }})
                 </span>
             </div>
-            <p v-else class="text-xs text-slate-500 italic mb-1">Objectif en attente (effectif pas encore constitué).</p>
+            <p v-else class="text-xs text-ink-muted italic mb-1">Objectif en attente (effectif pas encore constitué).</p>
 
             <!-- Jauge de confiance -->
             <div class="mt-3">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Confiance de la direction</span>
+                    <span class="text-[11px] font-bold text-ink-faint uppercase tracking-wider">Confiance de la direction</span>
                     <span class="text-sm font-black"
-                          :class="career.confidence <= 25 ? 'text-rose-500' : career.confidence <= 50 ? 'text-amber-500' : 'text-emerald-600'">
+                          :class="career.confidence <= 25 ? 'text-danger-500' : career.confidence <= 50 ? 'text-warning-500' : 'text-positive-600'">
                         {{ career.confidence }} / 100
                     </span>
                 </div>
-                <div class="relative h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                    <div class="absolute top-0 bottom-0 left-1/4 w-px bg-rose-300"></div>
+                <div class="relative h-2.5 rounded-full bg-surface-sunken overflow-hidden">
+                    <div class="absolute top-0 bottom-0 left-1/4 w-px bg-danger-300"></div>
                     <div class="h-full rounded-full transition-all"
-                         :class="career.confidence <= 25 ? 'bg-rose-500' : career.confidence <= 50 ? 'bg-amber-400' : 'bg-emerald-500'"
+                         :class="career.confidence <= 25 ? 'bg-danger-500' : career.confidence <= 50 ? 'bg-warning-400' : 'bg-positive-500'"
                          :style="{ width: career.confidence + '%' }"></div>
                 </div>
-                <p class="text-2xs text-slate-400 mt-1">⚠️ Sous 25 le board est en alerte · à 0 c'est le licenciement.</p>
+                <p class="text-2xs text-ink-faint mt-1">⚠️ Sous 25 le board est en alerte · à 0 c'est le licenciement.</p>
             </div>
 
             <!-- Piliers du mandat en cours -->
             <div v-if="liveRows.length" class="mt-3">
-                <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Piliers du mandat</span>
+                <span class="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">Piliers du mandat</span>
                 <MandatePillars :rows="liveRows" />
             </div>
 
             <!-- Condition de victoire : saisons réussies (mandat à piliers) ou titres (anciennes parties) -->
             <div class="mt-3 flex items-center gap-2 flex-wrap">
-                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{{ career.win_mode === 'seasons' ? 'Saisons réussies' : 'Titres' }}</span>
+                <span class="text-[11px] font-bold text-ink-faint uppercase tracking-wider">{{ career.win_mode === 'seasons' ? 'Saisons réussies' : 'Titres' }}</span>
                 <div class="flex items-center gap-1">
                     <span v-for="n in (career.win_mode === 'seasons' ? career.seasons_required : career.titles_required)" :key="n"
                           class="w-5 h-5 rounded-full flex items-center justify-center text-[11px]"
-                          :class="n <= (career.win_mode === 'seasons' ? career.seasons_won : career.titles_won) ? 'bg-amber-100' : 'bg-slate-100 grayscale opacity-50'">{{ career.win_mode === 'seasons' ? '✅' : '🏆' }}</span>
+                          :class="n <= (career.win_mode === 'seasons' ? career.seasons_won : career.titles_won) ? 'bg-warning-100' : 'bg-surface-sunken grayscale opacity-50'">{{ career.win_mode === 'seasons' ? '✅' : '🏆' }}</span>
                 </div>
-                <span class="text-xs font-semibold text-slate-600">
+                <span class="text-xs font-semibold text-ink-soft">
                     {{ career.win_mode === 'seasons' ? `${career.seasons_won} / ${career.seasons_required}` : `${career.titles_won} / ${career.titles_required}` }} pour gagner
                 </span>
             </div>
 
-            <div v-if="career.status === 'won'" class="mt-3 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700">
+            <div v-if="career.status === 'won'" class="mt-3 px-3 py-2 rounded-lg bg-positive-50 border border-positive-200 text-xs font-semibold text-positive-700">
                 🏆 Carrière accomplie : {{ career.win_mode === 'seasons' ? 'objectif de saisons réussies atteint' : 'objectif de titres atteint' }} !
             </div>
-            <div v-else-if="career.status === 'fired'" class="mt-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">
+            <div v-else-if="career.status === 'fired'" class="mt-3 px-3 py-2 rounded-lg bg-danger-50 border border-danger-200 text-xs font-semibold text-danger-700">
                 ❌ Tu as été licencié{{ career.fired_reason === 'mid_season' ? ' en cours de saison' : ' en fin de saison' }}.
             </div>
         </div>
 
         <!-- Dernier verdict -->
         <Card as="div" tone="white" v-if="lastVerdict">
-            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Dernier verdict (saison {{ lastVerdict.season }})</h4>
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+            <h4 class="text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-2">Dernier verdict (saison {{ lastVerdict.season }})</h4>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft">
                 <span>Classé <strong>{{ lastVerdict.rank }}<sup>e</sup></strong> (objectif top {{ lastVerdict.target_rank }})</span>
-                <span :class="lastVerdict.met ? 'text-emerald-600 font-semibold' : 'text-rose-600 font-semibold'">
+                <span :class="lastVerdict.met ? 'text-positive-600 font-semibold' : 'text-danger-600 font-semibold'">
                     {{ lastVerdict.met ? '✅ Objectif atteint' : '❌ Objectif manqué' }}
                 </span>
-                <span :class="lastVerdict.delta >= 0 ? 'text-emerald-600' : 'text-rose-600'" class="font-bold">
+                <span :class="lastVerdict.delta >= 0 ? 'text-positive-600' : 'text-danger-600'" class="font-bold">
                     Confiance {{ lastVerdict.delta >= 0 ? '+' : '' }}{{ lastVerdict.delta }}
                 </span>
                 <span class="font-semibold">{{ verdictOutcomeLabel(lastVerdict.outcome) }}</span>
@@ -134,9 +134,9 @@ const verdictOutcomeLabel = (o) => ({
 
         <!-- Historique des saisons -->
         <Card as="div" tone="white" v-if="careerHistory.length">
-            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Historique des saisons</h4>
+            <h4 class="text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-2">Historique des saisons</h4>
             <table class="w-full text-xs">
-                <thead class="border-b border-slate-200 text-2xs font-bold uppercase tracking-wider text-slate-400">
+                <thead class="border-b border-line text-2xs font-bold uppercase tracking-wider text-ink-faint">
                 <tr>
                     <th class="text-left py-1">Saison</th>
                     <th class="text-center py-1">Objectif</th>
@@ -146,14 +146,14 @@ const verdictOutcomeLabel = (o) => ({
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="v in careerHistory" :key="v.season" class="border-b border-slate-200">
-                    <td class="py-1.5 font-semibold text-slate-700">S{{ v.season }}</td>
-                    <td class="py-1.5 text-center text-slate-500">top {{ v.target_rank }}</td>
-                    <td class="py-1.5 text-center font-semibold" :class="v.met ? 'text-emerald-600' : 'text-rose-500'">{{ v.rank }}<sup>e</sup></td>
-                    <td class="py-1.5 text-center font-bold" :class="v.delta >= 0 ? 'text-emerald-600' : 'text-rose-500'">{{ v.delta >= 0 ? '+' : '' }}{{ v.delta }}</td>
+                <tr v-for="v in careerHistory" :key="v.season" class="border-b border-line">
+                    <td class="py-1.5 font-semibold text-ink">S{{ v.season }}</td>
+                    <td class="py-1.5 text-center text-ink-muted">top {{ v.target_rank }}</td>
+                    <td class="py-1.5 text-center font-semibold" :class="v.met ? 'text-positive-600' : 'text-danger-500'">{{ v.rank }}<sup>e</sup></td>
+                    <td class="py-1.5 text-center font-bold" :class="v.delta >= 0 ? 'text-positive-600' : 'text-danger-500'">{{ v.delta >= 0 ? '+' : '' }}{{ v.delta }}</td>
                     <td class="py-1.5 text-right">
                         <span v-if="v.champion" title="Champion">🏆</span>
-                        <span class="text-slate-500">{{ verdictOutcomeLabel(v.outcome) }}</span>
+                        <span class="text-ink-muted">{{ verdictOutcomeLabel(v.outcome) }}</span>
                     </td>
                 </tr>
                 </tbody>
@@ -162,13 +162,13 @@ const verdictOutcomeLabel = (o) => ({
 
         <!-- ====== LES PAGES DU JEU ====== -->
         <Card as="div" tone="white">
-            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Les pages du jeu</h4>
+            <h4 class="text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-3">Les pages du jeu</h4>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 <div v-for="p in PAGES" :key="p.title" class="flex gap-2.5">
                     <span class="text-lg shrink-0">{{ p.icon }}</span>
                     <div>
-                        <div class="text-xs font-bold text-slate-700">{{ p.title }}</div>
-                        <p class="text-[11px] text-slate-500 leading-snug">{{ p.text }}</p>
+                        <div class="text-xs font-bold text-ink">{{ p.title }}</div>
+                        <p class="text-[11px] text-ink-muted leading-snug">{{ p.text }}</p>
                     </div>
                 </div>
             </div>
@@ -176,11 +176,11 @@ const verdictOutcomeLabel = (o) => ({
 
         <!-- ====== LA DRAFT ====== -->
         <Card as="div" tone="white">
-            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">🎯 La draft</h4>
-            <p class="text-xs text-slate-600 mb-2">
+            <h4 class="text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-2">🎯 La draft</h4>
+            <p class="text-xs text-ink-soft mb-2">
                 En début de partie (et à chaque intersaison), les équipes se constituent en piochant à tour de rôle dans le pool de joueurs libres.
             </p>
-            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+            <ul class="text-xs text-ink-soft space-y-1 list-disc pl-4">
                 <li><strong>Ordre « serpent »</strong> : l'ordre des équipes s'inverse à chaque tour, pour équilibrer les choix.</li>
                 <li><strong>Budget</strong> : chaque équipe dispose d’une enveloppe réservée à la draft. Le prix total est affiché avant chaque choix. Les joueurs aux salaires modestes bénéficient d’une réduction plus importante.</li>
                 <li><strong>Effectif</strong> : entre 14 (minimum pour terminer) et 18 joueurs. Tu peux clôturer ta draft dès 14.</li>
@@ -192,11 +192,11 @@ const verdictOutcomeLabel = (o) => ({
 
         <!-- ====== LES MATCHS ====== -->
         <Card as="div" tone="white">
-            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">⚽ Les matchs</h4>
-            <p class="text-xs text-slate-600 mb-2">
+            <h4 class="text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-2">⚽ Les matchs</h4>
+            <p class="text-xs text-ink-soft mb-2">
                 Les matchs se jouent en <strong>tours</strong> : à chaque action (duel, tir, arrêt…), les stats des joueurs concernés s'affrontent, modulées par le hasard, le moral et les cartes.
             </p>
-            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+            <ul class="text-xs text-ink-soft space-y-1 list-disc pl-4">
                 <li><strong>Endurance</strong> : chaque match en consomme ; le repos en récupère. Un joueur fatigué est moins performant.</li>
                 <li><strong>Moral</strong> : influe sur toutes les actions en match (de −10 % à +5 %), avec un possible « dépassement de soi » au-delà d'un certain seuil.</li>
                 <li><strong>Fautes & cartons</strong> : une faute peut blesser (selon la config) ; cumuler des cartons jaunes entraîne une suspension.</li>
@@ -209,42 +209,42 @@ const verdictOutcomeLabel = (o) => ({
         <!-- ====== OBJECTIFS DE CARRIÈRE (règles) ====== -->
         <Card as="div" tone="white" class="flex flex-col gap-3">
             <div>
-                <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">🎖️ Objectifs de carrière</h4>
-                <p class="text-xs text-slate-600">
+                <h4 class="text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">🎖️ Objectifs de carrière</h4>
+                <p class="text-xs text-ink-soft">
                     En mode Ligue, la direction te fixe chaque saison un mandat à <strong>4 piliers</strong> (classement, effectif, vestiaire, finances) et suit une <strong>jauge de confiance</strong>.
                     Réussis assez de saisons pour gagner ta carrière… ou tombe à 0 et tu es licencié.
                 </p>
             </div>
 
             <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                <div class="rounded-lg bg-emerald-50 border border-emerald-100 py-2">
-                    <div class="font-black text-emerald-600">+5</div>
-                    <div class="text-slate-500">Victoire</div>
+                <div class="rounded-lg bg-positive-50 border border-positive-100 py-2">
+                    <div class="font-black text-positive-600">+5</div>
+                    <div class="text-ink-muted">Victoire</div>
                 </div>
-                <div class="rounded-lg bg-slate-50 border border-slate-200 py-2">
-                    <div class="font-black text-slate-500">+1</div>
-                    <div class="text-slate-500">Match nul</div>
+                <div class="rounded-lg bg-surface-muted border border-line py-2">
+                    <div class="font-black text-ink-muted">+1</div>
+                    <div class="text-ink-muted">Match nul</div>
                 </div>
-                <div class="rounded-lg bg-rose-50 border border-rose-100 py-2">
-                    <div class="font-black text-rose-500">−5</div>
-                    <div class="text-slate-500">Défaite</div>
+                <div class="rounded-lg bg-danger-50 border border-danger-100 py-2">
+                    <div class="font-black text-danger-500">−5</div>
+                    <div class="text-ink-muted">Défaite</div>
                 </div>
             </div>
-            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+            <ul class="text-xs text-ink-soft space-y-1 list-disc pl-4">
                 <li><strong>Exploit</strong> (+3) : battre une équipe plus forte que la tienne.</li>
                 <li><strong>Contre-performance</strong> (−3) : perdre contre une équipe plus faible.</li>
                 <li><strong>Fin de saison</strong> : chaque pilier atteint rapporte des points (le classement pèse le plus). Au-dessus du seuil de la difficulté la saison est réussie (bonus de confiance), en dessous c'est une pénalité d'autant plus forte que le score est bas.</li>
                 <li><strong>Piliers</strong> : rang final, progression de la force moyenne du onze, moral moyen de l'effectif, budget en caisse.</li>
                 <li><strong>Titre de champion</strong> : bonus de confiance, mais il n'est plus requis pour gagner la carrière.</li>
             </ul>
-            <p class="text-2xs text-slate-400">💡 Les clubs IA paient aussi leurs entraînements : un club fauché s'entraîne moins.</p>
+            <p class="text-2xs text-ink-faint">💡 Les clubs IA paient aussi leurs entraînements : un club fauché s'entraîne moins.</p>
         </Card>
 
         <!-- Barème par difficulté -->
         <Card as="div" tone="white">
-            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Niveaux de difficulté</h4>
+            <h4 class="text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-2">Niveaux de difficulté</h4>
             <table class="w-full text-xs">
-                <thead class="border-b border-slate-200 text-2xs font-bold uppercase tracking-wider text-slate-400">
+                <thead class="border-b border-line text-2xs font-bold uppercase tracking-wider text-ink-faint">
                 <tr>
                     <th class="text-left py-1">Niveau</th>
                     <th class="text-center py-1">Confiance départ</th>
@@ -256,25 +256,25 @@ const verdictOutcomeLabel = (o) => ({
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="d in DIFFICULTY_PRESETS" :key="d.key" class="border-b border-slate-200"
-                    :class="career && career.difficulty === d.key ? 'bg-teal-50' : ''">
-                    <td class="py-1.5 font-semibold text-slate-700">
+                <tr v-for="d in DIFFICULTY_PRESETS" :key="d.key" class="border-b border-line"
+                    :class="career && career.difficulty === d.key ? 'bg-accent-50' : ''">
+                    <td class="py-1.5 font-semibold text-ink">
                         {{ d.label }}
-                        <span v-if="career && career.difficulty === d.key" class="text-3xs font-bold text-teal-600 ml-1">• en cours</span>
+                        <span v-if="career && career.difficulty === d.key" class="text-3xs font-bold text-accent-600 ml-1">• en cours</span>
                     </td>
-                    <td class="py-1.5 text-center text-slate-600">{{ d.confidence }}</td>
-                    <td class="py-1.5 text-center text-slate-600">{{ d.seasons }} ✅</td>
-                    <td class="py-1.5 text-center text-slate-600">{{ d.threshold }} / 100</td>
-                    <td class="py-1.5 text-center text-slate-600">{{ d.budget }}</td>
-                    <td class="py-1.5 text-center text-slate-600">{{ d.income }}</td>
-                    <td class="py-1.5 pl-3 text-slate-500">{{ d.rank }}</td>
+                    <td class="py-1.5 text-center text-ink-soft">{{ d.confidence }}</td>
+                    <td class="py-1.5 text-center text-ink-soft">{{ d.seasons }} ✅</td>
+                    <td class="py-1.5 text-center text-ink-soft">{{ d.threshold }} / 100</td>
+                    <td class="py-1.5 text-center text-ink-soft">{{ d.budget }}</td>
+                    <td class="py-1.5 text-center text-ink-soft">{{ d.income }}</td>
+                    <td class="py-1.5 pl-3 text-ink-muted">{{ d.rank }}</td>
                 </tr>
                 </tbody>
             </table>
-            <p class="text-2xs text-slate-500 mt-2"><GameBanknote /> Ce billet représente la monnaie virtuelle de Golden Eleven.</p>
-            <p class="text-2xs text-slate-400 mt-2">En mode « Bac à sable », aucun objectif n'est suivi : les saisons s'enchaînent librement (budget de départ 2500 <GameBanknote />, revenus pleins).</p>
-            <p class="text-2xs text-slate-400">🎲 Défis de saison : chaque équipe (IA comprise) tire 5 objectifs par saison, un par famille (résultats, attaque & défense, vestiaire, gestion, exploits) — 2 faciles (1 pt, 150 <GameBanknote />), 2 moyens (2 pts, 300 <GameBanknote />), 1 difficile (3 pts, 500 <GameBanknote />). Seuils adaptés à la force de l'effectif. Ton club n'a pas de défi de classement, de moral ou de budget : ce sont déjà des piliers de ton mandat. Sans effet sur le championnat : un classement des défis est publié en fin de saison.</p>
-            <p class="text-2xs text-slate-400">💰 Budget de départ et revenu de base réduits ne concernent que ton club : les clubs IA partent avec le budget réglé à la création (2500 <GameBanknote /> par défaut) et 500 <GameBanknote />/sem. Ces valeurs de départ se règlent à la création de la partie.</p>
+            <p class="text-2xs text-ink-muted mt-2"><GameBanknote /> Ce billet représente la monnaie virtuelle de Golden Eleven.</p>
+            <p class="text-2xs text-ink-faint mt-2">En mode « Bac à sable », aucun objectif n'est suivi : les saisons s'enchaînent librement (budget de départ 2500 <GameBanknote />, revenus pleins).</p>
+            <p class="text-2xs text-ink-faint">🎲 Défis de saison : chaque équipe (IA comprise) tire 5 objectifs par saison, un par famille (résultats, attaque & défense, vestiaire, gestion, exploits) — 2 faciles (1 pt, 150 <GameBanknote />), 2 moyens (2 pts, 300 <GameBanknote />), 1 difficile (3 pts, 500 <GameBanknote />). Seuils adaptés à la force de l'effectif. Ton club n'a pas de défi de classement, de moral ou de budget : ce sont déjà des piliers de ton mandat. Sans effet sur le championnat : un classement des défis est publié en fin de saison.</p>
+            <p class="text-2xs text-ink-faint">💰 Budget de départ et revenu de base réduits ne concernent que ton club : les clubs IA partent avec le budget réglé à la création (2500 <GameBanknote /> par défaut) et 500 <GameBanknote />/sem. Ces valeurs de départ se règlent à la création de la partie.</p>
         </Card>
     </div>
 </template>

@@ -11,7 +11,7 @@ const props = defineProps({
 });
 const emit = defineEmits(['open']);
 
-const KPI = 'border border-slate-200 rounded-xl bg-slate-50 p-2 text-left transition-colors hover:bg-slate-100 hover:border-slate-200';
+const KPI = 'border border-line rounded-xl bg-surface-muted p-2 text-left transition-colors hover:bg-surface-sunken hover:border-line';
 
 const standing = computed(() => props.team ? standingOf(props.tournament, props.team.id) : null);
 const outcome = computed(() => props.team ? outcomeOf(props.tournament, props.team.id) : null);
@@ -25,13 +25,13 @@ const outcome = computed(() => props.team ? outcomeOf(props.tournament, props.te
         <span class="text-3xl font-black text-indigo-600">
             {{ standing ? standing.position : '—' }}<sup v-if="standing" class="text-base">e</sup>
         </span>
-        <span class="text-2xs text-slate-400">{{ standing ? '/ ' + standing.total : stageLabel(tournament?.stage) }}</span>
+        <span class="text-2xs text-ink-faint">{{ standing ? '/ ' + standing.total : stageLabel(tournament?.stage) }}</span>
         <span v-if="outcome" class="text-2xs font-bold px-2 py-0.5 rounded-full text-center"
-              :class="outcome.tone === 'amber' ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-600'">
+              :class="outcome.tone === 'amber' ? 'bg-warning-100 text-warning-700' : 'bg-danger-100 text-danger-600'">
             {{ outcome.label }}
         </span>
         <span v-else-if="standing" class="text-2xs font-bold px-2 py-0.5 rounded-full"
-              :class="standing.qualified ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-200 text-slate-500'">
+              :class="standing.qualified ? 'bg-positive-100 text-positive-600' : 'bg-surface-strong text-ink-muted'">
             {{ standing.qualified ? (tournament?.stage === 'group' ? 'En zone de qualification' : 'Qualifié') : standing.points + ' pts' }}
         </span>
     </button>

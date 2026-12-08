@@ -24,7 +24,7 @@ const bars = computed(() => [
             <ul class="mt-2 divide-y divide-slate-100">
                 <li v-for="(p, i) in demo.squad" :key="p.id">
                     <button type="button" :data-demo="`player-${i}`" class="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-slate-50"
-                            :class="p.id === selectedId ? 'bg-teal-50 ring-1 ring-teal-300' : ''" @click="selectedId = p.id">
+                            :class="p.id === selectedId ? 'bg-accent-50 ring-1 ring-accent-300' : ''" @click="selectedId = p.id">
                         <PlayerPhoto :src="p.photo" :zoomable="false" class="h-7 w-7 rounded-full object-cover object-top" />
                         <span class="min-w-0 flex-1 truncate text-xs font-semibold text-slate-700">{{ p.name }}</span>
                         <PositionBadge :position="p.position" />

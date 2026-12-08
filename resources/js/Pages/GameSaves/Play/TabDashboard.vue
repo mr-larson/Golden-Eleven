@@ -107,9 +107,9 @@ const seasonProgress = computed(() =>
 const rankStyle = computed(() => {
     const pos = props.clubStanding?.position ?? 99;
     if (pos === 1) return 'text-yellow-500';
-    if (pos <= 3)  return 'text-amber-500';
-    if (pos <= 6)  return 'text-teal-500';
-    return 'text-slate-500';
+    if (pos <= 3)  return 'text-warning-500';
+    if (pos <= 6)  return 'text-accent-500';
+    return 'text-ink-muted';
 });
 
 // Indicateurs du haut : évolution au classement, objectif, budget de fin de saison.
@@ -122,7 +122,7 @@ const { positionDelta, objective, projection, totalWeeks: seasonEndWeek } = useS
 const scrollToFinances = () =>
     document.getElementById('dashboard-finances')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-const KPI = 'border border-slate-200 rounded-xl bg-slate-50 p-2 text-left transition-colors hover:bg-slate-100 hover:border-slate-200';
+const KPI = 'border border-line rounded-xl bg-surface-muted p-2 text-left transition-colors hover:bg-surface-sunken hover:border-line';
 
 const matchesPlayed = computed(() =>
     (props.teamRecord.wins ?? 0) + (props.teamRecord.draws ?? 0) + (props.teamRecord.losses ?? 0)
@@ -148,24 +148,24 @@ const { root: seasonProgressRoot, value: animatedSeasonProgress, width: seasonPr
                         <span v-else class="w-full h-full flex items-center justify-center text-lg">🏟️</span>
                     </div>
                     <div>
-                        <div class="text-sm font-bold text-slate-700">{{ team?.name ?? '—' }}</div>
-                        <div class="text-xs text-slate-400 mb-1">{{ periodLabel(gameSave.period) }}</div>
+                        <div class="text-sm font-bold text-ink">{{ team?.name ?? '—' }}</div>
+                        <div class="text-xs text-ink-faint mb-1">{{ periodLabel(gameSave.period) }}</div>
                         <TeamStyleBadges :team="team" size="sm" />
                     </div>
                 </div>
 
                 <div class="flex items-center gap-6">
                     <div v-if="!isTournament" class="text-center">
-                        <div class="text-lg font-black text-slate-700">{{ season }}</div>
-                        <div class="text-2xs text-slate-400 font-semibold">Saison</div>
+                        <div class="text-lg font-black text-ink">{{ season }}</div>
+                        <div class="text-2xs text-ink-faint font-semibold">Saison</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-lg font-black text-teal-600">{{ week }}</div>
-                        <div class="text-2xs text-slate-400 font-semibold">Semaine</div>
+                        <div class="text-lg font-black text-accent-600">{{ week }}</div>
+                        <div class="text-2xs text-ink-faint font-semibold">Semaine</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-lg font-black text-slate-700">{{ matchesPlayed }}</div>
-                        <div class="text-2xs text-slate-400 font-semibold">Matchs joués</div>
+                        <div class="text-lg font-black text-ink">{{ matchesPlayed }}</div>
+                        <div class="text-2xs text-ink-faint font-semibold">Matchs joués</div>
                     </div>
                 </div>
 
@@ -186,13 +186,13 @@ const { root: seasonProgressRoot, value: animatedSeasonProgress, width: seasonPr
 
             <!-- Barre progression saison -->
             <div ref="seasonProgressRoot">
-                <div class="flex justify-between text-2xs text-slate-400 mb-1">
+                <div class="flex justify-between text-2xs text-ink-faint mb-1">
                     <span>Semaine 1</span>
-                    <span class="font-semibold text-teal-500">{{ animatedSeasonProgress('progress') }}% {{ isTournament ? 'du tournoi' : 'de la saison' }}</span>
+                    <span class="font-semibold text-accent-500">{{ animatedSeasonProgress('progress') }}% {{ isTournament ? 'du tournoi' : 'de la saison' }}</span>
                     <span>Semaine {{ totalWeeks }}</span>
                 </div>
-                <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
-                    <div class="h-full bg-gradient-to-r from-teal-400 to-teal-500 rounded-full"
+                <div class="h-2 bg-surface-strong rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-accent-400 to-accent-500 rounded-full"
                          :style="{ width: seasonProgressWidth('progress') }">
                     </div>
                 </div>
@@ -201,14 +201,14 @@ const { root: seasonProgressRoot, value: animatedSeasonProgress, width: seasonPr
 
         <!-- Coupe Nation : bannière champion -->
         <div v-if="isTournament && wcChampion"
-             class="flex items-center justify-center gap-3 px-5 py-4 rounded-2xl bg-gradient-to-r from-amber-100 to-yellow-50 border border-amber-300">
+             class="flex items-center justify-center gap-3 px-5 py-4 rounded-2xl bg-gradient-to-r from-warning-100 to-yellow-50 border border-warning-300">
             <span class="text-4xl">🏆</span>
             <div class="text-center">
-                <div class="text-[11px] font-bold text-amber-600 uppercase tracking-wider">Champion du Monde</div>
-                <div class="text-xl font-extrabold text-amber-800"><NationFlag :flag="wcChampion.flag" :url="wcChampion.flag_url" :name="wcChampion.name" /> {{ wcChampion.name }}</div>
+                <div class="text-[11px] font-bold text-warning-600 uppercase tracking-wider">Champion du Monde</div>
+                <div class="text-xl font-extrabold text-warning-800"><NationFlag :flag="wcChampion.flag" :url="wcChampion.flag_url" :name="wcChampion.name" /> {{ wcChampion.name }}</div>
             </div>
             <Link :href="route('game-saves.tournament-end', gameSave.id)"
-                  class="ml-2 px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-bold hover:bg-amber-600">
+                  class="ml-2 px-3 py-1.5 rounded-lg bg-warning-500 text-white text-xs font-bold hover:bg-warning-600">
                 Bilan du tournoi
             </Link>
         </div>
@@ -232,16 +232,16 @@ const { root: seasonProgressRoot, value: animatedSeasonProgress, width: seasonPr
                         {{ hasPlayed ? (clubStanding?.position ?? '—') : '—' }}<sup v-if="clubStanding && hasPlayed" class="text-base">e</sup>
                     </span>
                     <span v-if="positionDelta !== null" class="text-xs font-bold"
-                          :class="positionDelta > 0 ? 'text-emerald-600' : positionDelta < 0 ? 'text-rose-500' : 'text-slate-400'"
+                          :class="positionDelta > 0 ? 'text-positive-600' : positionDelta < 0 ? 'text-danger-500' : 'text-ink-faint'"
                           :title="'Évolution depuis la semaine précédente'">
                         {{ positionDelta > 0 ? '↑' + positionDelta : positionDelta < 0 ? '↓' + (-positionDelta) : '=' }}
                     </span>
                 </span>
-                <span class="text-2xs text-slate-400">/ {{ standings.length }} · <span class="font-bold text-teal-600">{{ clubStanding?.points ?? 0 }} pts</span></span>
+                <span class="text-2xs text-ink-faint">/ {{ standings.length }} · <span class="font-bold text-accent-600">{{ clubStanding?.points ?? 0 }} pts</span></span>
                 <span v-if="objective" class="text-2xs font-bold px-2 py-0.5 rounded-full border"
-                      :class="objective.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                            : objective.out ? 'bg-rose-50 border-rose-200 text-rose-700'
-                            : 'bg-amber-50 border-amber-200 text-amber-700'"
+                      :class="objective.ok ? 'bg-positive-50 border-positive-200 text-positive-700'
+                            : objective.out ? 'bg-danger-50 border-danger-200 text-danger-700'
+                            : 'bg-warning-50 border-warning-200 text-warning-700'"
                       :title="'🎯 ' + career.mandate.label + ' — ' + objective.text">
                     🎯 {{ objective.ok ? '✓' : objective.out ? '✗' : '↗' }} {{ objective.short }}
                 </span>
@@ -252,17 +252,17 @@ const { root: seasonProgressRoot, value: animatedSeasonProgress, width: seasonPr
                     @click="emit('change-tab', 'calendar')" title="Voir le calendrier">
                 <SectionTitle as="span" class="block mb-2 text-center">Bilan</SectionTitle>
                 <span class="flex gap-2">
-                    <span class="flex-1 text-center bg-emerald-50 rounded-lg py-1.5">
-                        <span class="block text-xl font-black text-emerald-600">{{ teamRecord.wins ?? 0 }}</span>
-                        <span class="block text-3xs text-emerald-500 font-semibold">V</span>
+                    <span class="flex-1 text-center bg-positive-50 rounded-lg py-1.5">
+                        <span class="block text-xl font-black text-positive-600">{{ teamRecord.wins ?? 0 }}</span>
+                        <span class="block text-3xs text-positive-500 font-semibold">V</span>
                     </span>
-                    <span class="flex-1 text-center bg-slate-100 rounded-lg py-1.5">
-                        <span class="block text-xl font-black text-slate-500">{{ teamRecord.draws ?? 0 }}</span>
-                        <span class="block text-3xs text-slate-400 font-semibold">N</span>
+                    <span class="flex-1 text-center bg-surface-sunken rounded-lg py-1.5">
+                        <span class="block text-xl font-black text-ink-muted">{{ teamRecord.draws ?? 0 }}</span>
+                        <span class="block text-3xs text-ink-faint font-semibold">N</span>
                     </span>
-                    <span class="flex-1 text-center bg-rose-50 rounded-lg py-1.5">
-                        <span class="block text-xl font-black text-rose-500">{{ teamRecord.losses ?? 0 }}</span>
-                        <span class="block text-3xs text-rose-400 font-semibold">D</span>
+                    <span class="flex-1 text-center bg-danger-50 rounded-lg py-1.5">
+                        <span class="block text-xl font-black text-danger-500">{{ teamRecord.losses ?? 0 }}</span>
+                        <span class="block text-3xs text-danger-400 font-semibold">D</span>
                     </span>
                 </span>
             </button>
@@ -271,8 +271,8 @@ const { root: seasonProgressRoot, value: animatedSeasonProgress, width: seasonPr
             <button type="button" :class="KPI" class="flex flex-col items-center gap-1"
                     @click="scrollToFinances" title="Voir le détail des finances">
                 <SectionTitle as="span">Budget</SectionTitle>
-                <span class="text-3xl font-black text-teal-600 tabular-nums">{{ Number(teamBudget).toLocaleString('fr-FR') }}</span>
-                <span v-if="projection && !isTournament" class="text-2xs text-slate-400">
+                <span class="text-3xl font-black text-accent-600 tabular-nums">{{ Number(teamBudget).toLocaleString('fr-FR') }}</span>
+                <span v-if="projection && !isTournament" class="text-2xs text-ink-faint">
                     ≈ {{ projection.likely.toLocaleString('fr-FR') }} en S{{ seasonEndWeek }}
                 </span>
             </button>
@@ -291,7 +291,7 @@ const { root: seasonProgressRoot, value: animatedSeasonProgress, width: seasonPr
                                 @simulate-week="emit('simulate-week')" />
 
         <!-- Conseils de l'adjoint -->
-        <AssistantAdviceCard class="border-l-4 border-l-teal-400" :advice="advice" @apply="a => emit('apply-advice', a)" />
+        <AssistantAdviceCard class="border-l-4 border-l-accent-400" :advice="advice" @apply="a => emit('apply-advice', a)" />
 
         <!-- Cartes de la colonne gauche (rappels, mandat, récap) sur petit écran -->
         <slot name="side-cards" />

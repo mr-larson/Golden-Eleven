@@ -22,21 +22,21 @@ defineProps({
 
 // Classes écrites en toutes lettres pour que Tailwind les détecte.
 const TONES = {
-    teal:   { box: 'border-teal-500 bg-teal-50',     title: 'text-teal-700',   text: 'text-teal-600',   check: 'bg-teal-500' },
+    teal:   { box: 'border-accent-500 bg-accent-50',     title: 'text-accent-700',   text: 'text-accent-600',   check: 'bg-accent-500' },
     indigo: { box: 'border-indigo-500 bg-indigo-50', title: 'text-indigo-700', text: 'text-indigo-600', check: 'bg-indigo-500' },
-    amber:  { box: 'border-amber-500 bg-amber-50',   title: 'text-amber-700',  text: 'text-amber-600',  check: 'bg-amber-500' },
+    amber:  { box: 'border-warning-500 bg-warning-50',   title: 'text-warning-700',  text: 'text-warning-600',  check: 'bg-warning-500' },
 };
 </script>
 
 <template>
     <button type="button" :disabled="disabled" @click="model = value"
             class="relative flex flex-col gap-2 p-4 rounded-xl border-2 transition-all text-left disabled:opacity-50 disabled:cursor-not-allowed"
-            :class="model === value ? `${TONES[tone].box} shadow-sm` : 'border-slate-300 bg-white hover:border-slate-300'">
+            :class="model === value ? `${TONES[tone].box} shadow-sm` : 'border-line-strong bg-white hover:border-line-strong'">
         <div class="flex items-center gap-2">
             <span class="text-xl">{{ icon }}</span>
-            <span class="text-sm font-bold" :class="model === value ? TONES[tone].title : 'text-slate-700'">{{ title }}</span>
+            <span class="text-sm font-bold" :class="model === value ? TONES[tone].title : 'text-ink'">{{ title }}</span>
         </div>
-        <p class="text-[11px] leading-relaxed" :class="model === value ? TONES[tone].text : 'text-slate-500'">
+        <p class="text-[11px] leading-relaxed" :class="model === value ? TONES[tone].text : 'text-ink-muted'">
             {{ disabled && disabledText ? disabledText : text }}
         </p>
         <div v-if="model === value" class="absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center" :class="TONES[tone].check">

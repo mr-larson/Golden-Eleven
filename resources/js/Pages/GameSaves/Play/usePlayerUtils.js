@@ -14,10 +14,10 @@ const STAT_LABELS = {
 };
 
 export const STAT_COLORS = {
-    shot: 'bg-red-400', pass: 'bg-teal-400', dribble: 'bg-yellow-400',
+    shot: 'bg-red-400', pass: 'bg-accent-400', dribble: 'bg-yellow-400',
     attack: 'bg-orange-400', defense: 'bg-blue-400', speed: 'bg-sky-400',
     block: 'bg-indigo-400', intercept: 'bg-purple-400', tackle: 'bg-pink-400',
-    heading: 'bg-cyan-400', stamina: 'bg-emerald-400', luck: 'bg-lime-400', hand_save: 'bg-violet-400', punch_save: 'bg-fuchsia-400',
+    heading: 'bg-cyan-400', stamina: 'bg-positive-400', luck: 'bg-lime-400', hand_save: 'bg-violet-400', punch_save: 'bg-fuchsia-400',
 };
 
 const KEY_STATS_BY_POSITION = {
@@ -130,11 +130,11 @@ export function usePlayerUtils() {
     // Moral : 0-20 révolté, 21-40 mécontent, 41-60 neutre, 61-80 satisfait, 81-100 très satisfait
     const moraleState = (value) => {
         const v = Number(value ?? 60);
-        if (v <= 20) return { label: 'Révolté',        emoji: '😡', text: 'text-rose-600',    bar: 'bg-rose-500',    chip: 'bg-rose-100 text-rose-700' };
+        if (v <= 20) return { label: 'Révolté',        emoji: '😡', text: 'text-danger-600',    bar: 'bg-danger-500',    chip: 'bg-danger-100 text-danger-700' };
         if (v <= 40) return { label: 'Mécontent',      emoji: '😞', text: 'text-orange-500',  bar: 'bg-orange-400',  chip: 'bg-orange-100 text-orange-700' };
-        if (v <= 60) return { label: 'Neutre',         emoji: '😐', text: 'text-slate-500',   bar: 'bg-slate-400',   chip: 'bg-slate-100 text-slate-600' };
-        if (v <= 80) return { label: 'Satisfait',      emoji: '🙂', text: 'text-teal-600',    bar: 'bg-teal-400',    chip: 'bg-teal-100 text-teal-700' };
-        return        { label: 'Très satisfait', emoji: '🤩', text: 'text-emerald-600', bar: 'bg-emerald-500', chip: 'bg-emerald-100 text-emerald-700' };
+        if (v <= 60) return { label: 'Neutre',         emoji: '😐', text: 'text-ink-muted',   bar: 'bg-slate-400',   chip: 'bg-surface-sunken text-ink-soft' };
+        if (v <= 80) return { label: 'Satisfait',      emoji: '🙂', text: 'text-accent-600',    bar: 'bg-accent-400',    chip: 'bg-accent-100 text-accent-700' };
+        return        { label: 'Très satisfait', emoji: '🤩', text: 'text-positive-600', bar: 'bg-positive-500', chip: 'bg-positive-100 text-positive-700' };
     };
 
     // Effet du moral en match (miroir de MORALE_FACTORS du moteur / MoraleService::matchFactor)

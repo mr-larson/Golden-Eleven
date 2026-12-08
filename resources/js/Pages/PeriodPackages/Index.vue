@@ -33,66 +33,66 @@ const destroyPackage = async (pkg) => {
             <div class="flex flex-col md:flex-row">
                 <div class="hidden md:block basis-1/3 p-4 bg-contain bg-center bg-no-repeat bg-[url('/images/Jun_Misugi.webp')]"></div>
 
-                <div class="basis-full md:basis-2/3 p-4 sm:p-6 border border-slate-200 rounded-2xl mx-0 md:mx-6 bg-white min-h-[500px] flex flex-col shadow-card">
+                <div class="basis-full md:basis-2/3 p-4 sm:p-6 border border-line rounded-2xl mx-0 md:mx-6 bg-white min-h-[500px] flex flex-col shadow-card">
 
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                         <div>
-                            <h1 class="text-xl font-bold text-slate-700">Bibliothèque de périodes</h1>
-                            <p class="text-xs text-slate-400 mt-0.5">
+                            <h1 class="text-xl font-bold text-ink">Bibliothèque de périodes</h1>
+                            <p class="text-xs text-ink-faint mt-0.5">
                                 Importe un fichier de période (effectifs, équipes, contrats) pour le choisir à la création d'une partie.
                             </p>
                         </div>
                         <Link :href="route('period-packages.create')"
-                              class="flex items-center justify-center gap-2 px-4 py-2 bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold rounded-xl transition-all">
+                              class="flex items-center justify-center gap-2 px-4 py-2 bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold rounded-xl transition-all">
                             📦 Importer une période
                         </Link>
                     </div>
 
                     <div v-if="packages.length === 0"
-                         class="flex-1 flex flex-col items-center justify-center gap-4 text-slate-400">
+                         class="flex-1 flex flex-col items-center justify-center gap-4 text-ink-faint">
                         <div class="text-5xl">📦</div>
                         <p class="text-sm">Aucune période importée pour le moment.</p>
                         <Link :href="route('period-packages.create')"
-                              class="px-6 py-2 bg-teal-500 hover:bg-teal-600 text-white text-sm font-semibold rounded-xl transition-all">
+                              class="px-6 py-2 bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold rounded-xl transition-all">
                             Importer une période
                         </Link>
                     </div>
 
                     <div v-else class="flex-1 flex flex-col gap-3 overflow-y-auto">
                         <div v-for="pkg in packages" :key="pkg.id"
-                             class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-300 hover:bg-teal-50 transition-all">
+                             class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 py-3 rounded-xl border border-line bg-surface-muted hover:border-accent-300 hover:bg-accent-50 transition-all">
 
                             <div class="flex-1 min-w-0">
-                                <div class="text-sm font-bold text-slate-700 flex items-center gap-2">
+                                <div class="text-sm font-bold text-ink flex items-center gap-2">
                                     {{ pkg.name }}
                                     <Badge v-if="pkg.is_shared" tone="teal-strong" class="tracking-wide uppercase">Partagée</Badge>
                                     <Badge v-else tone="slate-muted" class="tracking-wide uppercase">Privée</Badge>
                                 </div>
-                                <div class="text-xs text-slate-400 mt-0.5">
+                                <div class="text-xs text-ink-faint mt-0.5">
                                     {{ pkg.description || 'Sans description' }}
                                 </div>
-                                <div class="text-xs text-slate-400 mt-0.5">
+                                <div class="text-xs text-ink-faint mt-0.5">
                                     {{ pkg.team_count }} équipe(s) · {{ pkg.player_count }} joueur(s)
-                                    · <span class="text-slate-300">{{ formatDate(pkg.created_at) }}</span>
+                                    · <span class="text-ink-ghost">{{ formatDate(pkg.created_at) }}</span>
                                 </div>
                             </div>
 
                             <div v-if="pkg.user_id === $page.props.auth.user.id" class="flex items-center gap-2 shrink-0">
                                 <button type="button" @click="toggleShared(pkg)"
-                                        class="px-3 py-1.5 bg-white hover:bg-teal-50 text-teal-600 text-xs font-semibold rounded-lg border border-teal-200 hover:border-teal-300 transition-all">
+                                        class="px-3 py-1.5 bg-white hover:bg-accent-50 text-accent-600 text-xs font-semibold rounded-lg border border-accent-200 hover:border-accent-300 transition-all">
                                     {{ pkg.is_shared ? 'Rendre privée' : 'Partager' }}
                                 </button>
                                 <button type="button" @click="destroyPackage(pkg)"
-                                        class="px-3 py-1.5 bg-white hover:bg-rose-50 text-rose-500 hover:text-rose-600 text-xs font-semibold rounded-lg border border-rose-200 hover:border-rose-300 transition-all">
+                                        class="px-3 py-1.5 bg-white hover:bg-danger-50 text-danger-500 hover:text-danger-600 text-xs font-semibold rounded-lg border border-danger-200 hover:border-danger-300 transition-all">
                                     Supprimer
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end">
+                    <div class="mt-6 pt-4 border-t border-line flex justify-end">
                         <Link :href="route('game-saves.index')"
-                              class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-500 text-sm font-semibold rounded-xl border border-slate-200 transition-all">
+                              class="px-4 py-2 bg-white hover:bg-surface-muted text-ink-muted text-sm font-semibold rounded-xl border border-line transition-all">
                             ← Retour
                         </Link>
                     </div>

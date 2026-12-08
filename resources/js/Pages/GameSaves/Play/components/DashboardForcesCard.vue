@@ -54,7 +54,7 @@ const opponentThreats = computed(() => {
 </script>
 
 <template>
-    <div ref="forcesRoot" class="border border-slate-200 rounded-xl bg-slate-50 p-4 shadow-card">
+    <div ref="forcesRoot" class="border border-line rounded-xl bg-surface-muted p-4 shadow-card">
         <div class="flex items-center justify-between gap-2 mb-3">
             <SectionTitle class="truncate">{{ team?.name ?? 'Mon équipe' }}</SectionTitle>
             <SectionTitle class="shrink-0">Forces</SectionTitle>
@@ -65,36 +65,36 @@ const opponentThreats = computed(() => {
         <div class="space-y-2">
             <div v-for="stat in faceToFace" :key="stat.key" class="grid grid-cols-[1.75rem_minmax(0,1fr)_4.5rem_minmax(0,1fr)_1.75rem] items-center gap-2">
                 <span class="text-xs font-black text-right"
-                      :class="stat.me != null && stat.opp != null && stat.me > stat.opp ? 'text-emerald-600' : 'text-slate-700'">{{ stat.me == null ? '—' : forcesValue(`${stat.key}:me`) }}</span>
+                      :class="stat.me != null && stat.opp != null && stat.me > stat.opp ? 'text-positive-600' : 'text-ink'">{{ stat.me == null ? '—' : forcesValue(`${stat.key}:me`) }}</span>
                 <!-- Ma barre (croît vers la gauche) -->
-                <div class="h-2 bg-slate-200 rounded-full overflow-hidden flex justify-end">
+                <div class="h-2 bg-surface-strong rounded-full overflow-hidden flex justify-end">
                     <div class="h-full rounded-full" :class="stat.color" :style="{ width: forcesWidth(`${stat.key}:me`) }"></div>
                 </div>
-                <span class="text-[11px] text-slate-500 text-center">{{ stat.label }}</span>
+                <span class="text-[11px] text-ink-muted text-center">{{ stat.label }}</span>
                 <!-- Barre adverse (croît vers la droite) -->
-                <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-2 bg-surface-strong rounded-full overflow-hidden">
                     <div v-if="stat.opp != null" class="h-full rounded-full opacity-60" :class="stat.color"
                          :style="{ width: forcesWidth(`${stat.key}:opp`) }"></div>
                 </div>
                 <span class="text-xs font-black"
-                      :class="stat.me != null && stat.opp != null && stat.opp > stat.me ? 'text-rose-500' : 'text-slate-700'">
+                      :class="stat.me != null && stat.opp != null && stat.opp > stat.me ? 'text-danger-500' : 'text-ink'">
                     {{ stat.opp == null ? '—' : forcesValue(`${stat.key}:opp`) }}
                 </span>
             </div>
         </div>
-        <p class="mt-2 text-2xs text-slate-500">Moyennes des effectifs sur 100 · Arrêt main et Poings calculés sur les gardiens.</p>
+        <p class="mt-2 text-2xs text-ink-muted">Moyennes des effectifs sur 100 · Arrêt main et Poings calculés sur les gardiens.</p>
         <div v-if="opponentTeam && !isByeWeek && opponentThreats.length"
-             class="mt-3 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-xs">
+             class="mt-3 pt-3 border-t border-line flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-xs">
             <SectionTitle as="span">À surveiller</SectionTitle>
-            <span v-for="t in opponentThreats" :key="t.key" class="text-slate-700">
+            <span v-for="t in opponentThreats" :key="t.key" class="text-ink">
                 <span class="font-semibold">{{ t.text }}</span>
-                <span class="text-slate-400"> · {{ t.detail }}</span>
+                <span class="text-ink-faint"> · {{ t.detail }}</span>
             </span>
         </div>
         <div v-if="team?.description || (opponentTeam && !isByeWeek && opponentTeam.description)"
-             class="mt-3 pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <p class="text-xs text-slate-500 italic leading-relaxed line-clamp-2">{{ team?.description }}</p>
-            <p v-if="opponentTeam && !isByeWeek" class="text-xs text-slate-500 italic leading-relaxed line-clamp-2 sm:text-right">{{ opponentTeam.description }}</p>
+             class="mt-3 pt-3 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <p class="text-xs text-ink-muted italic leading-relaxed line-clamp-2">{{ team?.description }}</p>
+            <p v-if="opponentTeam && !isByeWeek" class="text-xs text-ink-muted italic leading-relaxed line-clamp-2 sm:text-right">{{ opponentTeam.description }}</p>
         </div>
     </div>
 </template>

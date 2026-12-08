@@ -22,7 +22,7 @@ const counters = [
         </p>
 
         <section id="creer" class="mb-10 scroll-mt-6">
-            <h2 class="mb-3 text-xl font-bold text-teal-300">1. Créer une partie</h2>
+            <h2 class="mb-3 text-xl font-bold text-accent-300">1. Créer une partie</h2>
             <ul class="list-disc space-y-2 pl-5 text-slate-300">
                 <li>Choisis une compétition : la <strong>Ligue</strong> (championnat en aller-retour), la <strong>Coupe Nation</strong> (sélections nationales) ou la <strong>Coupe Club</strong> (clubs de la période) : poules puis élimination directe.</li>
                 <li>Choisis un mode : <strong>effectifs pré-faits</strong> (chaque équipe a déjà ses joueurs) ou <strong>draft</strong> (toutes les équipes recrutent tour par tour, entre 14 et 18 joueurs).</li>
@@ -39,7 +39,7 @@ const counters = [
         </section>
 
         <section id="preparer" class="mb-10 scroll-mt-6">
-            <h2 class="mb-3 text-xl font-bold text-teal-300">2. Préparer la semaine</h2>
+            <h2 class="mb-3 text-xl font-bold text-accent-300">2. Préparer la semaine</h2>
             <p class="mb-3 text-slate-300">Le tableau de bord résume ta situation et ce qu'il reste à faire avant le match.</p>
             <ul class="list-disc space-y-2 pl-5 text-slate-300">
                 <li><strong>Mon équipe</strong> : formation, titulaires, capitaine et numéros. Un joueur blessé ou suspendu ne peut pas jouer.</li>
@@ -50,7 +50,7 @@ const counters = [
         </section>
 
         <section id="match" class="mb-10 scroll-mt-6">
-            <h2 class="mb-3 text-xl font-bold text-teal-300">3. Jouer un match</h2>
+            <h2 class="mb-3 text-xl font-bold text-accent-300">3. Jouer un match</h2>
             <p class="mb-3 text-slate-300">
                 Un match dure 30 tours par défaut (réglable). Quand ton équipe a le ballon, tu choisis une action : passe,
                 dribble, tir, centre, passe longue, une-deux avec un partenaire de duo, ou une technique spéciale.
@@ -77,7 +77,7 @@ const counters = [
         </section>
 
         <section id="suite" class="mb-10 scroll-mt-6">
-            <h2 class="mb-3 text-xl font-bold text-teal-300">4. Gérer la suite</h2>
+            <h2 class="mb-3 text-xl font-bold text-accent-300">4. Gérer la suite</h2>
             <ul class="list-disc space-y-2 pl-5 text-slate-300">
                 <li>Après le match, la semaine se termine : les autres matchs sont simulés, le classement, le budget et l'endurance sont mis à jour.</li>
                 <li>Les joueurs progressent selon leurs performances, et leur moral évolue selon les résultats et leur temps de jeu.</li>
@@ -85,14 +85,14 @@ const counters = [
             </ul>
         </section>
 
-        <div class="rounded-2xl border border-teal-300/20 bg-gradient-to-br from-teal-500/10 to-slate-900/80 p-6 text-center">
+        <div class="rounded-2xl border border-accent-300/20 bg-gradient-to-br from-accent-500/10 to-slate-900/80 p-6 text-center">
             <p class="mb-4 text-slate-200">Tes parties sont sauvegardées sur ton compte : tu peux les reprendre quand tu veux.</p>
             <Link v-if="!$page.props.auth?.user" :href="route('register')"
-                  class="inline-flex min-h-11 items-center justify-center rounded-full bg-teal-500 px-6 text-sm font-bold text-slate-700 hover:bg-teal-400">
+                  class="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-500 px-6 text-sm font-bold text-slate-700 hover:bg-accent-400">
                 Créer mon compte gratuit
             </Link>
             <Link v-else :href="route('game-saves.create')"
-                  class="inline-flex min-h-11 items-center justify-center rounded-full bg-teal-500 px-6 text-sm font-bold text-slate-700 hover:bg-teal-400">
+                  class="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-500 px-6 text-sm font-bold text-slate-700 hover:bg-accent-400">
                 Lancer une partie
             </Link>
         </div>

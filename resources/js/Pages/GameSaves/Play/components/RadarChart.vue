@@ -22,8 +22,8 @@ const props = defineProps({
 });
 
 const ACCENTS = {
-    teal: { polygon: 'fill-teal-500/20 stroke-teal-500', dot: 'fill-teal-500' },
-    red:  { polygon: 'fill-rose-500/15 stroke-rose-500', dot: 'fill-rose-500' },
+    teal: { polygon: 'fill-accent-500/20 stroke-accent-500', dot: 'fill-accent-500' },
+    red:  { polygon: 'fill-danger-500/15 stroke-danger-500', dot: 'fill-danger-500' },
 };
 
 const accentColors = computed(() => ACCENTS[props.accent] ?? ACCENTS.teal);
@@ -49,13 +49,13 @@ const radarAxes  = computed(() => buildRadarAxes(SIZE));
         <svg viewBox="0 0 180 180" class="w-40 h-40">
             <polygon class="stroke-slate-400 fill-slate-400/15" v-if="comparePolygon" :points="comparePolygon"
                      stroke-width="1" stroke-dasharray="3,2"/>
-            <polygon class="stroke-slate-200" v-for="(pts,i) in radarGrids" :key="i" :points="pts" fill="none" stroke-width="0.8"/>
-            <line class="stroke-slate-200" v-for="(ax,i) in radarAxes" :key="'a'+i" x1="90" y1="90" :x2="ax.x2" :y2="ax.y2" stroke-width="0.8"/>
+            <polygon class="stroke-line" v-for="(pts,i) in radarGrids" :key="i" :points="pts" fill="none" stroke-width="0.8"/>
+            <line class="stroke-line" v-for="(ax,i) in radarAxes" :key="'a'+i" x1="90" y1="90" :x2="ax.x2" :y2="ax.y2" stroke-width="0.8"/>
             <polygon :points="radarPolygon" :class="accentColors.polygon" stroke-width="1.5" stroke-linejoin="round"/>
             <circle class="stroke-white" v-for="(pt,i) in radarPoints" :key="'p'+i" :cx="pt.x" :cy="pt.y" r="2.5" :class="accentColors.dot" stroke-width="1"/>
             <text class="fill-slate-400" v-for="(pt,i) in radarPoints" :key="'t'+i" :x="pt.lx" :y="pt.ly" text-anchor="middle" dominant-baseline="middle" font-size="8" font-weight="600">{{ pt.label }}</text>
         </svg>
-        <p v-if="comparePlayer && compareLabel" class="text-3xs text-slate-400 mt-1">
+        <p v-if="comparePlayer && compareLabel" class="text-3xs text-ink-faint mt-1">
             <span class="inline-block w-3 h-0.5 bg-slate-300 mr-1 align-middle"></span>
             {{ compareLabel }}
         </p>

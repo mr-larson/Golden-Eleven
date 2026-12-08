@@ -27,9 +27,9 @@ const emit = defineEmits(['change']);
 
 <template>
     <Card as="div" class="flex flex-col gap-3">
-        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Formation</h3>
+        <h3 class="text-xs font-bold text-ink-muted uppercase tracking-wider">Formation</h3>
 
-        <div v-if="readonly" class="text-2xl font-bold tracking-tight text-slate-700">
+        <div v-if="readonly" class="text-2xl font-bold tracking-tight text-ink">
             {{ FORMATION_LIST.find(f => f.key === formation)?.label ?? formation }}
         </div>
         <select v-else
@@ -42,17 +42,17 @@ const emit = defineEmits(['change']);
 
         <slot name="after-select" />
 
-        <p class="text-xs text-slate-500 leading-relaxed" :class="readonly ? '' : 'min-h-[2.5rem]'">
+        <p class="text-xs text-ink-muted leading-relaxed" :class="readonly ? '' : 'min-h-[2.5rem]'">
             {{ FORMATIONS[formation]?.description ?? '—' }}
         </p>
 
-        <div class="border-t border-slate-200 pt-3">
+        <div class="border-t border-line pt-3">
             <SectionTitle class="mb-2">Répartition</SectionTitle>
             <div class="flex gap-1.5 flex-wrap">
                 <template v-if="formationData">
                     <span v-for="(label, zone) in ['GK','DEF','MDF','MOF','ATT']" :key="zone"
                           class="px-2 py-0.5 rounded-full text-2xs font-bold"
-                          :class="[zone==0?'bg-amber-100 text-amber-700':zone==1?'bg-blue-100 text-blue-700':zone==2?'bg-emerald-100 text-emerald-700':zone==3?'bg-orange-100 text-orange-700':'bg-rose-100 text-rose-700']">
+                          :class="[zone==0?'bg-warning-100 text-warning-700':zone==1?'bg-blue-100 text-blue-700':zone==2?'bg-positive-100 text-positive-700':zone==3?'bg-orange-100 text-orange-700':'bg-danger-100 text-danger-700']">
                         {{ label }} ×{{ Object.values(formationData.slots).filter(s => s.zone === zone).length }}
                     </span>
                 </template>

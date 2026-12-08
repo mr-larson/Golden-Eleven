@@ -131,13 +131,13 @@ async function deleteSave(s) {
                 <template #item="{ item }">
                     <span class="flex-1 min-w-0">
                         <span class="block truncate text-sm font-medium">{{ item.name }}</span>
-                        <span class="block truncate text-[11px] text-slate-400">{{ item.email }}</span>
+                        <span class="block truncate text-[11px] text-ink-faint">{{ item.email }}</span>
                     </span>
-                    <span v-if="item.is_admin" class="text-2xs font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">Admin</span>
+                    <span v-if="item.is_admin" class="text-2xs font-bold px-2 py-0.5 rounded-full bg-accent-50 text-accent-700">Admin</span>
                 </template>
 
                 <template #badges>
-                    <span v-if="selected" class="text-2xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    <span v-if="selected" class="text-2xs font-bold px-2 py-0.5 rounded-full bg-surface-sunken text-ink-soft">
                         Inscrit le {{ formatDate(selected.created_at) }}
                     </span>
                 </template>
@@ -163,8 +163,8 @@ async function deleteSave(s) {
                                     <InputError class="mt-1" :message="form.errors.password" />
                                 </div>
                             </div>
-                            <label class="flex items-center gap-2 text-sm text-slate-700">
-                                <input type="checkbox" v-model="form.is_admin" class="rounded border-slate-300 text-teal-500 focus:ring-teal-400" />
+                            <label class="flex items-center gap-2 text-sm text-ink">
+                                <input type="checkbox" v-model="form.is_admin" class="rounded border-line-strong text-accent-500 focus:ring-accent-400" />
                                 Administrateur
                             </label>
                             <InputError :message="form.errors.is_admin" />
@@ -184,16 +184,16 @@ async function deleteSave(s) {
                         <ul v-if="selected.game_saves.length" class="divide-y divide-slate-100">
                             <li v-for="s in selected.game_saves" :key="s.id" class="flex items-center gap-3 py-2.5">
                                 <div class="min-w-0 flex-1">
-                                    <div class="truncate text-sm font-medium text-slate-700">{{ s.label || `Partie #${s.id}` }}</div>
-                                    <div class="text-[11px] text-slate-400">
+                                    <div class="truncate text-sm font-medium text-ink">{{ s.label || `Partie #${s.id}` }}</div>
+                                    <div class="text-[11px] text-ink-faint">
                                         Saison {{ s.season }} · semaine {{ s.week }} · {{ s.game_mode }} · modifiée le {{ formatDate(s.updated_at) }}
                                     </div>
                                 </div>
-                                <button type="button" class="text-xs font-bold px-2.5 py-1 rounded-full border border-slate-300 bg-white hover:bg-slate-50" @click="openSave(s)">Renommer</button>
-                                <button type="button" class="text-xs font-bold px-2.5 py-1 rounded-full border border-rose-300 bg-white text-rose-600 hover:bg-rose-50" @click="deleteSave(s)">Supprimer</button>
+                                <button type="button" class="text-xs font-bold px-2.5 py-1 rounded-full border border-line-strong bg-white hover:bg-surface-muted" @click="openSave(s)">Renommer</button>
+                                <button type="button" class="text-xs font-bold px-2.5 py-1 rounded-full border border-danger-300 bg-white text-danger-600 hover:bg-danger-50" @click="deleteSave(s)">Supprimer</button>
                             </li>
                         </ul>
-                        <p v-else class="text-sm text-slate-400 italic">Aucune partie.</p>
+                        <p v-else class="text-sm text-ink-faint italic">Aucune partie.</p>
                     </Card>
                 </template>
             </EntityEditor>

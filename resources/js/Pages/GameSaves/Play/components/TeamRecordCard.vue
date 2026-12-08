@@ -12,17 +12,17 @@ defineProps({
 <template>
     <Card title="Bilan" class="flex flex-col justify-center">
         <div class="flex gap-2">
-            <div class="flex-1 text-center bg-emerald-50 rounded-lg py-2">
-                <div class="text-lg font-black text-emerald-600">{{ wins }}</div>
-                <div class="text-2xs text-emerald-500 font-semibold">Victoires</div>
+            <div class="flex-1 text-center bg-positive-50 rounded-lg py-2">
+                <div class="text-lg font-black text-positive-600">{{ wins }}</div>
+                <div class="text-2xs text-positive-500 font-semibold">Victoires</div>
             </div>
-            <div class="flex-1 text-center bg-slate-100 rounded-lg py-2">
-                <div class="text-lg font-black text-slate-500">{{ draws }}</div>
-                <div class="text-2xs text-slate-400 font-semibold">Nuls</div>
+            <div class="flex-1 text-center bg-surface-sunken rounded-lg py-2">
+                <div class="text-lg font-black text-ink-muted">{{ draws }}</div>
+                <div class="text-2xs text-ink-faint font-semibold">Nuls</div>
             </div>
-            <div class="flex-1 text-center bg-rose-50 rounded-lg py-2">
-                <div class="text-lg font-black text-rose-500">{{ losses }}</div>
-                <div class="text-2xs text-rose-400 font-semibold">Défaites</div>
+            <div class="flex-1 text-center bg-danger-50 rounded-lg py-2">
+                <div class="text-lg font-black text-danger-500">{{ losses }}</div>
+                <div class="text-2xs text-danger-400 font-semibold">Défaites</div>
             </div>
         </div>
     </Card>

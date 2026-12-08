@@ -16,22 +16,22 @@ defineProps({
 </script>
 
 <template>
-    <div v-if="!roster.length" class="py-10 text-center text-sm italic text-slate-500">
+    <div v-if="!roster.length" class="py-10 text-center text-sm italic text-ink-muted">
         Aucun contrat pour cette équipe.
     </div>
-    <ul v-else class="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+    <ul v-else class="divide-y divide-line rounded-xl border border-line bg-white">
         <li v-for="row in roster" :key="row.contract_id">
             <Link :href="rowHref(row)"
-                  class="flex items-center gap-3 px-4 py-2.5 text-sm transition-colors hover:bg-slate-50">
+                  class="flex items-center gap-3 px-4 py-2.5 text-sm transition-colors hover:bg-surface-muted">
                 <span v-if="row.player.position" :class="positionBadgeClass(row.player.position)" class="w-12 shrink-0 rounded-full px-2 py-0.5 text-center text-2xs font-bold">
                     {{ positionShort(row.player.position) }}
                 </span>
-                <span class="min-w-0 flex-1 truncate font-medium text-slate-700">
+                <span class="min-w-0 flex-1 truncate font-medium text-ink">
                     {{ row.name }}
-                    <span v-if="row.is_captain" class="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-2xs font-bold text-amber-700" title="Capitaine">C</span>
+                    <span v-if="row.is_captain" class="ml-1 rounded bg-warning-100 px-1.5 py-0.5 text-2xs font-bold text-warning-700" title="Capitaine">C</span>
                 </span>
-                <span v-if="row.nationality" class="hidden shrink-0 text-xs text-slate-500 sm:inline">{{ row.nationality }}</span>
-                <span class="w-24 shrink-0 text-right text-xs font-semibold tabular-nums text-slate-600">{{ row.salary }} / sem.</span>
+                <span v-if="row.nationality" class="hidden shrink-0 text-xs text-ink-muted sm:inline">{{ row.nationality }}</span>
+                <span class="w-24 shrink-0 text-right text-xs font-semibold tabular-nums text-ink-soft">{{ row.salary }} / sem.</span>
             </Link>
         </li>
     </ul>

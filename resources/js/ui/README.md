@@ -37,11 +37,11 @@ variables CSS (`tokens.css`) via un preset Tailwind (`tailwind-preset.js`).
 
 | Jeton | Rôle | Exemples |
 |---|---|---|
-| `accent-50…700` | couleur de marque (aujourd'hui teal) | `bg-accent-500`, `ring-accent-400` |
-| `danger-50…700` | erreur, suppression (rose) | `text-danger-600` |
-| `positive-50…700` | succès (emerald) | `bg-positive-500` |
-| `warning-50…700` | avertissement (amber) | `bg-warning-400` |
-| `ink`, `ink-soft`, `ink-muted`, `ink-faint` | texte, du plus fort au plus discret | `text-ink-muted` |
+| `accent-50…900` | couleur de marque (aujourd'hui teal) | `bg-accent-500`, `ring-accent-400` |
+| `danger-50…900` | erreur, suppression (rose) | `text-danger-600` |
+| `positive-50…900` | succès (emerald) | `bg-positive-500` |
+| `warning-50…900` | avertissement (amber) | `bg-warning-400` |
+| `ink`, `ink-strong`, `ink-soft`, `ink-muted`, `ink-faint`, `ink-ghost` | texte, du plus fort au plus discret | `text-ink-muted` |
 | `surface`, `surface-muted`, `surface-sunken`, `surface-strong` | fonds | `bg-surface-muted` |
 | `line`, `line-strong` | bordures et séparateurs | `border-line` |
 
@@ -50,6 +50,8 @@ dans le point d'entrée. **Changer de thème = redéfinir les variables `--ui-*`
 conteneur), sans toucher aux composants. Les valeurs sont des canaux RGB (`20 184 166`) pour que
 l'opacité fonctionne (`bg-accent-500/50`).
 
-Restent en dur : les teintes très foncées (`bg-slate-800` de l'infobulle, `bg-slate-900/50` de
-l'overlay de `Modal`) et `outline-teal-900` de `TabBar`. Le reste du jeu (hors `ui/`) utilise encore
-les couleurs Tailwind brutes ; il peut migrer progressivement, les deux coexistent.
+Le jeu (hors `ui/`) utilise ces mêmes jetons : plus de `teal-*`, `rose-*`, `emerald-*` ni `amber-*` en dur.
+Restent en dur, volontairement : les fonds sombres (`slate-900`, `950`, `700`…), les barres décoratives
+(`bg-slate-300/400/500`), `stroke-slate-400` et les neutres des pages à thème sombre (Welcome, Guide,
+PublicLayout, démo, `LoadingOverlay`, `PlayerPhoto`, `MatchReplayPitch`). Les échelles de couleur vont
+de 50 à 900 ; `ink-strong` (slate-800) et `ink-ghost` (slate-300) complètent les neutres.

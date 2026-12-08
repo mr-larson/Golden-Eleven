@@ -211,20 +211,20 @@ export function showCaptainRerollPrompt(attackTeam) {
     const html = `
         <div class="flex flex-col items-center gap-3 p-3 w-full">
             <div class="text-center">
-                <p class="text-sm font-bold text-amber-600">👑 Captain Reroll!</p>
-                <p class="text-xs text-slate-500">${captainName} peut relancer les dés</p>
-                <p class="text-xs text-slate-400">${rerollsLeft} relance${rerollsLeft > 1 ? 's' : ''} restante${rerollsLeft > 1 ? 's' : ''} ce match</p>
+                <p class="text-sm font-bold text-warning-600">👑 Captain Reroll!</p>
+                <p class="text-xs text-ink-muted">${captainName} peut relancer les dés</p>
+                <p class="text-xs text-ink-faint">${rerollsLeft} relance${rerollsLeft > 1 ? 's' : ''} restante${rerollsLeft > 1 ? 's' : ''} ce match</p>
             </div>
             <div class="flex gap-2 w-full justify-center">
                 <button
                     data-action="captain-reroll-confirm"
-                    class="flex-1 max-w-[140px] px-3 py-2 rounded-xl text-xs font-bold bg-amber-400 text-white hover:bg-amber-500 transition-all shadow-sm"
+                    class="flex-1 max-w-[140px] px-3 py-2 rounded-xl text-xs font-bold bg-warning-400 text-white hover:bg-warning-500 transition-all shadow-sm"
                 >
                     ⚡ Relancer (2d20)
                 </button>
                 <button
                     data-action="captain-reroll-skip"
-                    class="flex-1 max-w-[140px] px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 text-slate-600 hover:bg-slate-300 transition-all"
+                    class="flex-1 max-w-[140px] px-3 py-2 rounded-xl text-xs font-semibold bg-surface-strong text-ink-soft hover:bg-slate-300 transition-all"
                 >
                     Accepter
                 </button>

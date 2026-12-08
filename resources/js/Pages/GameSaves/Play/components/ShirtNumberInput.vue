@@ -19,7 +19,7 @@ function onChange(event) {
 
 <template>
     <label class="flex items-center gap-1.5">
-        <span class="text-xs text-slate-500 font-semibold">N°</span>
+        <span class="text-xs text-ink-muted font-semibold">N°</span>
         <input type="number" min="1" max="99" :value="number" @change="onChange"
                class="w-14 px-2 py-1" :class="fieldClass({ shape: 'rect', size: 'sm' })" />
     </label>

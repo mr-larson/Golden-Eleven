@@ -24,18 +24,18 @@ const ICONS = {
 <template>
     <div class="flex flex-wrap items-center gap-2">
         <Link :href="back.href"
-              class="text-xs font-semibold px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-500 hover:bg-slate-50 transition-all">
+              class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line-strong bg-white text-ink-muted hover:bg-surface-muted transition-all">
             ← {{ back.label }}
         </Link>
-        <span class="w-px h-5 bg-slate-200"></span>
+        <span class="w-px h-5 bg-surface-strong"></span>
         <Link v-for="l in links" :key="l.href" :href="l.href" :title="l.label" :aria-label="l.label"
               :aria-current="l.active ? 'page' : undefined"
               class="inline-flex items-center justify-center rounded-full transition-all"
               :class="[
                   ICONS[l.label] ? 'h-9 w-9' : 'text-xs font-bold px-3 py-1.5',
                   l.active
-                      ? 'bg-teal-500 text-white shadow-sm'
-                      : 'border border-slate-300 bg-white text-slate-600 hover:bg-slate-50',
+                      ? 'bg-accent-500 text-white shadow-sm'
+                      : 'border border-line-strong bg-white text-ink-soft hover:bg-surface-muted',
               ]">
             <svg v-if="ICONS[l.label]" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
