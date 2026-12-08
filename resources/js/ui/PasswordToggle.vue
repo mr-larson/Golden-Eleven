@@ -9,7 +9,7 @@ defineEmits(['update:modelValue']);
 
 <template>
     <button type="button"
-            class="mt-1 text-xs font-semibold text-teal-600 hover:text-teal-700"
+            class="mt-1 text-xs font-semibold text-accent-600 hover:text-accent-700"
             :aria-pressed="modelValue"
             @click="$emit('update:modelValue', !modelValue)">
         {{ modelValue ? 'Masquer le mot de passe' : 'Afficher le mot de passe' }}

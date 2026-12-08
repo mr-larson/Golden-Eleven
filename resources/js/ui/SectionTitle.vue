@@ -6,7 +6,7 @@ defineProps({
 </script>
 
 <template>
-    <component :is="as" class="text-2xs font-bold uppercase tracking-wider text-slate-400">
+    <component :is="as" class="text-2xs font-bold uppercase tracking-wider text-ink-faint">
         <slot />
     </component>
 </template>

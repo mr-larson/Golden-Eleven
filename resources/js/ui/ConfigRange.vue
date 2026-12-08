@@ -22,13 +22,13 @@ const compact = inject('configCompact', false);
 
 <template>
     <div class="flex flex-col gap-1 min-w-0">
-        <label :for="id" :class="compact ? 'text-2xs text-slate-500' : 'text-xs text-slate-600'">
+        <label :for="id" :class="compact ? 'text-2xs text-ink-muted' : 'text-xs text-ink-soft'">
             <slot>{{ label }}</slot>
         </label>
         <div class="flex items-center gap-2">
             <input :id="id" v-model.number="model" type="range" :min="min" :max="max" :step="step"
-                   class="flex-1 accent-teal-500" :class="compact ? 'h-1' : 'h-1.5'" />
-            <span class="text-xs font-bold text-slate-700 text-right shrink-0"
+                   class="flex-1 accent-accent-500" :class="compact ? 'h-1' : 'h-1.5'" />
+            <span class="text-xs font-bold text-ink text-right shrink-0"
                   :class="valueWidth ?? (compact ? 'w-5' : 'w-6')"><slot name="value">{{ model }}</slot></span>
         </div>
     </div>

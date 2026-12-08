@@ -158,8 +158,8 @@ const maxWidthClass = computed(() => {
                         <div v-if="show && title" class="space-y-3 p-4 sm:p-5">
                             <header class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
-                                    <h3 :id="titleId" class="text-sm font-bold text-slate-700">{{ title }}</h3>
-                                    <p v-if="subtitle" class="mt-0.5 text-xs text-slate-500">{{ subtitle }}</p>
+                                    <h3 :id="titleId" class="text-sm font-bold text-ink">{{ title }}</h3>
+                                    <p v-if="subtitle" class="mt-0.5 text-xs text-ink-muted">{{ subtitle }}</p>
                                 </div>
                                 <ButtonSecondary v-if="closeable" size="sm" class="shrink-0" @click="close">{{ closeLabel }}</ButtonSecondary>
                             </header>

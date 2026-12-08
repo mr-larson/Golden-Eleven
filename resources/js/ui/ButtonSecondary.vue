@@ -10,7 +10,7 @@ const props = defineProps({
 const classes = computed(() => [
     BUTTON_BASE,
     buttonSize(props.size),
-    'border border-slate-300 bg-white font-semibold text-slate-600 hover:bg-slate-50 focus-visible:ring-slate-300',
+    'border border-line-strong bg-white font-semibold text-ink-soft hover:bg-surface-muted focus-visible:ring-line-strong',
 ]);
 </script>
 

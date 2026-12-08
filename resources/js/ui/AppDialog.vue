@@ -9,11 +9,11 @@ import { dialogState, closeDialog } from './useDialog.js';
     <!-- Modal gère déjà Échap, le piège de focus et le retour du focus -->
     <Modal :show="dialogState.open" max-width="md" :labelledby="dialogState.title ? 'app-dialog-title' : null" @close="closeDialog(false)">
         <div class="p-6">
-            <h2 v-if="dialogState.title" id="app-dialog-title" class="mb-2 text-lg font-bold text-slate-700">
+            <h2 v-if="dialogState.title" id="app-dialog-title" class="mb-2 text-lg font-bold text-ink">
                 {{ dialogState.title }}
             </h2>
-            <p class="whitespace-pre-line text-sm leading-6 text-slate-600">{{ dialogState.message }}</p>
-            <ul v-if="dialogState.details.length" class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
+            <p class="whitespace-pre-line text-sm leading-6 text-ink-soft">{{ dialogState.message }}</p>
+            <ul v-if="dialogState.details.length" class="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-soft">
                 <li v-for="(d, i) in dialogState.details" :key="i">{{ d }}</li>
             </ul>
 

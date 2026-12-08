@@ -3,7 +3,7 @@ import { computed } from 'vue';
 
 /**
  * Jauge horizontale. Taille, fond et infobulle se règlent par les attributs du composant
- * (`class="h-1.5 w-full bg-slate-200"`, `title="…"`).
+ * (`class="h-1.5 w-full bg-surface-strong"`, `title="…"`).
  *
  * - `value`, `max` : valeur courante et maximum (100 par défaut) ;
  * - `tone` : `auto` (couleur selon le pourcentage et `thresholds`) ou
@@ -19,10 +19,10 @@ const props = defineProps({
 });
 
 const TONES = {
-    accent: 'bg-teal-400',
-    positive: 'bg-emerald-400',
-    warning: 'bg-amber-400',
-    danger: 'bg-rose-500',
+    accent: 'bg-accent-400',
+    positive: 'bg-positive-400',
+    warning: 'bg-warning-400',
+    danger: 'bg-danger-500',
 };
 
 const percent = computed(() => (props.max > 0 ? Math.max(0, Math.min((props.value / props.max) * 100, 100)) : 0));

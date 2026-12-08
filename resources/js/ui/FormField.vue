@@ -17,13 +17,13 @@ const props = defineProps({
             v-if="label"
             :for="props.for"
             :class="layout === 'grid'
-                ? 'block text-sm font-semibold text-slate-500 mb-1'
-                : 'text-slate-500 font-bold w-1/3 text-right mb-1 md:mb-0 pr-4'"
+                ? 'block text-sm font-semibold text-ink-muted mb-1'
+                : 'text-ink-muted font-bold w-1/3 text-right mb-1 md:mb-0 pr-4'"
         >
             {{ label }}
         </label>
         <slot />
-        <p v-if="error" class="text-sm text-rose-600 mt-1">
+        <p v-if="error" class="text-sm text-danger-600 mt-1">
             {{ error }}
         </p>
         <slot name="after" />

@@ -94,15 +94,15 @@ function cancel() {
         <input v-if="editing" ref="input" v-model="draft" :type="isNumber ? 'number' : 'text'"
                :min="isNumber ? min : null" :max="isNumber ? max : null" :step="isNumber ? step : null"
                :aria-label="label" :aria-invalid="message ? 'true' : null"
-               class="w-full rounded-md border bg-white px-1.5 py-0.5 text-slate-700 focus:outline-none focus:ring-2"
-               :class="message ? 'border-rose-400 focus:ring-rose-200' : 'border-teal-400 focus:ring-teal-200'"
+               class="w-full rounded-md border bg-white px-1.5 py-0.5 text-ink focus:outline-none focus:ring-2"
+               :class="message ? 'border-danger-400 focus:ring-danger-200' : 'border-accent-400 focus:ring-accent-200'"
                @keydown.enter.prevent="commit" @keydown.esc.prevent="cancel" @blur="commit" />
         <button v-else type="button" :disabled="disabled" :aria-label="label ? `${label} : ${shown}, modifier` : null"
                 class="max-w-full truncate rounded-md px-1.5 py-0.5 text-left transition-colors disabled:cursor-default"
-                :class="disabled ? '' : 'cursor-text hover:bg-teal-50 hover:text-teal-700'"
+                :class="disabled ? '' : 'cursor-text hover:bg-accent-50 hover:text-accent-700'"
                 @click="start">
             <slot name="display" :value="modelValue">{{ shown }}</slot>
         </button>
-        <span v-if="editing && message" role="alert" class="mt-0.5 block text-2xs text-rose-600">{{ message }}</span>
+        <span v-if="editing && message" role="alert" class="mt-0.5 block text-2xs text-danger-600">{{ message }}</span>
     </span>
 </template>

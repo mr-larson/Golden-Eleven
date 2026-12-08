@@ -34,11 +34,13 @@ const active = ref('tokens');
 
 // Palette réelle utilisée par le jeu.
 const palette = [
-    { name: 'Accent', note: 'teal', shades: ['bg-teal-50', 'bg-teal-100', 'bg-teal-200', 'bg-teal-300', 'bg-teal-400', 'bg-teal-500', 'bg-teal-600', 'bg-teal-700'] },
-    { name: 'Neutre', note: 'slate', shades: ['bg-slate-50', 'bg-slate-100', 'bg-slate-200', 'bg-slate-300', 'bg-slate-400', 'bg-slate-500', 'bg-slate-600', 'bg-slate-700'] },
-    { name: 'Positif', note: 'emerald', shades: ['bg-emerald-50', 'bg-emerald-100', 'bg-emerald-400', 'bg-emerald-500', 'bg-emerald-600', 'bg-emerald-700'] },
-    { name: 'Alerte', note: 'amber', shades: ['bg-amber-50', 'bg-amber-100', 'bg-amber-400', 'bg-amber-500', 'bg-amber-600', 'bg-amber-700'] },
-    { name: 'Danger', note: 'rose', shades: ['bg-rose-50', 'bg-rose-100', 'bg-rose-400', 'bg-rose-500', 'bg-rose-600', 'bg-rose-700'] },
+    { name: 'Accent', note: 'accent-*', shades: ['bg-accent-50', 'bg-accent-100', 'bg-accent-200', 'bg-accent-300', 'bg-accent-400', 'bg-accent-500', 'bg-accent-600', 'bg-accent-700'] },
+    { name: 'Positif', note: 'positive-*', shades: ['bg-positive-50', 'bg-positive-100', 'bg-positive-400', 'bg-positive-500', 'bg-positive-600', 'bg-positive-700'] },
+    { name: 'Alerte', note: 'warning-*', shades: ['bg-warning-50', 'bg-warning-100', 'bg-warning-400', 'bg-warning-500', 'bg-warning-600', 'bg-warning-700'] },
+    { name: 'Danger', note: 'danger-*', shades: ['bg-danger-50', 'bg-danger-100', 'bg-danger-400', 'bg-danger-500', 'bg-danger-600', 'bg-danger-700'] },
+    { name: 'Fonds', note: 'surface-*', shades: ['bg-surface', 'bg-surface-muted', 'bg-surface-sunken', 'bg-surface-strong'] },
+    { name: 'Texte', note: 'ink-*', shades: ['bg-ink', 'bg-ink-soft', 'bg-ink-muted', 'bg-ink-faint'] },
+    { name: 'Traits', note: 'line-*', shades: ['bg-line', 'bg-line-strong'] },
 ];
 
 const text = ref('Ryo Ishizaki');

@@ -11,12 +11,12 @@ const props = defineProps({
 });
 
 const TONES = {
-    teal: 'bg-teal-500 hover:bg-teal-600 focus-visible:ring-teal-400',
+    teal: 'bg-accent-500 hover:bg-accent-600 focus-visible:ring-accent-400',
     indigo: 'bg-indigo-500 hover:bg-indigo-600 focus-visible:ring-indigo-400',
-    amber: 'bg-amber-500 hover:bg-amber-600 focus-visible:ring-amber-400',
-    rose: 'bg-rose-500 hover:bg-rose-600 focus-visible:ring-rose-400',
+    amber: 'bg-warning-500 hover:bg-warning-600 focus-visible:ring-warning-400',
+    rose: 'bg-danger-500 hover:bg-danger-600 focus-visible:ring-danger-400',
     // Retour de succès (ex. « Enregistré ! »).
-    emerald: 'bg-emerald-500 hover:bg-emerald-600 focus-visible:ring-emerald-400',
+    emerald: 'bg-positive-500 hover:bg-positive-600 focus-visible:ring-positive-400',
 };
 
 const classes = computed(() => [

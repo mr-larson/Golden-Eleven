@@ -18,14 +18,14 @@ const compact = inject('configCompact', false);
     <label class="flex gap-2 cursor-pointer" :class="[
         $slots.hint ? 'items-start' : 'items-center',
         compact ? 'text-xs' : 'text-sm',
-        disabled ? 'text-slate-400' : 'text-slate-700',
+        disabled ? 'text-ink-faint' : 'text-ink',
     ]">
         <input type="checkbox" v-model="model" :disabled="disabled"
-               class="rounded border-slate-300 text-teal-500 focus:ring-teal-400 disabled:opacity-40"
+               class="rounded border-line-strong text-accent-500 focus:ring-accent-400 disabled:opacity-40"
                :class="{ 'mt-0.5': $slots.hint }" />
         <span>
             <slot />
-            <span v-if="$slots.hint" class="block text-slate-400" :class="compact ? 'text-2xs' : 'text-xs'"><slot name="hint" /></span>
+            <span v-if="$slots.hint" class="block text-ink-faint" :class="compact ? 'text-2xs' : 'text-xs'"><slot name="hint" /></span>
         </span>
     </label>
 </template>

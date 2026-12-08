@@ -16,9 +16,9 @@ provide('configCompact', props.compact);
 </script>
 
 <template>
-    <div class="border border-slate-200 rounded-lg flex flex-col"
-         :class="compact ? 'bg-slate-50 p-3 gap-2' : 'bg-white p-4 gap-3'">
-        <h4 class="font-bold text-slate-700 flex items-center gap-1.5" :class="compact ? 'text-xs' : 'text-sm'">
+    <div class="border border-line rounded-lg flex flex-col"
+         :class="compact ? 'bg-surface-muted p-3 gap-2' : 'bg-white p-4 gap-3'">
+        <h4 class="font-bold text-ink flex items-center gap-1.5" :class="compact ? 'text-xs' : 'text-sm'">
             <span :class="compact ? '' : 'text-base'">{{ icon }}</span> {{ title }}
         </h4>
         <slot />

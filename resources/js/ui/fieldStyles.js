@@ -7,14 +7,14 @@
 // InputText / InputSelect en posent un par défaut.
 
 const FIELD_BASE =
-    'bg-white border text-slate-700 leading-tight '
-    + 'focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-200 '
-    + 'disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400';
+    'bg-white border text-ink leading-tight '
+    + 'focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-200 '
+    + 'disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-faint';
 
 const SHAPES = { pill: 'rounded-full', rect: 'rounded-lg font-semibold' };
 const SIZES = { md: 'text-sm', sm: 'text-xs' };
 
-export const fieldClass = ({ shape = 'pill', size = 'md', border = 'border-slate-300' } = {}) =>
+export const fieldClass = ({ shape = 'pill', size = 'md', border = 'border-line-strong' } = {}) =>
     `${FIELD_BASE} ${border} ${SHAPES[shape] ?? SHAPES.pill} ${SIZES[size] ?? SIZES.md}`;
 
-export const TEXTAREA_CLASS = `${FIELD_BASE} border-slate-300 rounded-xl px-3 py-2 text-sm`;
+export const TEXTAREA_CLASS = `${FIELD_BASE} border-line-strong rounded-xl px-3 py-2 text-sm`;

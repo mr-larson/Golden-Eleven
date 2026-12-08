@@ -25,12 +25,12 @@ const props = defineProps({
 const slots = useSlots();
 
 const TONES = {
-    muted: 'border-slate-200 bg-slate-50',
-    white: 'border-slate-200 bg-white',
-    amber: 'border-amber-200 bg-amber-50',
-    teal: 'border-teal-200 bg-teal-50',
+    muted: 'border-line bg-surface-muted',
+    white: 'border-line bg-white',
+    amber: 'border-warning-200 bg-warning-50',
+    teal: 'border-accent-200 bg-accent-50',
     // Alerte : bordure rose et léger halo (ex. jauge de confiance du board en alerte).
-    danger: 'border-rose-300 bg-white ring-1 ring-rose-100',
+    danger: 'border-danger-300 bg-white ring-1 ring-danger-100',
 };
 const PADDINGS = { none: '', sm: 'p-3', md: 'p-4' };
 
@@ -39,7 +39,7 @@ const classes = computed(() => [
     TONES[props.tone] ?? TONES.muted,
     // En mode défilant, le padding passe au corps pour que l'ascenseur touche le bord de la carte.
     props.scroll ? 'flex min-h-0 flex-col' : (PADDINGS[props.padding] ?? PADDINGS.md),
-    props.interactive ? 'text-left transition-colors hover:border-teal-300 hover:bg-white focus-visible:outline-none' : '',
+    props.interactive ? 'text-left transition-colors hover:border-accent-300 hover:bg-white focus-visible:outline-none' : '',
 ]);
 const bodyClasses = computed(() => (props.scroll ? ['min-h-0 flex-1 overflow-y-auto', PADDINGS[props.padding] ?? PADDINGS.md] : []));
 const hasHeader = computed(() => !!props.title || !!slots.title || !!slots['header-actions']);
@@ -52,10 +52,10 @@ const headerClasses = computed(() => [
 <template>
     <component :is="as" :class="classes">
         <div v-if="hasHeader" :class="headerClasses">
-            <h4 class="text-2xs font-bold uppercase tracking-wider text-slate-400">
+            <h4 class="text-2xs font-bold uppercase tracking-wider text-ink-faint">
                 <slot name="title">{{ title }}</slot>
             </h4>
-            <div v-if="$slots['header-actions']" class="flex shrink-0 items-center gap-2 text-2xs text-slate-400">
+            <div v-if="$slots['header-actions']" class="flex shrink-0 items-center gap-2 text-2xs text-ink-faint">
                 <slot name="header-actions" />
             </div>
         </div>

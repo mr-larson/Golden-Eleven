@@ -124,14 +124,14 @@ const SIZES = { md: 'px-3 py-2 text-sm', sm: 'px-3 py-1.5 text-xs' };
 
 <template>
     <nav ref="track" role="tablist" :aria-label="label"
-         class="magic-tabs relative isolate flex gap-1 rounded-xl bg-slate-200 px-2 py-1.5"
+         class="magic-tabs relative isolate flex gap-1 rounded-xl bg-surface-strong px-2 py-1.5"
          :class="[wrap ? 'flex-wrap' : 'overflow-x-auto', { 'magic-tabs--outlined': outlined }]"
          @keydown.right.prevent="move(1)" @keydown.left.prevent="move(-1)"
          @keydown.home.prevent="move('first')" @keydown.end.prevent="move('last')">
         <div v-if="indicator" aria-hidden="true" class="magic-indicator pointer-events-none absolute left-0 top-0"
              :class="{ 'magic-indicator--ready': ready }" :style="indicatorStyle">
             <div ref="liquidShape" class="absolute inset-0">
-            <svg class="absolute inset-0 h-full w-full overflow-visible" :class="surface === 'muted' ? 'text-slate-50' : 'text-white'" viewBox="0 0 200 60" preserveAspectRatio="none">
+            <svg class="absolute inset-0 h-full w-full overflow-visible" :class="surface === 'muted' ? 'text-surface-muted' : 'text-white'" viewBox="0 0 200 60" preserveAspectRatio="none">
                 <path fill="currentColor" transform="translate(0 60) scale(1 -1)" d="M0 0H200C182 0 190 30 180 46C175 54 168 58 156 58H44C32 58 25 54 20 46C10 30 18 0 0 0Z" />
                 <path v-if="outlined" fill="none" stroke="#e2e8f0" stroke-width="1" vector-effect="non-scaling-stroke"
                       transform="translate(0 60) scale(1 -1)"
@@ -152,16 +152,16 @@ const SIZES = { md: 'px-3 py-2 text-sm', sm: 'px-3 py-1.5 text-xs' };
                 @keydown.esc="hideTooltip"
                 class="magic-tab relative z-10 shrink-0 whitespace-nowrap rounded-full font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-900"
                 :class="[iconsOnly ? 'min-w-[44px] h-11 px-3 text-base flex items-center justify-center' : SIZES[size] ?? SIZES.md, stretch ? 'min-w-max flex-1 text-center' : '', t.disabled
-                    ? 'text-slate-400 cursor-not-allowed'
+                    ? 'text-ink-faint cursor-not-allowed'
                     : modelValue === t.key
-                        ? 'text-teal-700 font-bold'
-                        : 'text-slate-500 hover:text-slate-700']"
+                        ? 'text-accent-700 font-bold'
+                        : 'text-ink-muted hover:text-ink']"
                 @click="select(t)">
             <span data-tab-content class="inline-block">
             <span v-if="iconsOnly" aria-hidden="true">{{ t.icon }}</span>
             <template v-else>{{ t.label }}</template><span v-if="t.count !== undefined && t.count !== null" class="opacity-60"> ({{ t.count }})</span>
             <span v-if="t.badge" class="ml-1 rounded-full px-1.5 py-0.5 text-2xs font-bold"
-                  :class="modelValue === t.key ? 'bg-teal-50 text-teal-700' : 'bg-slate-200 text-slate-600'">
+                  :class="modelValue === t.key ? 'bg-accent-50 text-accent-700' : 'bg-surface-strong text-ink-soft'">
                 {{ t.badge }}
             </span>
             </span>

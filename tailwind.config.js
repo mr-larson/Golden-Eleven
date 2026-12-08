@@ -1,8 +1,12 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
+import uiPreset from './resources/js/ui/tailwind-preset.js';
 
 /** @type {import('tailwindcss').Config} */
 export default {
+    // Couleurs sémantiques du kit UI (accent, danger, ink, surface, line…).
+    presets: [uiPreset],
+
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
