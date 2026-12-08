@@ -1,12 +1,15 @@
-# ui/ — Kit UI générique
+# @golden-eleven/ui — Kit UI générique
 
-Composants réutilisables, destinés à être extraits tel quel dans un package.
+Package autonome (Vue 3 + Tailwind 3), livré en sources : les composants `.vue` sont compilés par le Vite du
+projet qui l'utilise. Il vit ici dans `packages/ui/` ; pour le partager, il suffit de copier ce dossier dans
+son propre dépôt (aucun import ne sort de `src/`, vérifié par `tests/js/uiIsolation.test.js`).
 
-**Règle stricte** : rien ici n'importe quoi que ce soit hors de `ui/` (hors `vue`). Pas d'Inertia, pas
+**Règle stricte** : rien ici n'importe quoi que ce soit hors de `src/` (hors `vue`). Pas d'Inertia, pas
 d'enum, pas de vocabulaire du jeu. Si un composant a besoin d'un import du jeu, il n'est pas encore
 générique : on le laisse dans `Components/`.
 
-Import : `import Card from '@ui/Card.vue';`
+Import dans le jeu : `import Card from '@ui/Card.vue';` (alias `@ui` → `packages/ui/src`, défini dans
+`vite.config.js` et `jsconfig.json`).
 
 | Composant | Rôle |
 |---|---|
@@ -45,12 +48,19 @@ variables CSS (`tokens.css`) via un preset Tailwind (`tailwind-preset.js`).
 | `surface`, `surface-muted`, `surface-sunken`, `surface-strong` | fonds | `bg-surface-muted` |
 | `line`, `line-strong` | bordures et séparateurs | `border-line` |
 
-Installation dans un projet : `presets: [uiPreset]` dans `tailwind.config.js` et `import '@ui/tokens.css'`
-dans le point d'entrée. **Changer de thème = redéfinir les variables `--ui-*`** (sur `:root` ou sur un
+Installation dans un autre projet :
+
+1. copier `packages/ui/` (ou l'installer depuis son dépôt) et déclarer l'alias `@ui` → `…/src` dans Vite ;
+2. `presets: [uiPreset]` (depuis `@ui/tailwind-preset.js`) dans `tailwind.config.js`, et ajouter
+   `'./packages/ui/src/**/*.{vue,js}'` à `content` pour que Tailwind génère les classes du kit ;
+3. `import '@ui/tokens.css'` dans le point d'entrée ;
+4. dépendances : `vue`, `tailwindcss`, `@tailwindcss/forms` ; police Figtree si on veut la même typographie.
+
+**Thème** : changer de thème = redéfinir les variables `--ui-*` (sur `:root` ou sur un
 conteneur), sans toucher aux composants. Les valeurs sont des canaux RGB (`20 184 166`) pour que
 l'opacité fonctionne (`bg-accent-500/50`).
 
-Le jeu (hors `ui/`) utilise ces mêmes jetons : plus de `teal-*`, `rose-*`, `emerald-*` ni `amber-*` en dur.
+Le jeu (hors du package) utilise ces mêmes jetons : plus de `teal-*`, `rose-*`, `emerald-*` ni `amber-*` en dur.
 Restent en dur, volontairement : les fonds sombres (`slate-900`, `950`, `700`…), les barres décoratives
 (`bg-slate-300/400/500`), `stroke-slate-400` et les neutres des pages à thème sombre (Welcome, Guide,
 PublicLayout, démo, `LoadingOverlay`, `PlayerPhoto`, `MatchReplayPitch`). Les échelles de couleur vont

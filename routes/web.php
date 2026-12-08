@@ -120,7 +120,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dataBaseMenu',fn() => Inertia::render('DataBaseMenu'))->name('dataBaseMenu');
     Route::get('/dashboard',   fn() => Inertia::render('Dashboard'))->name('dashboard');
 
-    // Catalogue du kit UI (resources/js/ui) : référence visuelle réservée aux admins.
+    // Catalogue du kit UI (packages/ui) : référence visuelle réservée aux admins.
     Route::get('/ui-kit', fn() => Inertia::render('UiKit'))->middleware('admin')->name('ui-kit');
 
     // Profil

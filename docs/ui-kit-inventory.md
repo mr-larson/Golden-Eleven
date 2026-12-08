@@ -81,7 +81,7 @@ localisées : `EntityEditor` (`11rem`), `GameSaves/Create.vue` (`6rem`), `DataBa
 
 ## 7. Plan d'extraction proposé
 
-1. Créer `resources/js/ui/` et y **déplacer sans changer** les composants du §1 (alias `@ui`),
+1. Créer `resources/js/ui/` (devenu `packages/ui/`) et y **déplacer sans changer** les composants du §1 (alias `@ui`),
    avec une règle de lint : aucun import hors `ui/` sauf vue.
 2. Créer `Card` (absorbe `Panel`), `InlineEdit`, `ScrollPane`, `SplitLayout`, `ProgressBar`.
 3. Migrer en priorité les foyers du §4 (`TabBonusCards`, `Welcome`, `TournamentEnd`, `Draft`)

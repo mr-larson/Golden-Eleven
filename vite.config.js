@@ -7,8 +7,8 @@ import photoCredits from './vite/photoCredits.js';
 export default defineConfig({
     resolve: {
         alias: {
-            // Kit UI générique (aucune dépendance au jeu) : voir resources/js/ui/README.md.
-            '@ui': fileURLToPath(new URL('./resources/js/ui', import.meta.url)),
+            // Kit UI générique (aucune dépendance au jeu) : voir packages/ui/README.md.
+            '@ui': fileURLToPath(new URL('./packages/ui/src', import.meta.url)),
         },
     },
     plugins: [

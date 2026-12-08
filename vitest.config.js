@@ -7,7 +7,12 @@ import { fileURLToPath } from 'node:url';
 // Config séparée de vite.config.js : le plugin Laravel n'est pas utile ici.
 export default defineConfig({
     plugins: [vue(), photoCredits()],
-    resolve: { alias: { '@': fileURLToPath(new URL('./resources/js', import.meta.url)) } },
+    resolve: {
+        alias: {
+            '@': fileURLToPath(new URL('./resources/js', import.meta.url)),
+            '@ui': fileURLToPath(new URL('./packages/ui/src', import.meta.url)),
+        },
+    },
     test: {
         include: ['tests/js/**/*.test.js'],
         environment: 'node',

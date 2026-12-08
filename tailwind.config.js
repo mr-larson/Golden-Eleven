@@ -1,6 +1,6 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
-import uiPreset from './resources/js/ui/tailwind-preset.js';
+import uiPreset from './packages/ui/src/tailwind-preset.js';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -15,6 +15,8 @@ export default {
         // Le moteur de match construit une partie de son HTML en JS (ui.js, dice.js…) :
         // sans ce chemin, les classes Tailwind écrites là ne seraient pas générées.
         './resources/js/**/*.js',
+        // Le kit UI vit dans son propre package : ses classes doivent aussi être générées.
+        './packages/ui/src/**/*.{vue,js}',
     ],
 
     theme: {
