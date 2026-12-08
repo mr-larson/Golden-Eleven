@@ -1,6 +1,6 @@
 <script setup>
 import NationFlag from '@/Components/NationFlag.vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import { computed } from 'vue';
 
 const props = defineProps({
@@ -105,7 +105,7 @@ function isWinner(match, side) {
         </div>
 
         <!-- Tableau final (bracket) -->
-        <Panel as="div" tone="white" v-if="hasBracket">
+        <Card as="div" tone="white" v-if="hasBracket">
             <div class="text-sm font-bold text-slate-700 mb-3">Phase à élimination directe</div>
             <div class="flex flex-col lg:flex-row items-stretch gap-4">
 
@@ -161,6 +161,6 @@ function isWinner(match, side) {
                     </template>
                 </div>
             </div>
-        </Panel>
+        </Card>
     </div>
 </template>

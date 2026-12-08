@@ -1,9 +1,9 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import PlayerPhoto from '@/Components/PlayerPhoto.vue';
 import PositionBadge from '@/Components/PositionBadge.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 
 // Maquette du Marché des transferts : recruter débite le budget affiché (état local, rien n'est enregistré).
 const props = defineProps({ demo: { type: Object, required: true } });
@@ -14,7 +14,7 @@ const toggle = (p) => { if (signed.has(p.id)) signed.delete(p.id); else if (canA
 </script>
 
 <template>
-    <Panel tone="white" padding="sm">
+    <Card tone="white" padding="sm">
         <div class="flex items-center justify-between">
             <SectionTitle>Marché des transferts</SectionTitle>
             <span class="rounded-full bg-teal-50 px-2.5 py-0.5 text-2xs font-bold text-teal-700">Budget : {{ budget }}</span>
@@ -36,5 +36,5 @@ const toggle = (p) => { if (signed.has(p.id)) signed.delete(p.id); else if (canA
                 </button>
             </li>
         </ul>
-    </Panel>
+    </Card>
 </template>

@@ -1,9 +1,9 @@
 <script setup>
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
 import { resultFor } from '../matchResults.js';
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
+import Card from '@ui/Card.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
 import { computed } from 'vue';
 import { usePlayerUtils } from '../usePlayerUtils.js';
 
@@ -68,7 +68,7 @@ const canPrepare = computed(() => props.myTeamId && Number(props.myTeamId) === N
 </script>
 
 <template>
-    <Panel as="div" class="flex flex-col gap-4">
+    <Card as="div" class="flex flex-col gap-4">
         <div class="flex items-center justify-between">
             <SectionTitle>
                 Avant-match · {{ label }} · {{ isHome ? '🏠 à domicile' : '✈️ à l\'extérieur' }}
@@ -112,5 +112,5 @@ const canPrepare = computed(() => props.myTeamId && Number(props.myTeamId) === N
                 ⚙️ Préparer ma compo
             </ButtonPrimary>
         </div>
-    </Panel>
+    </Card>
 </template>

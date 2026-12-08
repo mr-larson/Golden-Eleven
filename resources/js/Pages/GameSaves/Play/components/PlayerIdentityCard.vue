@@ -3,7 +3,7 @@ import GameBanknote from '@/Components/GameBanknote.vue';
 import { positionLabel } from '@/Enums/positionBadges.js';
 import { usePlayerUtils } from '../usePlayerUtils.js';
 import SecondaryPositions from './SecondaryPositions.vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import PlayerAvatar from '@/Components/PlayerAvatar.vue';
 
 /**
@@ -22,7 +22,7 @@ const { overallOf } = usePlayerUtils();
 </script>
 
 <template>
-    <Panel>
+    <Card>
         <div class="flex items-start gap-4">
             <!-- Photo + overall -->
             <PlayerAvatar :player="player" size="lg" shape="rounded" show-flag white-background>
@@ -61,5 +61,5 @@ const { overallOf } = usePlayerUtils();
                 <slot name="footer" />
             </div>
         </div>
-    </Panel>
+    </Card>
 </template>

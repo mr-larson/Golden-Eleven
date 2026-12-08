@@ -1,5 +1,6 @@
 <script setup>
-import SectionTitle from '@/Components/SectionTitle.vue';
+import Card from '@ui/Card.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import { computed } from 'vue';
 import {
     polygonOf,
@@ -43,7 +44,7 @@ const radarAxes  = computed(() => buildRadarAxes(SIZE));
 </script>
 
 <template>
-    <div class="border border-slate-200 rounded-xl bg-slate-50 p-3 flex flex-col items-center shadow-card">
+    <Card tone="muted" padding="sm" as="div" class="flex flex-col items-center">
         <SectionTitle class="mb-1 self-start">Profil technique</SectionTitle>
         <svg viewBox="0 0 180 180" class="w-40 h-40">
             <polygon class="stroke-slate-400 fill-slate-400/15" v-if="comparePolygon" :points="comparePolygon"
@@ -58,5 +59,5 @@ const radarAxes  = computed(() => buildRadarAxes(SIZE));
             <span class="inline-block w-3 h-0.5 bg-slate-300 mr-1 align-middle"></span>
             {{ compareLabel }}
         </p>
-    </div>
+    </Card>
 </template>

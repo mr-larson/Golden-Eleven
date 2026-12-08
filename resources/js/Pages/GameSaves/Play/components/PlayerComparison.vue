@@ -1,7 +1,7 @@
 <script setup>
 import GameBanknote from '@/Components/GameBanknote.vue';
 import { computed } from 'vue';
-import Modal from '@/Components/Modal.vue';
+import Modal from '@ui/Modal.vue';
 import { positionLabel } from '@/Enums/positionBadges.js';
 import { overallOf, STAT_COLORS, usePlayerUtils } from '../usePlayerUtils.js';
 import { playerStat, positionRating } from '../recruitment.js';

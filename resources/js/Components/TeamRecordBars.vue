@@ -1,4 +1,5 @@
 <script setup>
+import Card from '@ui/Card.vue';
 import { computed } from 'vue';
 
 // Bilan d'une équipe (victoires / nuls / défaites) en barres.
@@ -22,7 +23,7 @@ const bars = computed(() => {
 </script>
 
 <template>
-    <div class="mb-4 border border-slate-200 rounded-xl bg-slate-50 p-3 shadow-card">
+    <Card tone="muted" padding="sm" as="div" class="mb-4">
         <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Bilan</h4>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-1.5">
             <div v-for="stat in bars" :key="stat.key" class="flex items-center gap-2">
@@ -33,5 +34,5 @@ const bars = computed(() => {
                 <span class="w-7 text-right text-[11px] font-bold text-slate-700">{{ stat.value }}</span>
             </div>
         </div>
-    </div>
+    </Card>
 </template>

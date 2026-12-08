@@ -1,7 +1,7 @@
 <script setup>
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 

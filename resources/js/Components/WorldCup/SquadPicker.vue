@@ -2,14 +2,14 @@
 // La convocation utilise les mêmes lignes et fiches que Draft / Transferts.
 // Le parent conserve les ids ; le serveur reste responsable du onze projeté.
 import NationFlag from '@/Components/NationFlag.vue';
-import Panel from '@/Components/Panel.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
+import Card from '@ui/Card.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
 import PlayerAvatar from '@/Components/PlayerAvatar.vue';
 import PositionBadge from '@/Components/PositionBadge.vue';
 import PositionCounts from '@/Components/PositionCounts.vue';
-import Modal from '@/Components/Modal.vue';
-import { fieldClass } from '@/Components/fieldStyles';
+import Modal from '@ui/Modal.vue';
+import { fieldClass } from '@ui/fieldStyles';
 import PitchView from '@/Pages/GameSaves/Play/components/PitchView.vue';
 import RecruitRow from '@/Pages/GameSaves/Play/components/RecruitRow.vue';
 import PlayerIdentityCard from '@/Pages/GameSaves/Play/components/PlayerIdentityCard.vue';
@@ -195,7 +195,7 @@ export function isValidSquad(squad, ids) {
 <template>
     <div class="grid min-w-0 gap-4 lg:grid-cols-12">
         <aside class="min-w-0 space-y-4 lg:col-span-4">
-            <Panel tone="white">
+            <Card tone="white">
                 <div class="flex items-center gap-3">
                     <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-2xl">
                         <NationFlag :flag="squad.flag" :url="squad.flag_url" :name="squad.name" />
@@ -209,13 +209,13 @@ export function isValidSquad(squad, ids) {
                 <p class="mt-3 text-xs text-slate-500">De {{ squad.minPlayers }} à {{ squad.maxPlayers }} joueurs, dont au moins un gardien.</p>
                 <p v-if="!hasKeeper" class="mt-2 text-xs text-rose-600" role="status">Ajoute un gardien à ta sélection.</p>
                 <p v-else-if="isFull" class="mt-2 text-xs text-slate-500" role="status">Effectif complet. Retire un joueur pour en convoquer un autre.</p>
-            </Panel>
+            </Card>
 
             <ButtonSecondary class="lg:hidden" :aria-expanded="showOverview" @click="showOverview = !showOverview">
                 {{ showOverview ? 'Masquer le onze et le banc' : 'Voir le onze et le banc' }}
             </ButtonSecondary>
             <div :class="showOverview ? 'space-y-4' : 'hidden space-y-4 lg:block'">
-            <Panel title="Onze de départ" padding="sm">
+            <Card title="Onze de départ" padding="sm">
                 <template #header-actions>
                     <select :value="formationKey" :class="field" :disabled="disabled"
                             class="max-w-[140px] py-1 pl-2 pr-7" aria-label="Formation de départ" @change="changeFormation">
@@ -233,9 +233,9 @@ export function isValidSquad(squad, ids) {
                     <ButtonSecondary size="sm" @click="showPitch = true">Agrandir le terrain</ButtonSecondary>
                     <ButtonSecondary v-if="lineupError" size="sm" @click="refreshLineup">Réessayer</ButtonSecondary>
                 </div>
-            </Panel>
+            </Card>
 
-            <Panel v-if="lineup && benchPlayers.length" title="Remplaçants" padding="sm">
+            <Card v-if="lineup && benchPlayers.length" title="Remplaçants" padding="sm">
                 <ul class="max-h-64 space-y-1 overflow-y-auto">
                     <li v-for="player in benchPlayers" :key="player.id" class="flex items-center gap-1">
                         <button type="button" class="flex min-w-0 flex-1 items-center gap-2 rounded-lg p-1.5 text-left hover:bg-white"
@@ -251,17 +251,17 @@ export function isValidSquad(squad, ids) {
                         </button>
                     </li>
                 </ul>
-            </Panel>
+            </Card>
             </div>
         </aside>
 
         <section class="min-w-0 lg:col-span-8">
-            <Panel tone="white" padding="sm" class="mb-4">
+            <Card tone="white" padding="sm" class="mb-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span class="font-semibold text-slate-700">Compose ta sélection <span class="ml-2 font-normal text-slate-500">{{ players.length }} joueurs disponibles</span></span>
                     <span class="text-teal-700">Consulte une fiche, compare puis convoque tes joueurs.</span>
                 </div>
-            </Panel>
+            </Card>
             <div class="mb-4 flex flex-wrap items-end gap-2">
                 <label class="min-w-[160px] flex-1 text-xs text-slate-500">Rechercher un joueur
                     <input v-model="search" type="search" placeholder="Nom ou prénom" class="mt-1 block w-full px-3 py-2" :class="field">
@@ -279,7 +279,7 @@ export function isValidSquad(squad, ids) {
                 </label>
             </div>
             <div class="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,7fr)_minmax(0,9fr)]">
-                <Panel tone="white" padding="sm" class="min-w-0 self-start">
+                <Card tone="white" padding="sm" class="min-w-0 self-start">
                     <template #title>Joueurs disponibles · {{ visiblePlayers.length }}</template>
                     <template #header-actions>
                         <label class="flex items-center gap-1.5 text-slate-500">
@@ -303,7 +303,7 @@ export function isValidSquad(squad, ids) {
                         </RecruitRow>
                         <p v-if="!visiblePlayers.length" class="p-4 text-center text-xs text-slate-500">Aucun joueur ne correspond aux filtres.</p>
                     </div>
-                </Panel>
+                </Card>
                 <div ref="detail" class="min-w-0 space-y-3">
                     <template v-if="inspectedPlayer">
                         <PlayerIdentityCard :player="inspectedPlayer" :show-captain-badge="false"
@@ -314,7 +314,7 @@ export function isValidSquad(squad, ids) {
                                 </span>
                             </template>
                         </PlayerIdentityCard>
-                        <Panel tone="white" padding="sm">
+                        <Card tone="white" padding="sm">
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <span class="text-xs" :class="selected.has(inspectedPlayer.id) ? 'font-semibold text-teal-700' : 'text-slate-500'">
                                     {{ selected.has(inspectedPlayer.id) ? (starterIds.has(inspectedPlayer.id) ? '✓ Convoqué · Onze projeté' : '✓ Convoqué') : 'Non convoqué' }}
@@ -322,7 +322,7 @@ export function isValidSquad(squad, ids) {
                                 <ButtonSecondary v-if="selected.has(inspectedPlayer.id)" size="sm" :disabled="disabled" @click="toggle(inspectedPlayer.id)">Retirer de la sélection</ButtonSecondary>
                                 <ButtonPrimary v-else type="button" size="sm" :disabled="disabled || isFull" @click="toggle(inspectedPlayer.id)">{{ isFull ? 'Effectif complet' : 'Convoquer' }}</ButtonPrimary>
                             </div>
-                        </Panel>
+                        </Card>
                         <StatBars :player="inspectedPlayer" highlight-position />
                         <PlayerSpecialMoves :moves="inspectedPlayer.special_moves ?? []" names-only show-empty />
                     </template>

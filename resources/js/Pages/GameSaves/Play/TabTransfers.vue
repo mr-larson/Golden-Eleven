@@ -1,12 +1,12 @@
 <script setup>
 import GameBanknote from '@/Components/GameBanknote.vue';
 import { positionLabel } from '@/Enums/positionBadges.js';
-import { fieldClass } from '@/Components/fieldStyles';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
+import { fieldClass } from '@ui/fieldStyles';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
 import { computed, ref, watch } from 'vue';
 import { usePlayerUtils } from './usePlayerUtils.js';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import PlayerAvatar from '@/Components/PlayerAvatar.vue';
 import RecruitFilterBar from './components/RecruitFilterBar.vue';
 import RecruitRow from './components/RecruitRow.vue';
@@ -161,7 +161,7 @@ const filteredHistory = computed(() =>
             <!-- ============================================ -->
             <!-- Hauteur calée sur la colonne de droite (grand écran), scroll interne -->
             <div class="lg:col-span-5 relative lg:min-h-[520px]">
-            <Panel padding="sm" class="max-h-[690px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto"
+            <Card padding="sm" class="max-h-[690px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto"
                    :title="`Agents libres · ${filteredPlayers.length}`">
 
                 <div v-if="filteredPlayers.length" class="space-y-1">
@@ -179,7 +179,7 @@ const filteredHistory = computed(() =>
                         ? 'Aucun agent libre ne correspond aux filtres'
                         : 'Aucun agent libre disponible' }}
                 </div>
-            </Panel>
+            </Card>
             </div>
 
             <!-- ============================================ -->
@@ -200,7 +200,7 @@ const filteredHistory = computed(() =>
                 </PlayerIdentityCard>
 
                 <!-- Formulaire offre -->
-                <Panel title="💼 Proposer un contrat">
+                <Card title="💼 Proposer un contrat">
                     <template #header-actions>
                         <span class="text-xs normal-case text-slate-500">
                             Budget actuel <strong class="text-teal-700">{{ teamBudget }} <GameBanknote /></strong>
@@ -261,7 +261,7 @@ const filteredHistory = computed(() =>
                             Confirmer l'offre
                         </ButtonPrimary>
                     </div>
-                </Panel>
+                </Card>
 
                 <StatBars :player="selectedPlayer" highlight-position
                           :compare-player="bestTeamPlayerSamePos" :compare-label="bestTeamPlayerSamePos?.lastname" />
@@ -280,7 +280,7 @@ const filteredHistory = computed(() =>
         <!-- ============================================ -->
         <!-- HISTORIQUE TRANSFERTS                         -->
         <!-- ============================================ -->
-        <Panel class="mt-4" title="📋 Historique des transferts">
+        <Card class="mt-4" title="📋 Historique des transferts">
             <template #header-actions>
                 <select :value="historyTeamFilter ?? 'null'"
                         @change="historyTeamFilter = $event.target.value === 'null' ? null : $event.target.value"
@@ -316,7 +316,7 @@ const filteredHistory = computed(() =>
             <div v-else class="text-xs text-slate-500 italic py-3 text-center">
                 Aucun transfert enregistré pour le moment.
             </div>
-        </Panel>
+        </Card>
 
     </div>
 </template>

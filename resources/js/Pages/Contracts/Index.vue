@@ -68,7 +68,7 @@
                     </span>
                 </template>
 
-                <Panel as="div" class="sm:p-6">
+                <Card as="div" class="sm:p-6">
                     <form @submit.prevent="submit" class="space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
@@ -118,33 +118,33 @@
                             </ButtonDanger>
                         </ButtonGroup>
                     </form>
-                </Panel>
+                </Card>
             </EntityEditor>
         </div>
     </AuthenticatedLayout>
 </template>
 
 <script setup>
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import { confirmDialog } from '@/Composables/useDialog.js';
+import { confirmDialog } from '@ui/useDialog.js';
 import { computed, reactive } from 'vue';
 import EditorFilterBar from '@/Components/EditorFilterBar.vue';
 import EditorNationFilter from '@/Components/EditorNationFilter.vue';
 import EditorClubFilter from '@/Components/EditorClubFilter.vue';
 
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 import EntityEditor from '@/Components/EntityEditor.vue';
 import EditorSubNav from '@/Components/EditorSubNav.vue';
 import TeamLogo from '@/Components/TeamLogo.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import InputSelect from '@/Components/InputSelect.vue';
-import InputText from '@/Components/InputText.vue';
-import InputError from '@/Components/InputError.vue';
-import ButtonGroup from '@/Components/ButtonGroup.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import ButtonDanger from '@/Components/ButtonDanger.vue';
+import InputLabel from '@ui/InputLabel.vue';
+import InputSelect from '@ui/InputSelect.vue';
+import InputText from '@ui/InputText.vue';
+import InputError from '@ui/InputError.vue';
+import ButtonGroup from '@ui/ButtonGroup.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import ButtonDanger from '@ui/ButtonDanger.vue';
 import { useEntityEditor, clone } from '@/Composables/useEntityEditor.js';
 
 const props = defineProps({

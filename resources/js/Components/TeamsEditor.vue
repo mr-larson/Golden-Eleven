@@ -51,7 +51,7 @@
                     </Badge>
                 </template>
 
-                <Panel v-if="activePanel !== 'team' && !editor.creating.value" as="div" class="sm:p-6">
+                <Card v-if="activePanel !== 'team' && !editor.creating.value" as="div" class="sm:p-6">
  
                     <div v-if="activePanel === 'players'" class="mb-4">
                         <button type="button" class="rounded-full bg-teal-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-600" @click="addingPlayer = !addingPlayer">
@@ -66,9 +66,9 @@
                         <FreePlayerPicker v-if="activePanel === 'players' && addingPlayer" :team-id="form.id" :players="freePlayers"
                                           :sign-url="adapter.signUrl" :sign-payload="adapter.signPayload" />
                     </div>
-                </Panel>
+                </Card>
 
-                <Panel v-show="activePanel === 'team' || editor.creating.value" as="div" class="sm:p-6">
+                <Card v-show="activePanel === 'team' || editor.creating.value" as="div" class="sm:p-6">
                     <template v-if="!editor.creating.value">
                         <PlayerStatsPreview v-if="eleven" :stats="eleven.stats" :player-id="form.id" />
                         <p v-if="eleven" class="-mt-2 mb-4 text-[11px] text-slate-400">
@@ -101,24 +101,24 @@
                             </ButtonDanger>
                         </ButtonGroup>
                     </form>
-                </Panel>
+                </Card>
             </EntityEditor>
         </div>
     </AuthenticatedLayout>
 </template>
 
 <script setup>
-import Badge from '@/Components/Badge.vue';
-import Panel from '@/Components/Panel.vue';
+import Badge from '@ui/Badge.vue';
+import Card from '@ui/Card.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import { confirmDialog } from '@/Composables/useDialog.js';
+import { confirmDialog } from '@ui/useDialog.js';
 import { computed, reactive, ref, watch } from 'vue';
 import { PLAYER_STATS } from '@/Enums/playerStats.js';
 import EditorFilterBar from '@/Components/EditorFilterBar.vue';
 import EditorNationFilter from '@/Components/EditorNationFilter.vue';
 
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 import EntityEditor from '@/Components/EntityEditor.vue';
 import EditorSubNav from '@/Components/EditorSubNav.vue';
 import PlayerStatsPreview from '@/Components/PlayerStatsPreview.vue';
@@ -126,9 +126,9 @@ import TeamLogo from '@/Components/TeamLogo.vue';
 import FreePlayerPicker from '@/Components/FreePlayerPicker.vue';
 import SelectionRoster from '@/Components/Selection/SelectionRoster.vue';
 import TeamRosterPanel from '@/Components/TeamRosterPanel.vue';
-import ButtonGroup from '@/Components/ButtonGroup.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import ButtonDanger from '@/Components/ButtonDanger.vue';
+import ButtonGroup from '@ui/ButtonGroup.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import ButtonDanger from '@ui/ButtonDanger.vue';
 import GameBanknote from '@/Components/GameBanknote.vue';
 import TeamRecordBars from '@/Components/TeamRecordBars.vue';
 import TeamFormFields from '@/Components/TeamFormFields.vue';

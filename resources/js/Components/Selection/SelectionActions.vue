@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
 
 /**
  * Boutons d'action des écrans de choix (équipe d'une Ligue, nation d'une Coupe) :

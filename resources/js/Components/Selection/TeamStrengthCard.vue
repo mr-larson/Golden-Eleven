@@ -1,8 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useTeamStrength } from '@/Composables/useTeamStrength.js';
-import Panel from '@/Components/Panel.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
+import Card from '@ui/Card.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 
 /**
  * Carte « Forces » d'une équipe : note globale toujours visible, détail des statistiques moyennes
@@ -26,7 +26,7 @@ const signedPct = (v) => `${v > 0 ? '+' : ''}${v.toLocaleString('fr-FR')} %`;
 </script>
 
 <template>
-    <Panel as="div" tone="white">
+    <Card as="div" tone="white">
         <div class="flex items-center justify-between gap-2">
             <SectionTitle>Forces</SectionTitle>
             <button type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-teal-500"
@@ -67,5 +67,5 @@ const signedPct = (v) => `${v > 0 ? '+' : ''}${v.toLocaleString('fr-FR')} %`;
             </div>
             <strong class="text-lg text-violet-600">{{ rating.note }}</strong>
         </div>
-    </Panel>
+    </Card>
 </template>

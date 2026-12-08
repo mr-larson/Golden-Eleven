@@ -1,6 +1,6 @@
 <script setup>
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
+import Card from '@ui/Card.vue';
 import { isGoalkeeper } from '@/utils/playerStats.js';
 import { computed } from 'vue';
 
@@ -46,7 +46,7 @@ const hasNoPerf = computed(() => perfChips.value.every(c => c.val === 0));
 </script>
 
 <template>
-    <Panel as="div">
+    <Card as="div">
         <SectionTitle class="mb-3">Performance saison</SectionTitle>
         <div v-if="perfChips.length" class="flex flex-wrap gap-2">
             <div v-for="chip in perfChips" :key="chip.label"
@@ -64,5 +64,5 @@ const hasNoPerf = computed(() => perfChips.value.every(c => c.val === 0));
         <p v-else-if="hasNoPerf" class="mt-2 text-2xs text-slate-500 italic">
             Aucun match joué pour le moment cette saison.
         </p>
-    </Panel>
+    </Card>
 </template>

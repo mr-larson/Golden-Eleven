@@ -22,7 +22,7 @@
                 ></div>
 
                 <!-- FORM -->
-                <Panel as="div" tone="white" class="basis-full md:basis-2/3 min-h-[500px] mx-0 md:mx-6">
+                <Card as="div" tone="white" class="basis-full md:basis-2/3 min-h-[500px] mx-0 md:mx-6">
                     <form @submit.prevent="submit">
 
                         <PlayerFormFields
@@ -47,22 +47,22 @@
                         </div>
 
                     </form>
-                </Panel>
+                </Card>
             </div>
         </div>
     </AuthenticatedLayout>
 </template>
 
 <script setup>
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import { Head, useForm } from '@inertiajs/vue3'
 
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue'
-import H2 from '@/Components/H2.vue'
+import H2 from '@ui/H2.vue'
 import PlayerFormFields from '@/Components/PlayerFormFields.vue'
 import SpecialMovesEditor from '@/Components/SpecialMovesEditor.vue'
-import ButtonGroup from "@/Components/ButtonGroup.vue";
-import ButtonPrimary from "@/Components/ButtonPrimary.vue";
+import ButtonGroup from "@ui/ButtonGroup.vue";
+import ButtonPrimary from "@ui/ButtonPrimary.vue";
 
 const props = defineProps({
     nationalities: { type: Array, default: () => [] },

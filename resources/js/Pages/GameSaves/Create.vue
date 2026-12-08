@@ -1,22 +1,22 @@
 <script setup>
 import GameBanknote from '@/Components/GameBanknote.vue';
 import UniverseSelector from '@/Components/UniverseSelector.vue';
-import ConfigSection from '@/Components/ConfigSection.vue';
-import ConfigRange from '@/Components/ConfigRange.vue';
+import ConfigSection from '@ui/ConfigSection.vue';
+import ConfigRange from '@ui/ConfigRange.vue';
 import CompetitionTypeCard from '@/Components/CompetitionTypeCard.vue';
 import { COMPETITIONS, isTournamentType } from '@/Pages/GameSaves/competitions.js';
 import { PERIODS, periodAllows, periodLabel, universePreset } from '@/Pages/GameSaves/periods.js';
 import ParticipantCountPicker from '@/Components/ParticipantCountPicker.vue';
-import ConfigToggle from '@/Components/ConfigToggle.vue';
+import ConfigToggle from '@ui/ConfigToggle.vue';
 import { TRAINING_COST_FIELDS as trainingCostFields } from '@/Components/configFields.js';
-import { fieldClass, TEXTAREA_CLASS } from '@/Components/fieldStyles';
+import { fieldClass, TEXTAREA_CLASS } from '@ui/fieldStyles';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref, reactive, computed, watch } from 'vue';
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 import GameRules from '@/Components/GameRules.vue';
-import Modal from '@/Components/Modal.vue';
+import Modal from '@ui/Modal.vue';
 
 const props = defineProps({
     universeOptions: { type: Object, default: () => ({ counts: {}, countries: [] }) },

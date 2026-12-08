@@ -1,18 +1,19 @@
 <script setup>
-import SectionTitle from '@/Components/SectionTitle.vue';
+import Card from '@ui/Card.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import GameBanknote from '@/Components/GameBanknote.vue';
 import UniverseSelector from '@/Components/UniverseSelector.vue';
-import ConfigSection from '@/Components/ConfigSection.vue';
-import ConfigRange from '@/Components/ConfigRange.vue';
-import ConfigToggle from '@/Components/ConfigToggle.vue';
+import ConfigSection from '@ui/ConfigSection.vue';
+import ConfigRange from '@ui/ConfigRange.vue';
+import ConfigToggle from '@ui/ConfigToggle.vue';
 import { TRAINING_COST_FIELDS as trainingCostFields } from '@/Components/configFields.js';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
 import { ref, reactive, computed, watch } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 import GameRules from '@/Components/GameRules.vue';
 import ClubStatusPanel from './components/ClubStatusPanel.vue';
-import { fieldClass } from '@/Components/fieldStyles';
+import { fieldClass } from '@ui/fieldStyles';
 
 const props = defineProps({
     universeOptions: { type: Object, default: () => ({ counts: {}, countries: [] }) },
@@ -167,18 +168,18 @@ function resetDefaults() {
 
                 <!-- Compteurs -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <div class="border border-slate-200 rounded-xl bg-white p-3 flex flex-col items-center gap-1 shadow-card">
+                    <Card tone="white" padding="sm" as="div" class="flex flex-col items-center gap-1">
                         <span class="text-2xl font-black text-slate-700">{{ stats.playersCount ?? '—' }}</span>
                         <SectionTitle as="span">Joueurs</SectionTitle>
-                    </div>
-                    <div class="border border-slate-200 rounded-xl bg-white p-3 flex flex-col items-center gap-1 shadow-card">
+                    </Card>
+                    <Card tone="white" padding="sm" as="div" class="flex flex-col items-center gap-1">
                         <span class="text-2xl font-black text-slate-700">{{ stats.teamsCount ?? '—' }}</span>
                         <SectionTitle as="span">Équipes</SectionTitle>
-                    </div>
-                    <div class="border border-slate-200 rounded-xl bg-white p-3 flex flex-col items-center gap-1 shadow-card">
+                    </Card>
+                    <Card tone="white" padding="sm" as="div" class="flex flex-col items-center gap-1">
                         <span class="text-2xl font-black text-slate-700">{{ stats.activeContractsCount ?? '—' }}</span>
                         <SectionTitle as="span">Contrats actifs</SectionTitle>
-                    </div>
+                    </Card>
                     <button type="button"
                             class="border rounded-xl p-3 flex flex-col items-center gap-1 transition-all"
                             :class="(stats.freePlayersCount ?? 0) > 0

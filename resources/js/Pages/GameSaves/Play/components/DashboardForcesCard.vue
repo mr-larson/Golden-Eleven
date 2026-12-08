@@ -1,7 +1,7 @@
 <script setup>
 // Carte « Forces face à face » du Dashboard : moyennes d'effectif des deux équipes, joueurs adverses à
 // surveiller et descriptions d'équipe. Domaine : Match. Utilisée par Pages/GameSaves/Play/TabDashboard.vue.
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import { computed } from 'vue';
 import { useAnimatedStats } from '@/Composables/useAnimatedStats.js';
 import { contractPlayer, seasonStatsOf } from '../teamRoster.js';

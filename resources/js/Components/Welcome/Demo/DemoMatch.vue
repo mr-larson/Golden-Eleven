@@ -1,8 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import PlayerPhoto from '@/Components/PlayerPhoto.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import MatchReplayPitch from '@/Pages/GameSaves/Play/MatchReplayPitch.vue';
 import { DEFENSE_OPTIONS, GOOD_COUNTER_BONUS, SCRIPTED_ROLLS, fmt, useDuel } from './useDuel.js';
 
@@ -104,14 +104,14 @@ function retry() {
 
 <template>
     <div class="grid gap-3 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <Panel tone="white" padding="sm">
+        <Card tone="white" padding="sm">
             <MatchReplayPitch ref="pitch" :events="events" :controls="false"
                               :home-name="me.name" :away-name="opponent.name" :home-logo="me.logo" :away-logo="opponent.logo"
                               :final-home-score="1" :final-away-score="1"
                               :home-squad="squads.home" :away-squad="squads.away" />
-        </Panel>
+        </Card>
 
-        <Panel tone="white" padding="md" class="flex flex-col">
+        <Card tone="white" padding="md" class="flex flex-col">
             <SectionTitle>L'adversaire attaque</SectionTitle>
             <div class="mt-2 flex items-center gap-3">
                 <PlayerPhoto :src="attacker.photo" :zoomable="false" class="h-12 w-12 rounded-full object-cover object-top ring-2 ring-orange-300" />
@@ -160,7 +160,7 @@ function retry() {
                 <button type="button" class="rounded-full border border-slate-200 px-3 py-1 text-2xs font-semibold text-slate-600 hover:bg-slate-50" @click="retry">↻ Rejouer le duel</button>
                 <button type="button" data-demo="duel-back" class="rounded-full bg-teal-500 px-3 py-1 text-2xs font-bold text-white hover:bg-teal-400" @click="$emit('exit')">Retour au tableau de bord</button>
             </div>
-        </Panel>
+        </Card>
     </div>
 </template>
 

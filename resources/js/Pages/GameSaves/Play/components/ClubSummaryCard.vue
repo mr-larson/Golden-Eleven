@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import { averageTeamStat } from '../teamStats.js';
 import { usePlayerUtils } from '../usePlayerUtils.js';
 
@@ -33,12 +33,12 @@ const rows = computed(() => [
 </script>
 
 <template>
-    <Panel title="Club">
+    <Card title="Club">
         <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-600">
             <div v-for="row in rows" :key="row.label" class="flex justify-between gap-2">
                 <dt>{{ row.label }}</dt>
                 <dd class="font-bold tabular-nums" :class="row.alert ?? 'text-slate-700'">{{ row.value }}</dd>
             </div>
         </dl>
-    </Panel>
+    </Card>
 </template>

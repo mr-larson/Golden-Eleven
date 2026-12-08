@@ -1,11 +1,11 @@
 <script setup>
-import { fieldClass, TEXTAREA_CLASS } from '@/Components/fieldStyles';
+import { fieldClass, TEXTAREA_CLASS } from '@ui/fieldStyles';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import InputError from '@/Components/InputError.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import InputError from '@ui/InputError.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 
 const zipInput = ref(null);
 const selectedZipName = ref('');

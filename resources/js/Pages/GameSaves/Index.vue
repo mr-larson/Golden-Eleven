@@ -2,8 +2,8 @@
 import { formatDateTime } from '@/utils/format.js';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
-import { confirmDialog } from '@/Composables/useDialog.js';
-import H2 from '@/Components/H2.vue';
+import { confirmDialog } from '@ui/useDialog.js';
+import H2 from '@ui/H2.vue';
 import { competitionLabel, isTournamentType } from '@/Pages/GameSaves/competitions.js';
 import { periodLabel as basePeriodLabel } from '@/Pages/GameSaves/periods.js';
 

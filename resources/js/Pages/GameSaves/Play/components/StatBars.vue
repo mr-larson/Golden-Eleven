@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useAnimatedStats } from '@/Composables/useAnimatedStats.js';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import { playerStat } from '../recruitment.js';
 import { STAT_COLORS, usePlayerUtils } from '../usePlayerUtils.js';
 
@@ -66,7 +66,7 @@ const { root, value: animatedValue, width: animatedWidth } = useAnimatedStats(
 </script>
 
 <template>
-    <Panel ref="root" padding="sm" title="Statistiques">
+    <Card ref="root" padding="sm" title="Statistiques">
         <div class="space-y-1.5" aria-live="off">
             <div v-for="stat in stats" :key="stat.key" class="flex items-center gap-2 text-xs">
                 <span class="w-16 shrink-0 text-[11px]" :class="keyStats.includes(stat.key) ? 'font-bold text-teal-700' : 'text-slate-500'">{{ stat.label }}</span>
@@ -90,5 +90,5 @@ const { root, value: animatedValue, width: animatedWidth } = useAnimatedStats(
         <p v-if="comparePlayer && compareLabel" class="text-3xs text-slate-400 mt-2">
             Comparé à {{ compareLabel }}
         </p>
-    </Panel>
+    </Card>
 </template>

@@ -1,10 +1,10 @@
 <script setup>
 import { computed, ref } from 'vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import PlayerPhoto from '@/Components/PlayerPhoto.vue';
 import PositionBadge from '@/Components/PositionBadge.vue';
 import StaminaBar from '@/Components/StaminaBar.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 
 // Maquette de « Mon équipe » : liste du onze à gauche, fiche du joueur sélectionné à droite.
 const props = defineProps({ demo: { type: Object, required: true } });
@@ -19,7 +19,7 @@ const bars = computed(() => [
 
 <template>
     <div class="grid gap-3 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <Panel tone="white" padding="sm">
+        <Card tone="white" padding="sm">
             <SectionTitle>Effectif</SectionTitle>
             <ul class="mt-2 divide-y divide-slate-100">
                 <li v-for="(p, i) in demo.squad" :key="p.id">
@@ -32,9 +32,9 @@ const bars = computed(() => [
                     </button>
                 </li>
             </ul>
-        </Panel>
+        </Card>
 
-        <Panel tone="white" padding="md" class="self-start">
+        <Card tone="white" padding="md" class="self-start">
             <div class="flex items-center gap-3">
                 <PlayerPhoto :src="selected.photo" :zoomable="false" class="h-16 w-16 rounded-xl object-cover object-top" />
                 <div>
@@ -54,6 +54,6 @@ const bars = computed(() => [
                     <span class="w-6 text-right font-bold text-slate-700">{{ selected.stamina }}</span>
                 </li>
             </ul>
-        </Panel>
+        </Card>
     </div>
 </template>

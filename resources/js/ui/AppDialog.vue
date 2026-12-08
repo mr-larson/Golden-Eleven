@@ -1,8 +1,8 @@
 <script setup>
-import Modal from '@/Components/Modal.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
-import { dialogState, closeDialog } from '@/Composables/useDialog.js';
+import Modal from './Modal.vue';
+import ButtonPrimary from './ButtonPrimary.vue';
+import ButtonSecondary from './ButtonSecondary.vue';
+import { dialogState, closeDialog } from './useDialog.js';
 </script>
 
 <template>

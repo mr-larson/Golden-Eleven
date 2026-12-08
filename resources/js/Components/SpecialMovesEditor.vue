@@ -1,9 +1,9 @@
 <script setup>
-import { TEXTAREA_CLASS } from '@/Components/fieldStyles';
-import InputLabel from '@/Components/InputLabel.vue';
-import InputText from '@/Components/InputText.vue';
-import InputSelect from '@/Components/InputSelect.vue';
-import FormErrorList from '@/Components/FormErrorList.vue';
+import { TEXTAREA_CLASS } from '@ui/fieldStyles';
+import InputLabel from '@ui/InputLabel.vue';
+import InputText from '@ui/InputText.vue';
+import InputSelect from '@ui/InputSelect.vue';
+import FormErrorList from '@ui/FormErrorList.vue';
 
 // Éditeur des techniques spéciales d'un joueur de partie.
 // v-model = form.special_moves : ajout / suppression émettent un nouveau

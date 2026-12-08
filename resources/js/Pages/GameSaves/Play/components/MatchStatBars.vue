@@ -1,5 +1,5 @@
 <script setup>
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import { useAnimatedStats } from '@/Composables/useAnimatedStats.js';
 
 const props = defineProps({

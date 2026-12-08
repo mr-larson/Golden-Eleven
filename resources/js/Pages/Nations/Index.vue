@@ -64,7 +64,7 @@
                     <Badge v-else>Pas de onze possible</Badge>
                 </template>
 
-                <Panel as="div" class="sm:p-6">
+                <Card as="div" class="sm:p-6">
                     <PlayerStatsPreview v-if="eleven" :stats="eleven.stats" :player-id="form.id" />
                     <p v-if="eleven" class="-mt-2 mb-4 text-[11px] text-slate-400">
                         Moyenne par stat des {{ eleven.size }} titulaires que l'IA aligne (OVR {{ Number(eleven.ovr).toFixed(1) }}).
@@ -106,15 +106,15 @@
                             <ButtonPrimary :disabled="form.processing || !form.id">Mettre à jour</ButtonPrimary>
                         </ButtonGroup>
                     </form>
-                </Panel>
+                </Card>
             </EntityEditor>
         </div>
     </AuthenticatedLayout>
 </template>
 
 <script setup>
-import Badge from '@/Components/Badge.vue';
-import Panel from '@/Components/Panel.vue';
+import Badge from '@ui/Badge.vue';
+import Card from '@ui/Card.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import { computed, reactive } from 'vue';
@@ -122,15 +122,15 @@ import EditorFilterBar from '@/Components/EditorFilterBar.vue';
 import EditorFilterSelect from '@/Components/EditorFilterSelect.vue';
 import { PLAYER_STATS } from '@/Enums/playerStats.js';
 
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 import EntityEditor from '@/Components/EntityEditor.vue';
 import EditorSubNav from '@/Components/EditorSubNav.vue';
-import FormField from '@/Components/FormField.vue';
+import FormField from '@ui/FormField.vue';
 import PlayerStatsPreview from '@/Components/PlayerStatsPreview.vue';
 import NationFlag from '@/Components/NationFlag.vue';
-import ButtonGroup from '@/Components/ButtonGroup.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import { fieldClass, TEXTAREA_CLASS } from '@/Components/fieldStyles';
+import ButtonGroup from '@ui/ButtonGroup.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import { fieldClass, TEXTAREA_CLASS } from '@ui/fieldStyles';
 import { useTeamStyles } from '@/Pages/GameSaves/Play/useTeamStyles.js';
 import { TACTICAL_STYLES, PHILOSOPHIES } from '@/Enums/teamStyle.js';
 import { useEntityEditor, clone } from '@/Composables/useEntityEditor.js';

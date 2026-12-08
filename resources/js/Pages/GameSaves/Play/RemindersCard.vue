@@ -1,5 +1,5 @@
 <script setup>
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 
 // Checklist « Avant le match » (cf. usePreMatchChecklist) : actions de la semaine
 // + état du onze. Un clic mène à l'onglet concerné (et au joueur s'il y en a un).

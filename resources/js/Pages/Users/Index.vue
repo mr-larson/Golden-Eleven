@@ -2,19 +2,19 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, onMounted, ref } from 'vue';
-import H2 from '@/Components/H2.vue';
-import Panel from '@/Components/Panel.vue';
-import Modal from '@/Components/Modal.vue';
+import H2 from '@ui/H2.vue';
+import Card from '@ui/Card.vue';
+import Modal from '@ui/Modal.vue';
 import EntityEditor from '@/Components/EntityEditor.vue';
 import EditorSubNav from '@/Components/EditorSubNav.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import InputText from '@/Components/InputText.vue';
-import InputError from '@/Components/InputError.vue';
-import ButtonGroup from '@/Components/ButtonGroup.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
-import ButtonDanger from '@/Components/ButtonDanger.vue';
-import { confirmDialog } from '@/Composables/useDialog.js';
+import InputLabel from '@ui/InputLabel.vue';
+import InputText from '@ui/InputText.vue';
+import InputError from '@ui/InputError.vue';
+import ButtonGroup from '@ui/ButtonGroup.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
+import ButtonDanger from '@ui/ButtonDanger.vue';
+import { confirmDialog } from '@ui/useDialog.js';
 
 const props = defineProps({ users: { type: Array, required: true } });
 
@@ -144,7 +144,7 @@ async function deleteSave(s) {
 
                 <template v-if="selected">
                     <!-- Fiche utilisateur -->
-                    <Panel v-if="activeTab === 'user'" as="div" class="sm:p-6">
+                    <Card v-if="activeTab === 'user'" as="div" class="sm:p-6">
                         <form @submit.prevent="submit" class="space-y-4">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
@@ -177,10 +177,10 @@ async function deleteSave(s) {
                                 </ButtonDanger>
                             </ButtonGroup>
                         </form>
-                    </Panel>
+                    </Card>
 
                     <!-- Parties de l'utilisateur -->
-                    <Panel v-else as="div" class="sm:p-6">
+                    <Card v-else as="div" class="sm:p-6">
                         <ul v-if="selected.game_saves.length" class="divide-y divide-slate-100">
                             <li v-for="s in selected.game_saves" :key="s.id" class="flex items-center gap-3 py-2.5">
                                 <div class="min-w-0 flex-1">
@@ -194,7 +194,7 @@ async function deleteSave(s) {
                             </li>
                         </ul>
                         <p v-else class="text-sm text-slate-400 italic">Aucune partie.</p>
-                    </Panel>
+                    </Card>
                 </template>
             </EntityEditor>
         </div>

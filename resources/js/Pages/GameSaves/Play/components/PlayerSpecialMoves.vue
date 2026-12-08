@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
-import Modal from '@/Components/Modal.vue';
-import Panel from '@/Components/Panel.vue';
+import Modal from '@ui/Modal.vue';
+import Card from '@ui/Card.vue';
 import { PLAYER_STATS } from '@/Enums/playerStats';
 
 defineProps({
@@ -20,7 +20,7 @@ const actionLabels = {
 </script>
 
 <template>
-    <Panel v-if="moves.length || showEmpty" padding="sm" title="✨ Techniques spéciales">
+    <Card v-if="moves.length || showEmpty" padding="sm" title="✨ Techniques spéciales">
         <ul v-if="moves.length" class="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <li v-for="(move, index) in moves" :key="move.key || index" class="min-w-0">
                 <button v-if="namesOnly" type="button" aria-haspopup="dialog"
@@ -57,5 +57,5 @@ const actionLabels = {
                 <p v-if="selectedMove.description" class="text-sm text-slate-600">{{ selectedMove.description }}</p>
             </template>
         </Modal>
-    </Panel>
+    </Card>
 </template>

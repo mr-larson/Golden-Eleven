@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
-import ContentTransition from '@/Components/ContentTransition.vue';
+import ContentTransition from '@ui/ContentTransition.vue';
 
 const page = usePage();
 // Les filtres, la pagination et les ancres ne rejouent pas le fondu.

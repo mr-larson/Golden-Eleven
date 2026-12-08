@@ -1,6 +1,6 @@
 <script setup>
 import GameBanknote from '@/Components/GameBanknote.vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import { computed } from 'vue';
 import MandatePillars from '@/Pages/GameSaves/Play/MandatePillars.vue';
 import { livePillarRows } from '@/Pages/GameSaves/Play/mandatePillars';
@@ -118,7 +118,7 @@ const verdictOutcomeLabel = (o) => ({
         </div>
 
         <!-- Dernier verdict -->
-        <Panel as="div" tone="white" v-if="lastVerdict">
+        <Card as="div" tone="white" v-if="lastVerdict">
             <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Dernier verdict (saison {{ lastVerdict.season }})</h4>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
                 <span>Classé <strong>{{ lastVerdict.rank }}<sup>e</sup></strong> (objectif top {{ lastVerdict.target_rank }})</span>
@@ -130,10 +130,10 @@ const verdictOutcomeLabel = (o) => ({
                 </span>
                 <span class="font-semibold">{{ verdictOutcomeLabel(lastVerdict.outcome) }}</span>
             </div>
-        </Panel>
+        </Card>
 
         <!-- Historique des saisons -->
-        <Panel as="div" tone="white" v-if="careerHistory.length">
+        <Card as="div" tone="white" v-if="careerHistory.length">
             <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Historique des saisons</h4>
             <table class="w-full text-xs">
                 <thead class="border-b border-slate-200 text-2xs font-bold uppercase tracking-wider text-slate-400">
@@ -158,10 +158,10 @@ const verdictOutcomeLabel = (o) => ({
                 </tr>
                 </tbody>
             </table>
-        </Panel>
+        </Card>
 
         <!-- ====== LES PAGES DU JEU ====== -->
-        <Panel as="div" tone="white">
+        <Card as="div" tone="white">
             <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Les pages du jeu</h4>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 <div v-for="p in PAGES" :key="p.title" class="flex gap-2.5">
@@ -172,10 +172,10 @@ const verdictOutcomeLabel = (o) => ({
                     </div>
                 </div>
             </div>
-        </Panel>
+        </Card>
 
         <!-- ====== LA DRAFT ====== -->
-        <Panel as="div" tone="white">
+        <Card as="div" tone="white">
             <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">🎯 La draft</h4>
             <p class="text-xs text-slate-600 mb-2">
                 En début de partie (et à chaque intersaison), les équipes se constituent en piochant à tour de rôle dans le pool de joueurs libres.
@@ -188,10 +188,10 @@ const verdictOutcomeLabel = (o) => ({
                 <li>Clique sur le nom d'un joueur pour voir sa fiche complète (stats, radar). Les stats clés de son poste sont surlignées.</li>
                 <li>L'IA pioche selon ses besoins de poste, son style et sa philosophie de gestion.</li>
             </ul>
-        </Panel>
+        </Card>
 
         <!-- ====== LES MATCHS ====== -->
-        <Panel as="div" tone="white">
+        <Card as="div" tone="white">
             <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">⚽ Les matchs</h4>
             <p class="text-xs text-slate-600 mb-2">
                 Les matchs se jouent en <strong>tours</strong> : à chaque action (duel, tir, arrêt…), les stats des joueurs concernés s'affrontent, modulées par le hasard, le moral et les cartes.
@@ -204,10 +204,10 @@ const verdictOutcomeLabel = (o) => ({
                 <li><strong>Cartes « remontada »</strong> : plus tu es bas au classement, plus la boutique te propose des cartes puissantes. Certaines sont réservées aux 3 derniers ou à la moitié basse, et des malus visent l'équipe classée juste devant toi ou le leader. Les 3 derniers reçoivent en plus une <strong>carte gratuite</strong> chaque semaine.</li>
                 <li>Le résultat fait évoluer le classement, le moral des joueurs et la confiance de la direction.</li>
             </ul>
-        </Panel>
+        </Card>
 
         <!-- ====== OBJECTIFS DE CARRIÈRE (règles) ====== -->
-        <Panel as="div" tone="white" class="flex flex-col gap-3">
+        <Card as="div" tone="white" class="flex flex-col gap-3">
             <div>
                 <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">🎖️ Objectifs de carrière</h4>
                 <p class="text-xs text-slate-600">
@@ -238,10 +238,10 @@ const verdictOutcomeLabel = (o) => ({
                 <li><strong>Titre de champion</strong> : bonus de confiance, mais il n'est plus requis pour gagner la carrière.</li>
             </ul>
             <p class="text-2xs text-slate-400">💡 Les clubs IA paient aussi leurs entraînements : un club fauché s'entraîne moins.</p>
-        </Panel>
+        </Card>
 
         <!-- Barème par difficulté -->
-        <Panel as="div" tone="white">
+        <Card as="div" tone="white">
             <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Niveaux de difficulté</h4>
             <table class="w-full text-xs">
                 <thead class="border-b border-slate-200 text-2xs font-bold uppercase tracking-wider text-slate-400">
@@ -275,6 +275,6 @@ const verdictOutcomeLabel = (o) => ({
             <p class="text-2xs text-slate-400 mt-2">En mode « Bac à sable », aucun objectif n'est suivi : les saisons s'enchaînent librement (budget de départ 2500 <GameBanknote />, revenus pleins).</p>
             <p class="text-2xs text-slate-400">🎲 Défis de saison : chaque équipe (IA comprise) tire 5 objectifs par saison, un par famille (résultats, attaque & défense, vestiaire, gestion, exploits) — 2 faciles (1 pt, 150 <GameBanknote />), 2 moyens (2 pts, 300 <GameBanknote />), 1 difficile (3 pts, 500 <GameBanknote />). Seuils adaptés à la force de l'effectif. Ton club n'a pas de défi de classement, de moral ou de budget : ce sont déjà des piliers de ton mandat. Sans effet sur le championnat : un classement des défis est publié en fin de saison.</p>
             <p class="text-2xs text-slate-400">💰 Budget de départ et revenu de base réduits ne concernent que ton club : les clubs IA partent avec le budget réglé à la création (2500 <GameBanknote /> par défaut) et 500 <GameBanknote />/sem. Ces valeurs de départ se règlent à la création de la partie.</p>
-        </Panel>
+        </Card>
     </div>
 </template>

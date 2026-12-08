@@ -2,7 +2,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 
 const isAdmin = computed(() => !!usePage().props.auth?.user?.is_admin);
 

@@ -3,7 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head } from '@inertiajs/vue3';
 
 //Component
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 
 </script>
 

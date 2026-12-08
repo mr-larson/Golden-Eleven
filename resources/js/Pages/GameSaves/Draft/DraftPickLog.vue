@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import PositionBadge from '@/Components/PositionBadge.vue';
 
 // Les cinq derniers picks, du plus récent au plus ancien.
@@ -13,7 +13,7 @@ const recent = computed(() => props.picks.slice(-5).reverse());
 </script>
 
 <template>
-    <Panel padding="sm" title="Derniers picks">
+    <Card padding="sm" title="Derniers picks">
         <div v-if="recent.length" class="space-y-1">
             <div v-for="(pick, i) in recent" :key="i"
                  class="flex items-center gap-2 text-[11px] px-2 py-1 rounded"
@@ -24,5 +24,5 @@ const recent = computed(() => props.picks.slice(-5).reverse());
             </div>
         </div>
         <p v-else class="text-2xs text-slate-500 italic">Aucun pick encore</p>
-    </Panel>
+    </Card>
 </template>

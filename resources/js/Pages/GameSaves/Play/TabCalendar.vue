@@ -1,19 +1,19 @@
 <script setup>
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import PixelLoader from '@/Components/PixelLoader.vue';
-import TabBar from '@/Components/TabBar.vue';
-import { fieldClass } from '@/Components/fieldStyles';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
+import TabBar from '@ui/TabBar.vue';
+import { fieldClass } from '@ui/fieldStyles';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
 import { computed, ref, watch, nextTick } from 'vue';
 import axios from 'axios';
 import { FORM_STYLE, playedResultFor, roundShort, roundTitle } from './matchResults.js';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import PlayerAvatar from '@/Components/PlayerAvatar.vue';
 import TeamLogo from '@/Components/TeamLogo.vue';
 import { usePlayerUtils } from './usePlayerUtils.js';
 import MatchPreview from './components/MatchPreview.vue';
-import Modal from '@/Components/Modal.vue';
+import Modal from '@ui/Modal.vue';
 import PlayerDetailContent from './components/PlayerDetailContent.vue';
 
 /**
@@ -185,7 +185,7 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
             <!-- ============================================ -->
             <!-- CALENDRIER                                    -->
             <!-- ============================================ -->
-            <Panel as="div" class="lg:col-span-5 lg:min-h-0 lg:flex-col"
+            <Card as="div" class="lg:col-span-5 lg:min-h-0 lg:flex-col"
                  :class="previewMatch ? 'hidden lg:flex' : 'lg:flex'">
                 <!-- Équipe affichée : liste déroulante (remplace les 15 puces) -->
                 <div class="flex items-center gap-2 mb-3">
@@ -269,7 +269,7 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                         </div>
                     </div>
                 </div>
-            </Panel>
+            </Card>
 
             <!-- ============================================ -->
             <!-- DROITE : avant-match ou journée               -->
@@ -291,7 +291,7 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                 </template>
 
                 <!-- Journée -->
-                <Panel v-else>
+                <Card v-else>
                     <div class="flex items-center justify-between gap-2 mb-3">
                         <button type="button" :disabled="journeeWeek <= 1" @click="journeeWeek--"
                                 class="px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40">◀</button>
@@ -340,10 +340,10 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                     <p v-if="journeeMatches.length && journeeRest.length && !journeeMatches.some(m => m.round)" class="mt-3 text-[11px] text-slate-400">
                         Au repos : {{ journeeRest.map(t => t.name).join(', ') }}
                     </p>
-                </Panel>
+                </Card>
 
                 <!-- Classements de la journée -->
-                <Panel v-if="!preview && journeeMatches.some(m => m.status === 'played')"
+                <Card v-if="!preview && journeeMatches.some(m => m.status === 'played')"
                        :title="`Classements de la semaine ${journeeWeek}`">
                     <div class="mb-3">
                         <TabBar v-model="leaderTab" :tabs="LEADER_TABS" size="sm" icons-only stretch surface="muted" label="Classements de la semaine" />
@@ -387,7 +387,7 @@ watch(() => [props.calendarTeam?.id, props.currentWeek], async () => {
                     <p v-else class="text-xs text-slate-500 italic text-center py-6">
                         {{ leaderTab === 'fouls' ? 'Aucun carton ni blessure cette semaine.' : 'Personne dans cette catégorie cette semaine.' }}
                     </p>
-                </Panel>
+                </Card>
             </div>
         </div>
 

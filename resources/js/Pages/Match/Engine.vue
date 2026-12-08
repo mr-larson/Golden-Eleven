@@ -371,7 +371,7 @@
 
 <script setup>
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
-import { fieldClass } from '@/Components/fieldStyles';
+import { fieldClass } from '@ui/fieldStyles';
 // ==========================
 //  Imports Vue / Inertia
 // ==========================
@@ -379,7 +379,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import LoadingOverlay from '@/Components/LoadingOverlay.vue';
 import PreMatchModal from './PreMatchModal.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
-import { confirmDialog } from '@/Composables/useDialog.js';
+import { confirmDialog } from '@ui/useDialog.js';
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue';
 import { FORMATIONS, DEFAULT_FORMATION } from './engine/formations.js';
 

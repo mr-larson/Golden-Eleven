@@ -1,6 +1,6 @@
 <script setup>
-import Panel from '@/Components/Panel.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
+import Card from '@ui/Card.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 
 /**
  * Récap « Managers humains » des écrans de choix (équipes d'une Ligue, nations d'une Coupe) :
@@ -20,7 +20,7 @@ defineEmits(['remove']);
 </script>
 
 <template>
-    <Panel as="div" tone="white">
+    <Card as="div" tone="white">
         <SectionTitle class="mb-2">Managers humains — {{ managers.length }}</SectionTitle>
 
         <div v-if="managers.length" class="space-y-1.5 mb-3">
@@ -36,5 +36,5 @@ defineEmits(['remove']);
         <p v-else class="text-xs text-slate-500 italic mb-3">{{ emptyText }}</p>
 
         <slot />
-    </Panel>
+    </Card>
 </template>

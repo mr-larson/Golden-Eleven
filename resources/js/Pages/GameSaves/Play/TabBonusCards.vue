@@ -1,13 +1,13 @@
 <script setup>
 import { usePlayerStatus } from './usePlayerStatus.js';
-import Badge from '@/Components/Badge.vue';
+import Badge from '@ui/Badge.vue';
 import GameBanknote from '@/Components/GameBanknote.vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import { positionLabel } from '@/Enums/positionBadges.js';
-import Modal from '@/Components/Modal.vue';
-import TabBar from '@/Components/TabBar.vue';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
+import Modal from '@ui/Modal.vue';
+import TabBar from '@ui/TabBar.vue';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
 import { ref, computed } from 'vue';
 
 const { isPlayerInjured } = usePlayerStatus();
@@ -430,7 +430,7 @@ const canConfirm = computed(() => {
         <div v-if="activeTab === 'inventory'" class="flex flex-col gap-4">
 
             <!-- Cartes disponibles -->
-            <Panel as="div">
+            <Card as="div">
                 <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
                     ✅ Disponibles ({{ availableCards.length }})
                 </h4>
@@ -493,10 +493,10 @@ const canConfirm = computed(() => {
                 <p v-else class="text-xs text-slate-500 italic text-center py-4">
                     Aucune carte disponible. Achetez des cartes dans la boutique !
                 </p>
-            </Panel>
+            </Card>
 
             <!-- Cartes utilisées -->
-            <Panel as="div" v-if="usedCards.length">
+            <Card as="div" v-if="usedCards.length">
                 <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
                     ✓ Utilisées ({{ usedCards.length }})
                 </h4>
@@ -510,7 +510,7 @@ const canConfirm = computed(() => {
                         </div>
                     </div>
                 </div>
-            </Panel>
+            </Card>
         </div>
 
         <!-- ================================================ -->

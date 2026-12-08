@@ -2,8 +2,8 @@
 // Dashboard — pilotage de l'effectif : vestiaire (moral/relations), contrats
 // qui arrivent à échéance, meilleurs joueurs de la saison. Un clic sur un
 // joueur ouvre sa fiche dans Mon équipe.
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
+import Card from '@ui/Card.vue';
 import { seasonStatsOf } from '../teamRoster.js';
 import { computed } from 'vue';
 import { usePlayerUtils } from '../usePlayerUtils.js';
@@ -71,7 +71,7 @@ const ROW = 'w-full flex items-center justify-between gap-2 px-2 py-1 rounded-lg
 <template>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <!-- Vestiaire -->
-        <Panel as="div">
+        <Card as="div">
             <div class="flex items-center justify-between mb-2">
                 <SectionTitle>Vestiaire</SectionTitle>
                 <span class="text-xs font-bold" :class="moraleState(averageMorale).text"
@@ -90,10 +90,10 @@ const ROW = 'w-full flex items-center justify-between gap-2 px-2 py-1 rounded-lg
                 </span>
             </div>
             <p v-else class="text-xs text-emerald-600">✓ Aucun joueur mécontent ni en froid avec toi</p>
-        </Panel>
+        </Card>
 
         <!-- Contrats -->
-        <Panel as="div">
+        <Card as="div">
             <div class="flex items-center justify-between mb-2">
                 <SectionTitle>Contrats</SectionTitle>
                 <span class="text-2xs text-slate-400">d'ici la semaine {{ week + CONTRACT_WINDOW }}</span>
@@ -112,10 +112,10 @@ const ROW = 'w-full flex items-center justify-between gap-2 px-2 py-1 rounded-lg
                 </span>
             </div>
             <p v-else class="text-xs text-emerald-600">✓ Aucun contrat n'arrive à échéance</p>
-        </Panel>
+        </Card>
 
         <!-- Meilleurs joueurs -->
-        <Panel as="div">
+        <Card as="div">
             <SectionTitle class="mb-2">Meilleurs joueurs</SectionTitle>
             <div v-if="topScorers.length || topDuelists.length" class="grid grid-cols-2 gap-3">
                 <div v-for="col in [
@@ -133,6 +133,6 @@ const ROW = 'w-full flex items-center justify-between gap-2 px-2 py-1 rounded-lg
                 </div>
             </div>
             <p v-else class="text-xs text-slate-500 italic">Pas encore de match joué cette saison</p>
-        </Panel>
+        </Card>
     </div>
 </template>

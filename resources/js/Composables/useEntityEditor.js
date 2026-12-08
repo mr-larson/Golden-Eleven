@@ -1,5 +1,5 @@
 import { onMounted, ref } from 'vue';
-import { confirmDialog } from '@/Composables/useDialog.js';
+import { confirmDialog } from '@ui/useDialog.js';
 
 // Copie profonde : le formulaire ne doit jamais modifier les props (sinon une
 // saisie non enregistrée réapparaît comme sauvegardée en revenant sur l'élément).

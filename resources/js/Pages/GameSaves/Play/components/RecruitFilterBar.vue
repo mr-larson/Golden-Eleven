@@ -1,5 +1,5 @@
 <script setup>
-import { fieldClass } from '@/Components/fieldStyles';
+import { fieldClass } from '@ui/fieldStyles';
 import { recruitmentSorts } from '../recruitment.js';
 
 /** Barre de filtres du recrutement (Draft, Transferts). À brancher sur useRecruitFilters. */

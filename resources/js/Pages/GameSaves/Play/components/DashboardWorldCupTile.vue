@@ -1,7 +1,7 @@
 <script setup>
 // Tuile « Poule » du Dashboard en Coupe Nation : position dans la poule, étape du tournoi et parcours
 // (qualifié, éliminé, finaliste…). Domaine : Coupe Nation. Utilisée par Pages/GameSaves/Play/TabDashboard.vue.
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import { computed } from 'vue';
 import { outcomeOf, stageLabel, standingOf } from '../worldCup.js';
 

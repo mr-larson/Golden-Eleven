@@ -1,8 +1,8 @@
 <script setup>
 // Dashboard — trajectoire de la saison (position semaine par semaine, écart avec
 // l'objectif du mandat) et projection budgétaire.
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
+import Card from '@ui/Card.vue';
 import Money from '@/Components/Money.vue';
 import { computed, ref } from 'vue';
 import { useSeasonTrajectory } from '../useSeasonTrajectory.js';
@@ -73,7 +73,7 @@ const weeklyTrainingCost = computed(() => props.trainingCost * props.maxTraining
 <template>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <!-- Trajectoire -->
-        <Panel as="div" v-if="!isTournament" class="md:col-span-2">
+        <Card as="div" v-if="!isTournament" class="md:col-span-2">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <SectionTitle>Trajectoire</SectionTitle>
                 <div v-if="objective" class="flex flex-wrap items-center gap-2 text-[11px]">
@@ -142,10 +142,10 @@ const weeklyTrainingCost = computed(() => props.trainingCost * props.maxTraining
                 <span>S{{ points.at(-1).week }} · {{ points.at(-1).position }}e</span>
             </div>
             <p v-else class="text-xs text-slate-500 italic">La courbe apparaîtra après le premier match.</p>
-        </Panel>
+        </Card>
 
         <!-- Finances -->
-        <Panel as="div" id="dashboard-finances" class="scroll-mt-4" :class="isTournament ? 'md:col-span-3' : ''">
+        <Card as="div" id="dashboard-finances" class="scroll-mt-4" :class="isTournament ? 'md:col-span-3' : ''">
             <SectionTitle class="mb-2">Finances</SectionTitle>
             <div class="space-y-1.5 text-xs text-slate-600">
                 <div class="flex justify-between"><span>Budget</span><span class="font-black text-slate-700 tabular-nums"><Money :amount="budget" /></span></div>
@@ -174,6 +174,6 @@ const weeklyTrainingCost = computed(() => props.trainingCost * props.maxTraining
                     </p>
                 </div>
             </div>
-        </Panel>
+        </Card>
     </div>
 </template>

@@ -1,16 +1,16 @@
 <script setup>
+import Card from '@ui/Card.vue';
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
 import { roundShort, roundTitle } from './matchResults.js';
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import { formatDecimal } from '@/utils/format.js';
 import { isGoalkeeper } from '@/utils/playerStats.js';
 import { contractPlayer, playersOf } from '@/Pages/GameSaves/Play/teamRoster.js';
-import Modal from '@/Components/Modal.vue';
+import Modal from '@ui/Modal.vue';
 import PlayerDetailContent from './components/PlayerDetailContent.vue';
 import PixelLoader from '@/Components/PixelLoader.vue';
-import TabBar from '@/Components/TabBar.vue';
-import { fieldClass } from '@/Components/fieldStyles';
+import TabBar from '@ui/TabBar.vue';
+import { fieldClass } from '@ui/fieldStyles';
 import { computed, ref, watch } from 'vue';
 import { usePlayerUtils } from './usePlayerUtils.js';
 import MatchReplayPitch from './MatchReplayPitch.vue';
@@ -497,7 +497,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
     <div class="flex-1 flex flex-col gap-4 overflow-y-auto min-h-0 pr-1 [&>*]:shrink-0">
 
         <!-- Navigation : équipe suivie, match précédent / suivant, accès direct -->
-        <div v-if="calendarTeam" class="border border-slate-200 rounded-xl bg-slate-50 p-3 flex flex-wrap items-center gap-2 shadow-card">
+        <Card tone="muted" padding="sm" as="div" v-if="calendarTeam" class="flex flex-wrap items-center gap-2">
             <div class="w-8 h-8 rounded-lg overflow-hidden bg-white border border-slate-200 shrink-0">
                 <TeamLogoImage v-if="teamLogoUrl(calendarTeam)" :src="teamLogoUrl(calendarTeam)" class="w-full h-full" alt=""/>
             </div>
@@ -523,7 +523,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                         class="px-3 py-1.5 rounded-lg text-sm font-bold border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
                         title="Match suivant">▶</button>
             </div>
-        </div>
+        </Card>
 
         <div v-if="selectedCalendarMatch && selectedCalendarMatchStats" class="flex flex-col gap-3">
             <!-- Résumé et navigation forment un seul en-tête. -->
@@ -610,7 +610,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
             </div>
 
             <!-- La relecture est montée uniquement dans son onglet pour arrêter la lecture à sa fermeture. -->
-            <Panel v-if="detailTab === 'replay'" :key="selectedCalendarMatch.id" aria-label="Relecture du match">
+            <Card v-if="detailTab === 'replay'" :key="selectedCalendarMatch.id" aria-label="Relecture du match">
     <!-- Replay visuel basé sur le déroulé action par action (engine.js / MatchSimulator) -->
     <MatchReplayPitch
         v-if="selectedCalendarEvents.length"
@@ -708,7 +708,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
             <div><div class="font-black text-slate-700">{{ selectedCalendarMatchStats?.teams?.away?.duelsWon ?? 0 }}</div><div>D+</div></div>
         </div>
     </div>
-            </Panel>
+            </Card>
 
             <!-- Feuille de match -->
             <MatchSheet v-show="detailTab === 'sheet'"
@@ -732,7 +732,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
 
             <!-- Joueurs -->
             <div v-show="detailTab === 'players'">
-        <Panel as="div">
+        <Card as="div">
                 <div class="flex items-center justify-between mb-3">
                     <SectionTitle>
                         Joueurs — {{ statsTeamName }}
@@ -755,7 +755,7 @@ const awayTeamEvents = computed(() => replayEvents.value.filter(e => e.teamSide 
                                    :starters="selectedCalendarMatchStats?.starters?.[selectedStatsTeam] ?? null"
                                    :playtime="selectedCalendarMatchStats?.playtime ?? null"
                                    :motmId="manOfTheMatch?.pid ?? null" />
-            </Panel>
+            </Card>
             </div>
 
             <!-- ============================================ -->

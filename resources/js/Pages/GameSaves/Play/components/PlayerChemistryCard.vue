@@ -1,8 +1,8 @@
 <script setup>
-import Badge from '@/Components/Badge.vue';
+import Badge from '@ui/Badge.vue';
 import { useForm } from '@inertiajs/vue3';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
-import Panel from '@/Components/Panel.vue';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
+import Card from '@ui/Card.vue';
 
 const props = defineProps({
     gameSaveId: { type: Number, required: true },
@@ -20,7 +20,7 @@ function propose(partnerId) {
 </script>
 
 <template>
-    <Panel title="Alchimie" class="space-y-3">
+    <Card title="Alchimie" class="space-y-3">
         <p v-if="!relations.length" class="text-xs text-slate-500">
             Joue plusieurs matchs avec un coéquipier sur la même ligne ou une ligne voisine pour développer leurs automatismes.
         </p>
@@ -55,5 +55,5 @@ function propose(partnerId) {
             </li>
         </ul>
         <p v-if="form.errors.chemistry" role="alert" class="text-xs text-rose-600">{{ form.errors.chemistry }}</p>
-    </Panel>
+    </Card>
 </template>

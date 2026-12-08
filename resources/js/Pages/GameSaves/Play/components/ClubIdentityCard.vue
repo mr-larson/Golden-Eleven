@@ -1,6 +1,6 @@
 <script setup>
 import GameBanknote from '@/Components/GameBanknote.vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import TeamLogo from '@/Components/TeamLogo.vue';
 import TeamStyleBadges from '@/Pages/GameSaves/Play/components/TeamStyleBadges.vue';
 
@@ -15,7 +15,7 @@ defineProps({
 </script>
 
 <template>
-    <Panel class="flex items-center gap-4">
+    <Card class="flex items-center gap-4">
         <TeamLogo :team="team" size="2xl" shape="rounded" fallback="stadium" />
         <!-- Texte -->
         <div class="min-w-0 flex flex-col gap-1">
@@ -31,5 +31,5 @@ defineProps({
             </p>
             <TeamStyleBadges :team="team" size="sm" />
         </div>
-    </Panel>
+    </Card>
 </template>

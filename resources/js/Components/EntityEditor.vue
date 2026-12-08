@@ -1,7 +1,10 @@
 <script setup>
-import Badge from '@/Components/Badge.vue';
-import TabBar from '@/Components/TabBar.vue';
-import { fieldClass } from '@/Components/fieldStyles';
+import Card from '@ui/Card.vue';
+import Badge from '@ui/Badge.vue';
+import TabBar from '@ui/TabBar.vue';
+import ScrollPane from '@ui/ScrollPane.vue';
+import SplitLayout from '@ui/SplitLayout.vue';
+import { fieldClass } from '@ui/fieldStyles';
 import { computed, ref } from 'vue';
 
 // Écran d'édition commun (joueurs / équipes, en partie ou en base) :
@@ -39,9 +42,9 @@ const isSelected = (item) => !props.creating && props.selectedId === item.id;
 </script>
 
 <template>
-    <div class="flex flex-col lg:flex-row gap-2 lg:h-[calc(100vh-11rem)] lg:min-h-[480px]">
+    <SplitLayout>
         <!-- LISTE -->
-        <div class="lg:w-72 shrink-0 border border-slate-200 rounded-xl bg-slate-50 p-3 flex flex-col gap-3 max-h-[60vh] lg:max-h-none lg:h-full shadow-card">
+        <Card tone="muted" padding="sm" as="div" class="lg:w-72 shrink-0 flex flex-col gap-3 max-h-[60vh] lg:max-h-none lg:h-full">
             <div class="flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-slate-700">
                     {{ title }} <span class="text-slate-400 font-normal">({{ total !== null && total !== items.length ? `${items.length} / ${total}` : items.length }})</span>
@@ -90,7 +93,7 @@ const isSelected = (item) => !props.creating && props.selectedId === item.id;
                     {{ emptyLabel }}
                 </li>
             </ul>
-        </div>
+        </Card>
 
         <!-- CARTE À ONGLETS -->
         <div class="flex-1 min-w-0 min-h-0 bg-white border border-slate-200 rounded-2xl flex flex-col shadow-card">
@@ -106,14 +109,14 @@ const isSelected = (item) => !props.creating && props.selectedId === item.id;
             </div>
 
             <!-- Contenu de l'onglet : seule zone qui défile -->
-            <div class="flex-1 min-h-0 overflow-y-auto p-4 md:p-6">
+            <ScrollPane padding="md">
                 <slot />
-            </div>
+            </ScrollPane>
             <div v-if="$slots.footer" class="shrink-0 border-t border-slate-200 bg-white px-4 py-3 md:px-6 rounded-b-2xl">
                 <slot name="footer" />
             </div>
         </div>
-    </div>
+    </SplitLayout>
 </template>
 
 <style scoped>

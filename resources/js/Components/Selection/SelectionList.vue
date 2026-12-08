@@ -1,6 +1,7 @@
 <script setup>
+import Card from '@ui/Card.vue';
 import { computed, ref } from 'vue';
-import { fieldClass } from '@/Components/fieldStyles';
+import { fieldClass } from '@ui/fieldStyles';
 
 /**
  * Colonne de gauche des écrans de choix (équipes d'une Ligue, nations d'une Coupe) : recherche par nom,
@@ -33,7 +34,7 @@ const filtered = computed(() => {
 <template>
     <!-- overflow-hidden + min-h-0 : la carte ne pilote pas la hauteur de la rangée — elle s'aligne
          sur la colonne du milieu. La liste défile à l'intérieur. -->
-    <div class="col-span-1 lg:col-span-2 border border-slate-200 rounded-xl bg-white p-3 flex flex-col gap-2 min-h-0 max-h-64 lg:max-h-none overflow-hidden shadow-card">
+    <Card tone="white" padding="sm" as="div" class="col-span-1 lg:col-span-2 flex flex-col gap-2 min-h-0 max-h-64 lg:max-h-none overflow-hidden">
         <div class="relative shrink-0">
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 20 20">
                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
@@ -56,5 +57,5 @@ const filtered = computed(() => {
             </button>
             <div v-if="!filtered.length" class="text-xs text-slate-500 italic text-center py-4">{{ emptyText }}</div>
         </div>
-    </div>
+    </Card>
 </template>

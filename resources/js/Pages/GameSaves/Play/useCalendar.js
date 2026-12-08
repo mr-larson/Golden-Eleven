@@ -2,7 +2,7 @@
 import { contractPlayer } from './teamRoster.js';
 import { ref, computed } from 'vue';
 import axios from 'axios';
-import { alertDialog } from '@/Composables/useDialog.js';
+import { alertDialog } from '@ui/useDialog.js';
 
 export function useCalendar({ matches, teams, team, week }) {
 

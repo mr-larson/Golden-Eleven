@@ -1,6 +1,6 @@
 <script setup>
-import Panel from '@/Components/Panel.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
+import Card from '@ui/Card.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
 
 // Maquette du Dashboard : classement, bilan, budget, prochain match et forces en présence.
@@ -18,7 +18,7 @@ const width = (value) => `${Math.min(100, value * (value > 40 ? 1 : 2.6))}%`;
 
 <template>
     <div class="grid gap-3">
-        <Panel tone="white" padding="sm" class="flex flex-wrap items-center justify-between gap-3">
+        <Card tone="white" padding="sm" class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <TeamLogoImage v-if="demo.me.logo" :src="demo.me.logo" class="h-9 w-9" />
                 <div>
@@ -31,15 +31,15 @@ const width = (value) => `${Math.min(100, value * (value > 40 ? 1 : 2.6))}%`;
                 <div><dd class="text-sm font-bold text-teal-600">8</dd><dt class="text-3xs text-slate-400">Semaine</dt></div>
                 <div><dd class="text-sm font-bold text-slate-800">7</dd><dt class="text-3xs text-slate-400">Matchs joués</dt></div>
             </dl>
-        </Panel>
+        </Card>
 
         <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <Panel tone="white" padding="sm" class="text-center">
+            <Card tone="white" padding="sm" class="text-center">
                 <SectionTitle>Classement</SectionTitle>
                 <p class="mt-1 text-2xl font-black text-teal-600">{{ demo.me.rank }}<sup class="text-xs">e</sup></p>
                 <p class="text-3xs text-slate-400">/ {{ demo.standings.length }} équipes</p>
-            </Panel>
-            <Panel tone="white" padding="sm" class="text-center">
+            </Card>
+            <Card tone="white" padding="sm" class="text-center">
                 <SectionTitle>Bilan</SectionTitle>
                 <p class="mt-1 text-lg font-black text-slate-800">
                     <span class="text-emerald-600">{{ demo.record.w }}V</span>
@@ -47,23 +47,23 @@ const width = (value) => `${Math.min(100, value * (value > 40 ? 1 : 2.6))}%`;
                     <span class="text-rose-500">{{ demo.record.l }}D</span>
                 </p>
                 <p class="text-3xs text-slate-400">{{ demo.record.pts }} pts</p>
-            </Panel>
-            <Panel tone="white" padding="sm" class="text-center">
+            </Card>
+            <Card tone="white" padding="sm" class="text-center">
                 <SectionTitle>Budget</SectionTitle>
                 <p class="mt-1 text-2xl font-black text-slate-800">{{ demo.budget }}</p>
                 <p class="text-3xs text-slate-400">{{ demo.rosterSize }} joueur(s)</p>
-            </Panel>
-            <Panel tone="white" padding="sm">
+            </Card>
+            <Card tone="white" padding="sm">
                 <SectionTitle>Effectif</SectionTitle>
                 <dl class="mt-1 space-y-0.5 text-2xs text-slate-500">
                     <div class="flex justify-between"><dt>Blessés</dt><dd class="font-bold text-rose-500">2</dd></div>
                     <div class="flex justify-between"><dt>Suspensions</dt><dd class="font-bold">0</dd></div>
                     <div class="flex justify-between"><dt>Cartons</dt><dd class="font-bold text-amber-500">3</dd></div>
                 </dl>
-            </Panel>
+            </Card>
         </div>
 
-        <Panel tone="white" padding="sm" class="!border-teal-400">
+        <Card tone="white" padding="sm" class="!border-teal-400">
             <p class="text-center text-3xs font-bold uppercase tracking-wider text-teal-600">Domicile · Semaine 8</p>
             <div class="mt-2 flex items-center justify-around">
                 <div class="flex flex-col items-center gap-1">
@@ -81,10 +81,10 @@ const width = (value) => `${Math.min(100, value * (value > 40 ? 1 : 2.6))}%`;
                     <span class="text-xs font-bold text-slate-800">{{ demo.opponent.name }}</span>
                 </div>
             </div>
-        </Panel>
+        </Card>
 
         <div class="grid gap-3 md:grid-cols-2">
-            <Panel tone="white" padding="sm">
+            <Card tone="white" padding="sm">
                 <SectionTitle>Forces de l'équipe</SectionTitle>
                 <ul class="mt-2 space-y-1.5">
                     <li v-for="f in forces" :key="f.label" class="flex items-center gap-2 text-2xs text-slate-500">
@@ -93,8 +93,8 @@ const width = (value) => `${Math.min(100, value * (value > 40 ? 1 : 2.6))}%`;
                         <span class="w-6 text-right font-bold text-slate-700">{{ f.me }}</span>
                     </li>
                 </ul>
-            </Panel>
-            <Panel tone="white" padding="sm">
+            </Card>
+            <Card tone="white" padding="sm">
                 <SectionTitle>Adversaire · {{ demo.opponent.name }}</SectionTitle>
                 <ul class="mt-2 space-y-1.5">
                     <li v-for="f in forces" :key="f.label" class="flex items-center gap-2 text-2xs text-slate-500">
@@ -103,7 +103,7 @@ const width = (value) => `${Math.min(100, value * (value > 40 ? 1 : 2.6))}%`;
                         <span class="w-6 text-right font-bold text-rose-500">{{ f.opp }}</span>
                     </li>
                 </ul>
-            </Panel>
+            </Card>
         </div>
     </div>
 </template>

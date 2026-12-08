@@ -1,8 +1,8 @@
 <script setup>
 import { computed, useAttrs } from 'vue';
-import InputError from './InputError.vue';
-import InputLabel from './InputLabel.vue';
-import InputText from './InputText.vue';
+import InputError from '@ui/InputError.vue';
+import InputLabel from '@ui/InputLabel.vue';
+import InputText from '@ui/InputText.vue';
 
 /**
  * Champ des pages d'authentification : libellé, champ de saisie, aide facultative, contenu libre

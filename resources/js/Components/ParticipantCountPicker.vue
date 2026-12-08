@@ -1,5 +1,5 @@
 <script setup>
-import ConfigRange from '@/Components/ConfigRange.vue';
+import ConfigRange from '@ui/ConfigRange.vue';
 
 /**
  * Curseur « nombre de participants » (le complément est toujours tiré au hasard).

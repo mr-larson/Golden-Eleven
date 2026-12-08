@@ -1,7 +1,7 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
 import { PERIODS as PERIOD_META } from '@/Pages/GameSaves/periods.js';
-import { fieldClass } from '@/Components/fieldStyles';
+import { fieldClass } from '@ui/fieldStyles';
 
 // Sélecteur de période de la base (Collège / Professionnel) des écrans d'édition.
 defineProps({ period: { type: String, required: true } });

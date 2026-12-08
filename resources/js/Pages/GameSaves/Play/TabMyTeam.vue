@@ -1,12 +1,12 @@
 <script setup>
 import { usePlayerStatus } from './usePlayerStatus.js';
 import GameBanknote from '@/Components/GameBanknote.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
-import { fieldClass } from '@/Components/fieldStyles';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
-import ButtonDanger from '@/Components/ButtonDanger.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import Modal from '@/Components/Modal.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
+import { fieldClass } from '@ui/fieldStyles';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
+import ButtonDanger from '@ui/ButtonDanger.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import Modal from '@ui/Modal.vue';
 import { useForm } from '@inertiajs/vue3';
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
 import RosterList from '@/Pages/GameSaves/Play/components/RosterList.vue';

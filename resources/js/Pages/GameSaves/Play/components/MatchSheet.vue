@@ -1,6 +1,6 @@
 <script setup>
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
+import Card from '@ui/Card.vue';
 import { computed } from 'vue';
 import PlayerPhoto from '@/Components/PlayerPhoto.vue';
 import { usePlayerUtils } from '../usePlayerUtils.js';
@@ -138,7 +138,7 @@ const hasStarters = computed(() => sides.value.some(s => s.starters.length));
 </script>
 
 <template>
-    <Panel as="div">
+    <Card as="div">
         <div v-if="hasStarters" class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div v-for="s in sides" :key="s.side" class="min-w-0">
                 <!-- En-tête d'équipe -->
@@ -202,5 +202,5 @@ const hasStarters = computed(() => sides.value.some(s => s.starters.length));
         <p v-if="hasStarters && !stats.lineups" class="mt-3 text-2xs text-slate-500 italic">
             Match antérieur à l'enregistrement des effectifs : les remplaçants sont ceux de l'effectif actuel.
         </p>
-    </Panel>
+    </Card>
 </template>

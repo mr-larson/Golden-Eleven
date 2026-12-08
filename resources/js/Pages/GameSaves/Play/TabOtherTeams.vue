@@ -2,8 +2,8 @@
 import { usePlayerStatus } from './usePlayerStatus.js';
 import { seasonStatsOf } from '@/Pages/GameSaves/Play/teamRoster.js';
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
-import Panel from '@/Components/Panel.vue';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
+import Card from '@ui/Card.vue';
 import TeamLogo from '@/Components/TeamLogo.vue';
 import RosterList from '@/Pages/GameSaves/Play/components/RosterList.vue';
 import PlayerCompareButton from './components/PlayerCompareButton.vue';
@@ -125,7 +125,7 @@ const comparisonAvailability = p => otherUnavailability(p)?.label ?? 'Disponible
     <div class="flex-1 flex flex-col gap-4 overflow-y-auto min-h-0 pr-1 [&>*]:shrink-0">
 
         <!-- LIGNE 1 : Sélecteur équipe (chips horizontales) -->
-        <Panel padding="sm" :title="isTournament ? 'Sélections du tournoi' : 'Équipes de la ligue'">
+        <Card padding="sm" :title="isTournament ? 'Sélections du tournoi' : 'Équipes de la ligue'">
             <div class="flex flex-wrap gap-1.5">
                 <button
                     v-for="t in sortedTeams" :key="t.id"
@@ -146,7 +146,7 @@ const comparisonAvailability = p => otherUnavailability(p)?.label ?? 'Disponible
                           :class="selectedOtherTeam?.id === t.id ? 'bg-orange-100 text-orange-800' : 'bg-orange-100 text-orange-600'">🎯 Prochain adversaire</span>
                 </button>
             </div>
-        </Panel>
+        </Card>
 
         <!-- LIGNE 2 : Formation + Terrain + Banc -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4" v-if="selectedOtherTeam">

@@ -1,5 +1,5 @@
 <script setup>
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 
 /** Carte "Bilan" : victoires / nuls / défaites. */
 defineProps({
@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-    <Panel title="Bilan" class="flex flex-col justify-center">
+    <Card title="Bilan" class="flex flex-col justify-center">
         <div class="flex gap-2">
             <div class="flex-1 text-center bg-emerald-50 rounded-lg py-2">
                 <div class="text-lg font-black text-emerald-600">{{ wins }}</div>
@@ -25,5 +25,5 @@ defineProps({
                 <div class="text-2xs text-rose-400 font-semibold">Défaites</div>
             </div>
         </div>
-    </Panel>
+    </Card>
 </template>

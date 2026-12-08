@@ -1,11 +1,11 @@
 <script setup>
-import { TEXTAREA_CLASS } from '@/Components/fieldStyles';
+import { TEXTAREA_CLASS } from '@ui/fieldStyles';
 import { computed, ref } from 'vue';
-import FormField from '@/Components/FormField.vue';
-import FormErrorList from '@/Components/FormErrorList.vue';
+import FormField from '@ui/FormField.vue';
+import FormErrorList from '@ui/FormErrorList.vue';
 import ImageFilePicker from '@/Components/ImageFilePicker.vue';
-import InputText from '@/Components/InputText.vue';
-import InputSelect from '@/Components/InputSelect.vue';
+import InputText from '@ui/InputText.vue';
+import InputSelect from '@ui/InputSelect.vue';
 import PlayerPhoto from '@/Components/PlayerPhoto.vue';
 import SecondaryPositionsPicker from '@/Components/SecondaryPositionsPicker.vue';
 import PlayerStatsPreview from '@/Components/PlayerStatsPreview.vue';

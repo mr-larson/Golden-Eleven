@@ -120,6 +120,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/dataBaseMenu',fn() => Inertia::render('DataBaseMenu'))->name('dataBaseMenu');
     Route::get('/dashboard',   fn() => Inertia::render('Dashboard'))->name('dashboard');
 
+    // Catalogue du kit UI (resources/js/ui) : référence visuelle réservée aux admins.
+    Route::get('/ui-kit', fn() => Inertia::render('UiKit'))->middleware('admin')->name('ui-kit');
+
     // Profil
     Route::get('/profile',    [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile',  [ProfileController::class, 'update'])->name('profile.update');

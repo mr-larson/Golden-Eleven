@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { fieldClass } from '@/Components/fieldStyles';
+import { fieldClass } from '@ui/fieldStyles';
 
 // Menu déroulant d'une barre de filtres d'édition (options passées en slot).
 // Un filtre qui n'est plus sur « ALL » (valeur neutre) est surligné en teal : on voit d'un coup d'œil

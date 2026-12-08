@@ -1,11 +1,11 @@
 <script setup>
 import { ref } from 'vue';
 import { Link } from '@inertiajs/vue3';
-import Dropdown from '@/Components/Dropdown.vue';
+import Dropdown from '@ui/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
 import FlashToasts from '@/Components/FlashToasts.vue';
-import AppDialog from '@/Components/AppDialog.vue';
+import AppDialog from '@ui/AppDialog.vue';
 
 defineProps({
     // Pages plein écran (match) : pas de barre de navigation, la page a son propre bouton Retour.

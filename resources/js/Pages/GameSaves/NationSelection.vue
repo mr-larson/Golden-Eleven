@@ -1,4 +1,5 @@
 <script setup>
+import Card from '@ui/Card.vue';
 // Choix de la sélection (et des co-managers hot-seat, adversaires imposés, taille du tournoi), puis
 // convocation des joueurs de chaque manager. Domaine : Coupe Nation.
 // Rendu par GameSaveCreationController::setup ; poste vers GameSaveCreationController::startWorldCup.
@@ -6,16 +7,15 @@ import NationFlag from '@/Components/NationFlag.vue';
 import { isValidSelectionLineup } from '@/Components/WorldCup/selectionLineup.js';
 import SquadPicker, { isValidSquad } from '@/Components/WorldCup/SquadPicker.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
 import SelectionActions from '@/Components/Selection/SelectionActions.vue';
 import TeamStrengthCard from '@/Components/Selection/TeamStrengthCard.vue';
 import SelectionProfileCard from '@/Components/Selection/SelectionProfileCard.vue';
 import TeamStyleBadges from '@/Pages/GameSaves/Play/components/TeamStyleBadges.vue';
 import HumanManagersPanel from '@/Components/Selection/HumanManagersPanel.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 import { computed, onMounted, ref, watch } from 'vue';
-import Panel from '@/Components/Panel.vue';
 import SelectionList from '@/Components/Selection/SelectionList.vue';
 import SelectionRoster from '@/Components/Selection/SelectionRoster.vue';
 
@@ -228,13 +228,13 @@ function launch() {
                         </div>
 
                         <!-- Effectif de la nation affichée (même composant que pour une équipe de Ligue) -->
-                        <Panel as="div" tone="white" class="col-span-1 lg:col-span-9 flex flex-col">
+                        <Card as="div" tone="white" class="col-span-1 lg:col-span-9 flex flex-col">
                             <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 shrink-0">
                                 Joueurs de {{ selected.name }} ({{ preview.length }})
                             </h3>
                             <p v-if="!selected.playable" class="text-sm italic text-slate-500">Cette nation n'a pas encore assez de joueurs pour concourir.</p>
                             <SelectionRoster v-else :players="preview" :empty-text="previewLoading ? 'Chargement…' : 'Aucun joueur'" />
-                        </Panel>
+                        </Card>
                     </div>
                     <div v-else class="col-span-1 lg:col-span-10 min-h-[400px] border border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center text-slate-400">
                         <div class="text-4xl mb-3">🌍</div>
@@ -266,7 +266,7 @@ function launch() {
                              @update:formation="setFormation(squads[active], $event)"
                              @update:model-value="setIds(squads[active], $event)" />
 
-                <div class="sticky bottom-2 z-10 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-card">
+                <Card tone="white" as="div" class="sticky bottom-2 z-10 mt-4 flex flex-wrap items-center justify-between gap-3">
                     <div aria-live="polite">
                         <p class="text-sm font-semibold text-slate-700">
                             {{ idsOf(squads[active]).length }} / {{ squads[active].maxPlayers }} joueurs convoqués
@@ -279,7 +279,7 @@ function launch() {
                     <ButtonPrimary type="submit" tone="teal" :disabled="!canLaunch || form.processing">
                         {{ form.processing ? 'Création…' : 'Lancer la Coupe Nation' }}
                     </ButtonPrimary>
-                </div>
+                </Card>
             </form>
         </div>
     </AuthenticatedLayout>

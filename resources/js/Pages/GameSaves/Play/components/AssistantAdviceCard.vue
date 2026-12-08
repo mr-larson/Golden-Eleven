@@ -1,6 +1,6 @@
 <script setup>
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
+import Card from '@ui/Card.vue';
 // Dashboard — « Conseils de l'adjoint » (cf. useAssistantAdvice). Chaque conseil
 // a une action ; Play.vue l'applique (changement, séances préparées, offre).
 defineProps({
@@ -18,7 +18,7 @@ const ACTION_STYLE = {
 </script>
 
 <template>
-    <Panel as="div">
+    <Card as="div">
         <SectionTitle class="mb-2">Conseils de l'adjoint</SectionTitle>
         <ul v-if="advice.length" class="flex flex-col divide-y divide-slate-200">
             <li v-for="a in advice" :key="a.key" class="flex flex-col sm:flex-row sm:items-center gap-2 py-2 first:pt-0 last:pb-0">
@@ -35,5 +35,5 @@ const ACTION_STYLE = {
             </li>
         </ul>
         <p v-else class="text-xs text-emerald-600">✓ Rien à signaler : l'équipe est prête.</p>
-    </Panel>
+    </Card>
 </template>

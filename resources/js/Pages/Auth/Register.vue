@@ -2,7 +2,7 @@
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import AuthSubmitButton from '@/Components/AuthSubmitButton.vue';
 import AuthField from '@/Components/AuthField.vue';
-import PasswordToggle from '@/Components/PasswordToggle.vue';
+import PasswordToggle from '@ui/PasswordToggle.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 

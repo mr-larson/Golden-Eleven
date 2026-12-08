@@ -1,18 +1,18 @@
 <script setup>
+import Card from '@ui/Card.vue';
 import GameBanknote from '@/Components/GameBanknote.vue';
 import { contractPlayer } from '@/Pages/GameSaves/Play/teamRoster.js';
 import PixelLoader from '@/Components/PixelLoader.vue';
 import { countByPositionGroup, positionLabel } from '@/Enums/positionBadges.js';
-import { fieldClass } from '@/Components/fieldStyles';
+import { fieldClass } from '@ui/fieldStyles';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import H2 from '@/Components/H2.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import H2 from '@ui/H2.vue';
 import { Head, router } from '@inertiajs/vue3';
-import { alertDialog } from '@/Composables/useDialog.js';
+import { alertDialog } from '@ui/useDialog.js';
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue';
-import Modal from '@/Components/Modal.vue';
+import Modal from '@ui/Modal.vue';
 import TeamStyleBadges from '@/Pages/GameSaves/Play/components/TeamStyleBadges.vue';
-import Panel from '@/Components/Panel.vue';
 import PlayerAvatar from '@/Components/PlayerAvatar.vue';
 import PositionBadge from '@/Components/PositionBadge.vue';
 import PositionCounts from '@/Components/PositionCounts.vue';
@@ -440,7 +440,7 @@ onMounted(() => {
                         <div class="col-span-1 lg:col-span-3 flex flex-col gap-4">
 
                             <!-- Mon équipe -->
-                            <Panel tone="white" padding="sm">
+                            <Card tone="white" padding="sm">
                                 <div class="flex items-center gap-2 mb-2">
                                     <TeamLogo :team="myTeam" size="md" shape="rounded" fallback="none" />
                                     <div>
@@ -449,10 +449,10 @@ onMounted(() => {
                                     </div>
                                 </div>
                                 <TeamStyleBadges :team="myTeam" size="sm" />
-                            </Panel>
+                            </Card>
 
                             <!-- Effectif d'une équipe -->
-                            <Panel tone="white" padding="sm" title="Effectif">
+                            <Card tone="white" padding="sm" title="Effectif">
                                 <template #header-actions>
                                     <span class="font-bold">{{ inspectedRoster.length }}</span>
                                 </template>
@@ -479,7 +479,7 @@ onMounted(() => {
                                         Aucun joueur pioché
                                     </p>
                                 </div>
-                            </Panel>
+                            </Card>
 
                             <!-- Ordre de draft -->
                             <DraftOrderList :teams="draftOrderTeams" :round="draft?.round ?? 1"
@@ -543,7 +543,7 @@ onMounted(() => {
                                               :positions="positionOptions" price-label="Coût draft max. (GL)" />
 
                             <div v-if="isMyTurn" class="grid min-w-0 gap-4 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                                <Panel tone="white" padding="sm" class="flex min-w-0 flex-col" :title="`Joueurs disponibles · ${filteredPlayers.length}`">
+                                <Card tone="white" padding="sm" class="flex min-w-0 flex-col" :title="`Joueurs disponibles · ${filteredPlayers.length}`">
                                     <div class="relative flex-1">
                                         <div class="max-h-[55vh] space-y-1 overflow-y-auto xl:absolute xl:inset-0 xl:max-h-none">
                                             <RecruitRow v-for="player in filteredPlayers" :key="player.id" :player="player"
@@ -560,7 +560,7 @@ onMounted(() => {
                                             <p v-if="!filteredPlayers.length" class="p-3 text-xs text-slate-500">Aucun joueur ne correspond aux filtres.</p>
                                         </div>
                                     </div>
-                                </Panel>
+                                </Card>
 
                                 <div ref="playerDetail" class="flex min-w-0 flex-col gap-3">
                                     <template v-if="inspectedPlayer">
@@ -570,13 +570,13 @@ onMounted(() => {
                                                 <p v-if="inspectedPlayer.description" class="mt-2 text-xs italic text-slate-500">{{ inspectedPlayer.description }}</p>
                                             </template>
                                         </PlayerIdentityCard>
-                                        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3 text-xs shadow-card">
+                                        <Card tone="white" padding="sm" as="div" class="flex flex-wrap items-center justify-between gap-2 text-xs">
                                             <span>Moral <strong :class="moraleState(inspectedPlayer.morale).text">{{ inspectedPlayer.morale ?? 60 }}/100</strong></span>
                                             <span>Coût draft <strong class="text-teal-700">{{ draftCost(inspectedPlayer) }} <GameBanknote /></strong></span>
                                             <ButtonPrimary type="button" size="sm" :disabled="isProcessing || !canAfford(inspectedPlayer)" @click="pickPlayer(inspectedPlayer)">
                                                 {{ canAfford(inspectedPlayer) ? 'Piocher' : 'Budget insuffisant' }}
                                             </ButtonPrimary>
-                                        </div>
+                                        </Card>
                                         <StatBars :player="inspectedPlayer" highlight-position />
                                         <PlayerSpecialMoves :moves="inspectedPlayer.special_moves ?? []" names-only show-empty class="flex-1" />
                                     </template>

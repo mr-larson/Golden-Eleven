@@ -1,13 +1,13 @@
 <script setup>
 import { contractPlayer } from '@/Pages/GameSaves/Play/teamRoster.js';
-import TabBar from '@/Components/TabBar.vue';
-import ContentTransition from '@/Components/ContentTransition.vue';
+import TabBar from '@ui/TabBar.vue';
+import ContentTransition from '@ui/ContentTransition.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import LoadingOverlay from '@/Components/LoadingOverlay.vue';
 import { Head, router } from '@inertiajs/vue3';
-import { confirmDialog } from '@/Composables/useDialog.js';
+import { confirmDialog } from '@ui/useDialog.js';
 import { ref, computed, watch, nextTick } from 'vue';
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 
 // ==========================
 //   COMPOSABLES

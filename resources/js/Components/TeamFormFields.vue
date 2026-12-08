@@ -1,9 +1,9 @@
 <script setup>
-import { fieldClass, TEXTAREA_CLASS } from '@/Components/fieldStyles';
+import { fieldClass, TEXTAREA_CLASS } from '@ui/fieldStyles';
 import { computed } from 'vue';
-import FormField from '@/Components/FormField.vue';
+import FormField from '@ui/FormField.vue';
 import ImageFilePicker from '@/Components/ImageFilePicker.vue';
-import InputText from '@/Components/InputText.vue';
+import InputText from '@ui/InputText.vue';
 import { useTeamStyles } from '@/Pages/GameSaves/Play/useTeamStyles.js';
 import { TACTICAL_STYLES, PHILOSOPHIES } from '@/Enums/teamStyle.js';
 

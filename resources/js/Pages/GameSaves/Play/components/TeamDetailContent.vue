@@ -2,7 +2,7 @@
 import { playersOf } from '@/Pages/GameSaves/Play/teamRoster.js';
 import { computed } from 'vue';
 import { useAnimatedStats } from '@/Composables/useAnimatedStats.js';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import PlayerAvatar from '@/Components/PlayerAvatar.vue';
 import { positionLabel } from '@/Enums/positionBadges.js';
 import ClubIdentityCard from './ClubIdentityCard.vue';
@@ -29,7 +29,7 @@ const { root, value: animatedValue, width: animatedWidth } = useAnimatedStats(
                                   :budget="team.budget" :average-overall="team.average_overall" />
 
                 <div class="grid items-start gap-3 sm:grid-cols-2">
-                    <Panel ref="root" padding="sm" title="Forces" class="space-y-2">
+                    <Card ref="root" padding="sm" title="Forces" class="space-y-2">
                         <div v-for="stat in selectedStats" :key="stat.key" class="flex items-center gap-2 text-xs">
                             <span class="w-16 shrink-0 text-slate-500">{{ stat.label }}</span>
                             <div aria-hidden="true" class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
@@ -38,9 +38,9 @@ const { root, value: animatedValue, width: animatedWidth } = useAnimatedStats(
                             </div>
                             <span class="w-6 shrink-0 text-right font-bold tabular-nums text-slate-700">{{ stat.value == null ? '—' : animatedValue(stat.key) }}</span>
                         </div>
-                    </Panel>
+                    </Card>
 
-                    <Panel padding="sm" :title="`Effectif · ${selectedRoster.length}`">
+                    <Card padding="sm" :title="`Effectif · ${selectedRoster.length}`">
                         <ul v-if="selectedRoster.length" class="max-h-96 space-y-1 overflow-y-auto">
                             <li v-for="player in selectedRoster" :key="player.id"
                                 class="flex items-center justify-between gap-2 rounded-lg bg-white px-2 py-1.5 text-xs">
@@ -53,7 +53,7 @@ const { root, value: animatedValue, width: animatedWidth } = useAnimatedStats(
                             </li>
                         </ul>
                         <p v-else class="text-xs text-slate-500">Aucun joueur sous contrat.</p>
-                    </Panel>
+                    </Card>
                 </div>
     </div>
 </template>

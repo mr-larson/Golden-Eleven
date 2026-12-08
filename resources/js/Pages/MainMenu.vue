@@ -1,7 +1,7 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link } from '@inertiajs/vue3';
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 </script>
 
 <template>

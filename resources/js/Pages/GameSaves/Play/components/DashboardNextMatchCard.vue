@@ -4,7 +4,7 @@
 // Domaine : Match + Coupe Nation. Utilisée par Pages/GameSaves/Play/TabDashboard.vue.
 import { Link } from '@inertiajs/vue3';
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
 import { computed } from 'vue';
 import { usePlayerUtils } from '../usePlayerUtils.js';
 import { FORM_STYLE, playedMatchesOf, recentForm, resultFor } from '../matchResults.js';

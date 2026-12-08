@@ -1,7 +1,7 @@
 <script setup>
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
-import { fieldClass } from '@/Components/fieldStyles';
+import SectionTitle from '@ui/SectionTitle.vue';
+import Card from '@ui/Card.vue';
+import { fieldClass } from '@ui/fieldStyles';
 import { FORMATIONS, FORMATION_LIST } from '@/Pages/Match/engine/formations.js';
 
 /** Carte "Formation" : sélecteur + description + répartition par zone. */
@@ -26,7 +26,7 @@ const emit = defineEmits(['change']);
 </script>
 
 <template>
-    <Panel as="div" class="flex flex-col gap-3">
+    <Card as="div" class="flex flex-col gap-3">
         <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Formation</h3>
 
         <div v-if="readonly" class="text-2xl font-bold tracking-tight text-slate-700">
@@ -58,5 +58,5 @@ const emit = defineEmits(['change']);
                 </template>
             </div>
         </div>
-    </Panel>
+    </Card>
 </template>

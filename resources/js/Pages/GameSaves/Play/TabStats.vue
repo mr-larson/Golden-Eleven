@@ -1,14 +1,14 @@
 <script setup>
-import Badge from '@/Components/Badge.vue';
+import Badge from '@ui/Badge.vue';
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import { isGoalkeeper } from '@/utils/playerStats.js';
 import { contractPlayer, seasonStatsOf } from '@/Pages/GameSaves/Play/teamRoster.js';
 import { computed, ref } from 'vue';
-import Modal from '@/Components/Modal.vue';
+import Modal from '@ui/Modal.vue';
 import TeamDetailContent from './components/TeamDetailContent.vue';
 import PlayerDetailContent from './components/PlayerDetailContent.vue';
-import { fieldClass } from '@/Components/fieldStyles';
+import { fieldClass } from '@ui/fieldStyles';
 import { usePlayerUtils } from './usePlayerUtils.js';
 import PlayerPhoto from '@/Components/PlayerPhoto.vue';
 
@@ -167,7 +167,7 @@ const sortIcon = (key) => {
                     Mon équipe
                 </button>
             </div>
-            <Panel as="div">
+            <Card as="div">
                 <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">🏆 Meilleurs joueurs <span class="normal-case font-semibold text-slate-400 tracking-normal">· cumul de tous les matchs joués de la partie</span></h3>
 
                 <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -223,12 +223,12 @@ const sortIcon = (key) => {
                         </p>
                     </div>
                 </div>
-            </Panel>
+            </Card>
 
             <!-- ============================================ -->
             <!-- BLOC 2 : COMPARATIF ÉQUIPES                 -->
             <!-- ============================================ -->
-            <Panel as="div">
+            <Card as="div">
                 <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">📋 Comparatif équipes</h3>
 
                 <div class="overflow-x-auto" role="region" aria-label="Comparatif des équipes, défilement horizontal" tabindex="0">
@@ -296,7 +296,7 @@ const sortIcon = (key) => {
                         </tbody>
                     </table>
                 </div>
-            </Panel>
+            </Card>
 
         </template>
         <Modal :show="!!selectedTeam" title="Fiche de l’équipe" max-width="2xl" @close="selectedTeam = null">

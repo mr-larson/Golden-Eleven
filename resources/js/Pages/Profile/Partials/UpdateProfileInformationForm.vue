@@ -1,8 +1,8 @@
 <script setup>
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import InputText from '@/Components/InputText.vue';
+import InputError from '@ui/InputError.vue';
+import InputLabel from '@ui/InputLabel.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import InputText from '@ui/InputText.vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 
 defineProps({

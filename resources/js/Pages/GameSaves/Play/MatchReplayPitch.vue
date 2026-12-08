@@ -1,4 +1,5 @@
 <script setup>
+import Card from '@ui/Card.vue';
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
 import { ref, computed, watch, onUnmounted } from 'vue';
 import { FORMATIONS, DEFAULT_FORMATION, LANE_Y, GK_LANE_Y } from '@/Pages/Match/engine/formations.js';
@@ -460,7 +461,7 @@ defineExpose({ seek });
         </div>
 
         <!-- Action en cours -->
-        <div class="min-h-[64px] rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-start gap-3 shadow-card">
+        <Card tone="muted" padding="sm" as="div" class="min-h-[64px] flex items-start gap-3">
             <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm shrink-0"
                  :class="resultBadgeClass(currentEvent)">
                 {{ actionIcon(currentEvent) }}
@@ -487,7 +488,7 @@ defineExpose({ seek });
                           class="text-2xs px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500">{{ d }}</span>
                 </div>
             </div>
-        </div>
+        </Card>
 
         <!-- Barre de progression -->
         <div v-if="controls" class="flex items-center gap-2 pt-2">

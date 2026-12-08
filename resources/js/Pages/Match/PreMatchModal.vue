@@ -1,8 +1,8 @@
 <script setup>
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
 import { computed, ref } from 'vue';
-import Modal from '@/Components/Modal.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
+import Modal from '@ui/Modal.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
 import { averageOverall, usePlayerUtils } from '../GameSaves/Play/usePlayerUtils.js';
 import PreMatchRoster from './PreMatchRoster.vue';
 

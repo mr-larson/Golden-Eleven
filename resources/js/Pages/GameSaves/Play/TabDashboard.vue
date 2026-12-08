@@ -2,10 +2,10 @@
 import NationFlag from '@/Components/NationFlag.vue';
 import { Link } from '@inertiajs/vue3';
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
+import Card from '@ui/Card.vue';
 import { remainingWeeks } from './worldCup.js';
-import ButtonSecondary from '@/Components/ButtonSecondary.vue';
+import ButtonSecondary from '@ui/ButtonSecondary.vue';
 import { computed } from 'vue';
 import { useAnimatedStats } from '@/Composables/useAnimatedStats.js';
 import { usePlayerUtils } from './usePlayerUtils.js';
@@ -140,7 +140,7 @@ const { root: seasonProgressRoot, value: animatedSeasonProgress, width: seasonPr
         <!-- ============================================ -->
         <!-- LIGNE 1 : Contexte + progression saison      -->
         <!-- ============================================ -->
-        <Panel as="div">
+        <Card as="div">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl overflow-hidden shrink-0">
@@ -197,7 +197,7 @@ const { root: seasonProgressRoot, value: animatedSeasonProgress, width: seasonPr
                     </div>
                 </div>
             </div>
-        </Panel>
+        </Card>
 
         <!-- Coupe Nation : bannière champion -->
         <div v-if="isTournament && wcChampion"

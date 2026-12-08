@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import TabBar from '@/Components/TabBar.vue';
+import TabBar from '@ui/TabBar.vue';
 import DemoDashboard from './DemoDashboard.vue';
 import DemoTeam from './DemoTeam.vue';
 import DemoStandings from './DemoStandings.vue';

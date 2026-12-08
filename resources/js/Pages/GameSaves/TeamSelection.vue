@@ -84,7 +84,7 @@
                             <TeamStrengthCard v-if="gameMode !== 'draft'" :players="roster" />
 
                             <!-- Info draft (draft uniquement) -->
-                            <div v-if="gameMode === 'draft'" class="border border-amber-200 rounded-xl bg-amber-50 p-4 shadow-card">
+                            <Card tone="amber" as="div" v-if="gameMode === 'draft'">
                                 <h4 class="text-2xs font-bold text-amber-600 uppercase tracking-wider mb-2">🎯 Mode Draft</h4>
                                 <div class="space-y-2 text-xs text-amber-700">
                                     <p>L'équipe démarre <span class="font-bold">sans joueur</span>. Tu construiras ton effectif lors du draft.</p>
@@ -92,7 +92,7 @@
                                     <p>Ordre de pioche : <span class="font-bold">aléatoire</span> (tirage au sort).</p>
                                     <p>Objectif : constituer un effectif de <span class="font-bold">14 à 18 joueurs</span>.</p>
                                 </div>
-                            </div>
+                            </Card>
 
                             <!-- Actions : mêmes boutons que la Coupe Nation (composant partagé) -->
                             <SelectionActions :name="selectedTeam.name" :seat="seatOf(selectedTeam) || null" :human-count="humanTeams.length"
@@ -125,7 +125,7 @@
                         </div>
 
                         <!-- Colonne droite : effectif (prebuilt) ou aperçu style (draft) -->
-                        <Panel as="div" tone="white" class="col-span-1 lg:col-span-9 flex flex-col">
+                        <Card as="div" tone="white" class="col-span-1 lg:col-span-9 flex flex-col">
 
                             <!-- Mode prebuilt : effectif complet -->
                             <template v-if="gameMode !== 'draft'">
@@ -187,7 +187,7 @@
                                     </div>
                                 </div>
                             </template>
-                        </Panel>
+                        </Card>
                     </div>
 
                     <!-- Placeholder si aucune équipe sélectionnée -->
@@ -203,13 +203,13 @@
 </template>
 
 <script setup>
+import Card from '@ui/Card.vue';
 import GameBanknote from '@/Components/GameBanknote.vue';
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
 import { periodLabel } from '@/Pages/GameSaves/periods.js';
 import SelectionList from '@/Components/Selection/SelectionList.vue';
 import SelectionRoster from '@/Components/Selection/SelectionRoster.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
-import Panel from '@/Components/Panel.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import { competitionLabel } from '@/Pages/GameSaves/competitions.js';
 import SelectionActions from '@/Components/Selection/SelectionActions.vue';
 import SelectionProfileCard from '@/Components/Selection/SelectionProfileCard.vue';
@@ -218,7 +218,7 @@ import TeamStrengthCard from '@/Components/Selection/TeamStrengthCard.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref, computed } from 'vue';
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 import TeamStyleBadges from '@/Pages/GameSaves/Play/components/TeamStyleBadges.vue';
 import { useTeamStyles } from '@/Pages/GameSaves/Play/useTeamStyles.js';
 import { usePlayerUtils } from '@/Pages/GameSaves/Play/usePlayerUtils.js';

@@ -5,7 +5,7 @@ import NationFlag from '@/Components/NationFlag.vue';
 // Domaine : Coupe Nation. Rendu par GameSeasonController::tournamentEnd (route game-saves.tournament-end),
 // atteint à la clôture de la dernière semaine (WeekClosingService::OUTCOME_TOURNAMENT_END) ou depuis le Dashboard.
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { roundTitle } from '@/Pages/GameSaves/Play/matchResults.js';

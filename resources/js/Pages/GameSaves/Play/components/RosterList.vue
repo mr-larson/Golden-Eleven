@@ -1,6 +1,7 @@
 <script setup>
+import Card from '@ui/Card.vue';
 import { usePlayerStatus } from '../usePlayerStatus.js';
-import SectionTitle from '@/Components/SectionTitle.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import StaminaBar from '@/Components/StaminaBar.vue';
 import { staminaOf } from '@/utils/playerStats.js';
 import { positionLabel } from '@/Enums/positionBadges.js';
@@ -83,7 +84,7 @@ const benchTitle = (p) => {
 </script>
 
 <template>
-    <div class="border border-slate-200 rounded-xl bg-slate-50 p-3 overflow-y-auto shadow-card">
+    <Card tone="muted" padding="sm" as="div" class="overflow-y-auto">
         <SectionTitle as="h3" class="mb-2">{{ title }}</SectionTitle>
         <div v-if="players.length" class="space-y-3">
             <div v-for="group in groupedPlayers" :key="group.key" class="space-y-1">
@@ -161,5 +162,5 @@ const benchTitle = (p) => {
             </div>
         </div>
         <p v-else class="text-xs text-slate-400">Aucun joueur.</p>
-    </div>
+    </Card>
 </template>

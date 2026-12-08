@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import TeamLogoImage from '@/Components/TeamLogoImage.vue';
 
 // Maquette du Classement : tableau figé ; un clic sur une ligne la met en évidence.
@@ -10,7 +10,7 @@ const cols = [['played', 'J'], ['w', 'V'], ['d', 'N'], ['l', 'D'], ['gd', '+/-']
 </script>
 
 <template>
-    <Panel tone="white" padding="sm">
+    <Card tone="white" padding="sm">
         <table class="w-full text-xs">
             <thead>
                 <tr class="text-3xs uppercase tracking-wider text-slate-400">
@@ -35,5 +35,5 @@ const cols = [['played', 'J'], ['w', 'V'], ['d', 'N'], ['l', 'D'], ['gd', '+/-']
                 </tr>
             </tbody>
         </table>
-    </Panel>
+    </Card>
 </template>

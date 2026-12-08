@@ -163,23 +163,23 @@
 
 
 <script setup>
-import Badge from '@/Components/Badge.vue';
+import Badge from '@ui/Badge.vue';
 import PlayerEditorFilters from '@/Components/PlayerEditorFilters.vue';
 import { playerOverall } from '@/Composables/playerOverall.js';
 import { usePlayerEditorFilters } from '@/Composables/usePlayerEditorFilters.js';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { confirmDialog } from '@/Composables/useDialog.js';
+import { confirmDialog } from '@ui/useDialog.js';
 import { ref, computed } from 'vue';
 
-import H2 from '@/Components/H2.vue';
+import H2 from '@ui/H2.vue';
 import EntityEditor from '@/Components/EntityEditor.vue';
 import EditorSubNav from '@/Components/EditorSubNav.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import InputSelect from '@/Components/InputSelect.vue';
-import InputText from '@/Components/InputText.vue';
-import ButtonPrimary from '@/Components/ButtonPrimary.vue';
-import ButtonDanger from '@/Components/ButtonDanger.vue';
+import InputLabel from '@ui/InputLabel.vue';
+import InputSelect from '@ui/InputSelect.vue';
+import InputText from '@ui/InputText.vue';
+import ButtonPrimary from '@ui/ButtonPrimary.vue';
+import ButtonDanger from '@ui/ButtonDanger.vue';
 import PlayerFormFields from '@/Components/PlayerFormFields.vue';
 import SpecialMovesEditor from '@/Components/SpecialMovesEditor.vue';
 import { PLAYER_STATS, defaultPlayerStats } from '@/Enums/playerStats.js';

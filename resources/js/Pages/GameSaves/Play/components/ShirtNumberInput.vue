@@ -1,5 +1,5 @@
 <script setup>
-import { fieldClass } from '@/Components/fieldStyles';
+import { fieldClass } from '@ui/fieldStyles';
 
 /**
  * Numéro de maillot éditable. `change` reçoit (valeur, annuler) : si le serveur

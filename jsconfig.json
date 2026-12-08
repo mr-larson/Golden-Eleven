@@ -2,7 +2,8 @@
     "compilerOptions": {
         "baseUrl": ".",
         "paths": {
-            "@/*": ["resources/js/*"]
+            "@/*": ["resources/js/*"],
+            "@ui/*": ["resources/js/ui/*"]
         }
     },
     "exclude": ["node_modules", "public"]

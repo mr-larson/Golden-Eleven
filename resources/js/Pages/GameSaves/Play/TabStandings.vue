@@ -1,9 +1,9 @@
 <script setup>
-import Badge from '@/Components/Badge.vue';
+import Badge from '@ui/Badge.vue';
 import { computed, ref } from 'vue';
-import Modal from '@/Components/Modal.vue';
+import Modal from '@ui/Modal.vue';
 import TeamDetailContent from './components/TeamDetailContent.vue';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import TeamLogo from '@/Components/TeamLogo.vue';
 import { FORM_STYLE, recentFormByTeam } from './matchResults.js';
 
@@ -53,7 +53,7 @@ const rankIcon = (rank) => {
     <div class="flex-1 flex flex-col gap-4 overflow-y-auto min-h-0 pr-1 [&>*]:shrink-0">
 
         <!-- Mon classement -->
-        <Panel v-if="myStanding" title="Ta position">
+        <Card v-if="myStanding" title="Ta position">
             <div class="flex flex-wrap items-center gap-4 sm:gap-6">
 
                 <!-- Rang -->
@@ -116,10 +116,10 @@ const rankIcon = (rank) => {
                     </div>
                 </div>
             </div>
-        </Panel>
+        </Card>
 
         <!-- Tableau classement -->
-        <Panel title="Classement général">
+        <Card title="Classement général">
 
             <div class="overflow-x-auto">
                 <table class="w-full text-xs min-w-max text-left">
@@ -211,7 +211,7 @@ const rankIcon = (rank) => {
                     </tbody>
                 </table>
             </div>
-        </Panel>
+        </Card>
         <Modal :show="!!selectedTeam" max-width="2xl" title="Fiche de l’équipe" @close="selectedTeam = null">
             <template v-if="selectedTeam">
 

@@ -1,9 +1,9 @@
 <script setup>
-import Badge from '@/Components/Badge.vue';
-import SectionTitle from '@/Components/SectionTitle.vue';
+import Badge from '@ui/Badge.vue';
+import SectionTitle from '@ui/SectionTitle.vue';
 import { computed } from 'vue';
 import { useAnimatedStats } from '@/Composables/useAnimatedStats.js';
-import Panel from '@/Components/Panel.vue';
+import Card from '@ui/Card.vue';
 import { PLAYER_STATS } from '@/Enums/playerStats.js';
 import { usePlayerUtils } from '../usePlayerUtils.js';
 
@@ -105,7 +105,7 @@ const lastDeclarationSummary = computed(() => {
 </script>
 
 <template>
-    <Panel ref="root" title="Moral">
+    <Card ref="root" title="Moral">
         <template #header-actions>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold"
                   :class="selectedPlayerMorale.chip">
@@ -253,5 +253,5 @@ const lastDeclarationSummary = computed(() => {
                 </div>
             </div>
         </section>
-    </Panel>
+    </Card>
 </template>

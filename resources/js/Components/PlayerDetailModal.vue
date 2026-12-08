@@ -1,5 +1,6 @@
 <script setup>
-import Modal from '@/Components/Modal.vue';
+import Card from '@ui/Card.vue';
+import Modal from '@ui/Modal.vue';
 import PlayerPhoto from '@/Components/PlayerPhoto.vue';
 import { positionLabel } from '@/Enums/positionBadges.js';
 import RadarChart from '@/Pages/GameSaves/Play/components/RadarChart.vue';
@@ -59,7 +60,7 @@ const { overallOf, playerPhotoUrl, nationalityFlag, moraleState, moraleMatchEffe
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Moral -->
-                <div v-if="player.morale_preview != null" class="rounded-xl border border-slate-200 bg-slate-50 p-3 shadow-card">
+                <Card tone="muted" padding="sm" as="div" v-if="player.morale_preview != null">
                     <div class="flex items-center justify-between text-xs mb-1.5">
                         <span class="font-bold text-slate-500 uppercase tracking-wider text-2xs">Moral</span>
                         <span class="font-black" :class="moraleState(player.morale_preview).text">
@@ -73,9 +74,9 @@ const { overallOf, playerPhotoUrl, nationalityFlag, moraleState, moraleMatchEffe
                     <p class="mt-1.5 text-2xs text-slate-500">
                         Effet en match : {{ moraleMatchEffect(player.morale_preview)?.pct ?? 'aucun' }}
                     </p>
-                </div>
+                </Card>
                 <!-- Endurance -->
-                <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 shadow-card">
+                <Card tone="muted" padding="sm" as="div">
                     <div class="flex items-center justify-between text-xs mb-1.5">
                         <span class="font-bold text-slate-500 uppercase tracking-wider text-2xs">Endurance</span>
                         <span class="font-black" :class="staminaText(statValue(player, 'stamina'))">{{ statValue(player, 'stamina') }}</span>
@@ -85,7 +86,7 @@ const { overallOf, playerPhotoUrl, nationalityFlag, moraleState, moraleMatchEffe
                              :style="{ width: Math.min(statValue(player, 'stamina'), 100) + '%' }"></div>
                     </div>
                     <p class="mt-1.5 text-2xs text-slate-500">Plus elle est haute, plus il tient le match et enchaîne les actions.</p>
-                </div>
+                </Card>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
